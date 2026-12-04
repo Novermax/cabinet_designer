@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="News from the Cabinet Designer team: new features, releases and workshop tips for parametric cabinet design and SCM Maestro CNC export.">
+  <title>News — Cabinet Designer</title>
+  <link rel="canonical" href="https://cabinetdesigner.uk/news.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .news-page { padding-top: 140px; padding-bottom: 60px; max-width: 800px; margin: 0 auto; }
+    .news-page h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 8px; }
+    .news-page .lead { color: var(--text-muted); margin-bottom: 40px; }
+    .news-item {
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-surface));
+      border: 1px solid rgba(139,94,60,0.15);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 28px;
+      scroll-margin-top: 100px;
+    }
+    .news-item:target { border-color: var(--accent); }
+    .news-date { color: var(--accent); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; }
+    .news-item h2 { font-size: 1.5rem; margin: 6px 0 16px; }
+    .news-item h2 a { color: inherit; }
+    .news-item img { max-width: 100%; border-radius: var(--radius-sm); margin-bottom: 18px; display: block; }
+    .news-body p, .news-body li { color: var(--text-muted); line-height: 1.8; overflow-wrap: anywhere; }
+    .news-item h2 { overflow-wrap: anywhere; }
+    .news-body p { margin-bottom: 12px; }
+    .news-body ul { padding-left: 24px; margin-bottom: 12px; }
+    .news-body li { margin-bottom: 4px; }
+    .news-body a { color: var(--accent); text-decoration: underline; }
+    .news-body strong { color: var(--text-light); }
+    .news-state { color: var(--text-muted); text-align: center; padding: 40px 0; }
+    .news-page .back { display: inline-block; margin-top: 12px; color: var(--accent); }
+    @media (max-width: 600px) {
+      .news-page h1 { font-size: 2rem; }
+      .news-item { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo"><i class="fas fa-cube"></i> <span>Cabinet Designer</span></a>
+    </div>
+  </nav>
+
+  <div class="container news-page">
+    <h1>News</h1>
+    <p class="lead">What is new in Cabinet Designer, straight from the team.</p>
+    <div id="newsList" aria-live="polite">
+      <p class="news-state"><i class="fas fa-spinner fa-spin"></i> Loading the news…</p>
+    </div>
+  </div>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter" id="newsletter">
+    <div class="container newsletter-box">
+      <div class="newsletter-content">
+        <h3>Get the news by email</h3>
+        <p>We send it only when there is something new. Unsubscribe with one click.
+          <a href="privacy.html#newsletter" class="newsletter-privacy">Privacy</a></p>
+      </div>
+      <iframe name="newsletter_hidden_iframe" id="newsletter_hidden_iframe" style="display:none;"></iframe>
+      <form class="newsletter-form" id="newsletterForm"
+            action="https://script.google.com/macros/s/AKfycbwBr_eCBurBgWLB67oTVHHlJxTA_fxoWdV7x9fJ0n__UrcBAefE2VWuYGLpDDEfPhsu/exec"
+            method="POST" target="newsletter_hidden_iframe">
+        <input type="hidden" name="action" value="subscribe">
+        <input type="text" name="website" class="newsletter-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="email" name="email" placeholder="Enter your email" required aria-label="Email address">
+        <button type="submit" class="btn btn-primary" id="newsletterSubmitBtn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="container" style="max-width: 800px; padding-bottom: 40px;">
+    <a href="index.html" class="back" style="color: var(--accent);"><i class="fas fa-arrow-left"></i> Back to Home</a>
+  </div>
+
+  <footer class="footer" style="border-top: none; padding-top: 0;">
+    <div class="footer-bottom"><p>&copy; 2026 Cabinet Designer. All rights reserved.</p></div>
+  </footer>
+
+  <script>
+    (function () {
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwBr_eCBurBgWLB67oTVHHlJxTA_fxoWdV7x9fJ0n__UrcBAefE2VWuYGLpDDEfPhsu/exec?news=1';
+      var list = document.getElementById('newsList');
+
+      function state(html) { list.innerHTML = '<p class="news-state">' + html + '</p>'; }
+
+      function niceDate(iso) {
+        if (!iso) return '';
+        var d = new Date(iso + 'T12:00:00');
+        return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      }
+
+      fetch(ENDPOINT)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          var items = (data && data.items) || [];
+          if (!items.length) { state('No news yet — come back soon.'); return; }
+          list.innerHTML = '';
+          items.forEach(function (n) {
+            // Title and date are plain text; the body is HTML the backend
+            // built from escaped text (it never passes HTML through).
+            var art = document.createElement('article');
+            art.className = 'news-item';
+            art.id = 'n-' + n.id;
+            var date = document.createElement('div');
+            date.className = 'news-date';
+            date.textContent = niceDate(n.date);
+            var h = document.createElement('h2');
+            var a = document.createElement('a');
+            a.href = '#n-' + n.id;
+            a.textContent = n.title;
+            h.appendChild(a);
+            art.appendChild(date);
+            art.appendChild(h);
+            if (n.image) {
+              var img = document.createElement('img');
+              img.src = n.image; img.alt = ''; img.loading = 'lazy';
+              art.appendChild(img);
+            }
+            var body = document.createElement('div');
+            body.className = 'news-body';
+            body.innerHTML = n.html;
+            body.querySelectorAll('a[href^="http"]').forEach(function (l) {
+              if (l.hostname !== location.hostname) { l.target = '_blank'; l.rel = 'noopener'; }
+            });
+            art.appendChild(body);
+            list.appendChild(art);
+          });
+          // The anchor of a news item (from an email) exists only now.
+          if (location.hash) {
+            var t = document.getElementById(location.hash.slice(1));
+            if (t) t.scrollIntoView();
+          }
+        })
+        .catch(function () {
+          state('The news could not be loaded right now. Please try again later.');
+        });
+    })();
+  </script>
+  <script src="js/newsletter.js"></script>
+</body>
+</html>

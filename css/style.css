@@ -1343,6 +1343,12 @@ img { max-width: 100%; display: block; }
 }
 .newsletter-form input::placeholder { color: #6b5a4c; }
 .newsletter-form .btn { flex-shrink: 0; }
+.newsletter-content a { color: var(--accent); }
+/* Honeypot: invisible to people, filled in by bots (the backend drops those). */
+.newsletter-form .newsletter-trap {
+  position: absolute; left: -9999px; width: 1px; height: 1px; min-width: 0; opacity: 0;
+}
+.newsletter-content .newsletter-note { color: var(--accent); font-weight: 600; margin-top: 8px; }
 
 /* =============================================================
    FOOTER

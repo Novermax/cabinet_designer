@@ -4,6 +4,8 @@
  * Handles these actions, routed by the `action` POST field:
  *   - request   (request.html)   -> "Requests" sheet + email
  *   - contact   (contact form)   -> "Contacts" sheet + email
+ *   - subscribe (newsletter form) -> "Subscribers" sheet + confirmation
+ *                                   email (see "News board + newsletter")
  *   - activate  (activate.html / in-app "Activate online")
  *                                -> saves the uploaded file to Drive,
  *                                   logs it in "Activations", emails it to you
@@ -15,6 +17,9 @@
  *                                -> erases that installation's rows
  *   - telemetry_unlink (in-app, licence link turned off)
  *                                -> blanks the licence code on its rows
+ *
+ * GET requests serve the public news board (?news=1, JSON for news.html) and
+ * the newsletter's confirm / unsubscribe pages (?nl=confirm|unsubscribe).
  *
  * Plus owner notifications on Telegram (downloads of the installers, new
  * installations and installed updates): see "Telegram notifications" below.
@@ -48,6 +53,7 @@ function doPost(e) {
     if (action === 'activate')  return handleActivate_(p);
     if (action === 'license_alert') return handleLicenseAlert_(p);
     if (action === 'contact')   return handleContact_(p);
+    if (action === 'subscribe') return handleSubscribe_(p);
     // request.html posts no action at all; any OTHER unknown action (e.g. a
     // newer app calling a handler this deployment lacks) must not become a
     // blank licence request + e-mail.
@@ -60,8 +66,13 @@ function doPost(e) {
   }
 }
 
-// Simple health check when opened in a browser.
-function doGet() {
+// The public news board, the newsletter's confirm / unsubscribe pages, and
+// a simple health check when opened in a browser. Nothing here records
+// anything about who asks: the web app is public.
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.news) return newsOut_();
+  if (p.nl === 'confirm' || p.nl === 'unsubscribe') return newsletterPage_(p.nl, p.t);
   return textOut_('Cabinet Designer backend is running.');
 }
 
@@ -1045,3 +1056,505 @@ function getFolder_(name) {
 function field_(label, val) { return label + ': ' + (val || '') + '\n'; }
 
 function textOut_(s) { return ContentService.createTextOutput(s); }
+
+/* ---------- News board + newsletter ---------- */
+/**
+ * ONE place to write, two ways out. Sheet "News", one row per news item:
+ *
+ *   A Date | B Title | C Text | D Image | E Publish | F Email | G Id | H Emailed
+ *
+ *   - Publish ticked -> on the public board https://cabinetdesigner.uk/news.html
+ *     (served by doGet ?news=1; any edit of the sheet refreshes it).
+ *   - Email ticked -> sent to the confirmed subscribers, but ONLY when you
+ *     choose Newsletter -> "Invia ora le novità spuntate" in the sheet's menu
+ *     and answer Yes: a ticked box alone sends nothing. Gmail allows about
+ *     100 emails a day; what does not fit goes out by itself the next
+ *     morning. "Invia una prova a me" first, always.
+ *   - G and H are written by the script: leave them alone.
+ *
+ * Text (column C): a blank line starts a new paragraph, a line starting with
+ * "- " is a bullet, **bold**, [text](https://link), and bare https:// links
+ * become links. HTML is not interpreted (it is shown as written).
+ * Image (column D): optional, an https:// link to a picture.
+ *
+ * Subscribers (sheet "Subscribers"): double opt-in. The website form adds
+ * the address as "pending" and emails a confirmation link; only "confirmed"
+ * addresses receive the news. Every email carries an unsubscribe link, and
+ * unsubscribing DELETES the row. Pending addresses never confirmed are
+ * deleted after 30 days. Nothing else about a subscriber is stored.
+ *
+ * SETUP (once): paste this file, run newsSetup() from the editor (authorise
+ * when asked), then Deploy -> Manage deployments -> edit the EXISTING one ->
+ * New version. Reload the spreadsheet: the "Newsletter" menu appears.
+ */
+var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwBr_eCBurBgWLB67oTVHHlJxTA_fxoWdV7x9fJ0n__UrcBAefE2VWuYGLpDDEfPhsu/exec';
+var SITE_URL = 'https://cabinetdesigner.uk';
+var NEWS_SHEET = 'News';
+var NEWS_HEADER = ['Date', 'Title', 'Text', 'Image', 'Publish', 'Email', 'Id', 'Emailed'];
+var SUBS_SHEET = 'Subscribers';
+var SUBS_HEADER = ['Email', 'Status', 'Token', 'Subscribed', 'Confirmed', 'Received',
+                   'Confirm sent', 'Source'];
+var MAIL_RESERVE = 15;        // emails kept back each day for licences and contacts
+var CONFIRMS_PER_DAY = 30;    // confirmation emails a day (a bot cannot eat the quota)
+var PENDING_DAYS = 30;        // unconfirmed addresses are deleted after this
+var NEWS_CACHE_KEY = 'news_json_v1';
+var NEWS_CACHE_SECONDS = 600;
+
+/* -- the spreadsheet's menu ------------------------------------------------ */
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Newsletter')
+    .addItem('Invia una prova a me (riga selezionata)', 'newsletterSendTest')
+    .addItem('Invia ora le novità spuntate', 'newsletterSendNow')
+    .addSeparator()
+    .addItem('Aggiorna subito la bacheca del sito', 'newsRefresh')
+    .addItem('Stato iscritti e invii', 'newsletterStatus')
+    .addToUi();
+}
+
+/** Simple trigger: an edit of the News sheet refreshes the public board. */
+function onEdit(e) {
+  if (e && e.range && e.range.getSheet().getName() === NEWS_SHEET) {
+    CacheService.getScriptCache().remove(NEWS_CACHE_KEY);
+  }
+}
+
+/** Run ONCE from the editor: sheets, checkboxes, an example row, the
+ *  addresses that signed up with the old form, and the daily trigger. */
+function newsSetup() {
+  var news = sheet_(NEWS_SHEET, NEWS_HEADER);
+  news.setFrozenRows(1);
+  news.getRange(1, 1, 1, NEWS_HEADER.length).setFontWeight('bold');
+  news.setColumnWidth(1, 100); news.setColumnWidth(2, 260);
+  news.setColumnWidth(3, 520); news.setColumnWidth(4, 200);
+  news.getRange('A2:A1000').setNumberFormat('yyyy-mm-dd');
+  news.getRange('C2:C1000').setWrap(true).setVerticalAlignment('top');
+  news.getRange('E2:F1000').insertCheckboxes();
+  if (news.getLastRow() < 2 || !news.getRange(2, 2).getValue()) {
+    news.getRange(2, 1, 1, 4).setValues([[new Date(),
+      'Welcome to the Cabinet Designer news board',
+      'This is where we post what is new in Cabinet Designer.\n\n' +
+      '- new features and releases\n- tips for the workshop\n\n' +
+      'Want them by email? **Subscribe** at the bottom of [the home page](' + SITE_URL + '/#newsletter).',
+      '']]);
+  }
+
+  var subs = sheet_(SUBS_SHEET, SUBS_HEADER);
+  subs.setFrozenRows(1);
+  subs.getRange(1, 1, 1, SUBS_HEADER.length).setFontWeight('bold');
+
+  // The old form posted signups to "Contacts". They asked for the updates,
+  // so they come in as confirmed (source "old form"); delete a row to drop one.
+  var imported = 0;
+  var contacts = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Contacts');
+  if (contacts && contacts.getLastRow() > 1) {
+    contacts.getRange(2, 1, contacts.getLastRow() - 1, 4).getValues().forEach(function (r) {
+      if (String(r[3]) !== 'Newsletter signup') return;
+      var email = normalEmail_(r[2]);
+      if (!email || findRow_(subs, 1, email)) return;
+      var when = r[0] instanceof Date ? r[0] : new Date();
+      subs.appendRow([cell_(email), 'confirmed', Utilities.getUuid(), when, when, ' ', '',
+                      'old form']);
+      imported++;
+    });
+  }
+
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'newsletterDaily') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('newsletterDaily').timeBased().everyDays(1).atHour(9).create();
+  CacheService.getScriptCache().remove(NEWS_CACHE_KEY);
+  console.log('Bacheca e newsletter pronte. Iscritti importati dal vecchio modulo: ' + imported);
+}
+
+/* -- the public board (doGet ?news=1) -------------------------------------- */
+
+function newsOut_() {
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get(NEWS_CACHE_KEY);
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  var items = newsRows_().filter(function (n) { return n.publish; }).map(function (n) {
+    return { id: n.id, date: n.date, title: n.title, html: renderText_(n.text),
+             image: n.image };
+  });
+  items.sort(function (a, b) {
+    return a.date === b.date ? b.id - a.id : (a.date < b.date ? 1 : -1);
+  });
+  var json = JSON.stringify({ items: items });
+  try { cache.put(NEWS_CACHE_KEY, json, NEWS_CACHE_SECONDS); } catch (err) { /* > 100 KB */ }
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+function newsRefresh() {
+  CacheService.getScriptCache().remove(NEWS_CACHE_KEY);
+  SpreadsheetApp.getUi().alert('Bacheca aggiornata: il sito mostra già le righe con Publish spuntato.');
+}
+
+/** Every row with a title, as an object; gives an Id to the rows that have
+ *  none (the anchor news.html#n-<id> and the newsletter's bookkeeping). */
+function newsRows_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NEWS_SHEET);
+  if (!sh || sh.getLastRow() < 2) return [];
+  var values = sh.getRange(2, 1, sh.getLastRow() - 1, NEWS_HEADER.length).getValues();
+  var maxId = 0;
+  values.forEach(function (r) { maxId = Math.max(maxId, parseInt(r[6], 10) || 0); });
+  var out = [];
+  values.forEach(function (r, i) {
+    var title = String(r[1] || '').trim();
+    if (!title) return;
+    var id = parseInt(r[6], 10) || 0;
+    if (!id) {
+      id = ++maxId;
+      sh.getRange(i + 2, 7).setValue(id);
+    }
+    out.push({ row: i + 2, id: id, title: title, text: String(r[2] || ''),
+               date: r[0] instanceof Date
+                 ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), 'yyyy-MM-dd') : '',
+               image: safeUrl_(r[3]), publish: r[4] === true, email: r[5] === true,
+               emailed: String(r[7] || '') });
+  });
+  return out;
+}
+
+/* -- text -> HTML (one renderer for the board and the emails) ------------- */
+
+function renderText_(text) {
+  var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  var out = [], para = [], list = [];
+  function flush() {
+    if (para.length) out.push('<p>' + para.map(inline_).join('<br>') + '</p>');
+    if (list.length) out.push('<ul>' + list.map(function (l) {
+      return '<li>' + inline_(l) + '</li>'; }).join('') + '</ul>');
+    para = []; list = [];
+  }
+  lines.forEach(function (line) {
+    var bullet = /^\s*[-•*]\s+(.*)$/.exec(line);
+    if (!line.trim()) { flush(); return; }
+    if (bullet) { if (para.length) flush(); list.push(bullet[1]); return; }
+    if (list.length) flush();
+    para.push(line.trim());
+  });
+  flush();
+  return out.join('\n');
+}
+
+function inline_(s) {
+  s = esc_(s);
+  s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g,
+                '<a href="$2">$1</a>');
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<]*[^\s<.,;:!?)])/g, '$1<a href="$2">$2</a>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return s;
+}
+
+function esc_(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function safeUrl_(u) {
+  u = String(u || '').trim();
+  return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '';
+}
+
+/* -- subscribing (doPost action=subscribe) --------------------------------- */
+
+function normalEmail_(v) {
+  var e = String(v || '').trim().toLowerCase();
+  return e.length <= 254 && /^[^\s@<>"',;:()\[\]]+@[^\s@<>"',;:()\[\]]+\.[a-z]{2,}$/.test(e)
+    ? e : '';
+}
+
+function handleSubscribe_(p) {
+  if (p.website) return textOut_('OK');     // honeypot: only a bot fills the hidden field
+  var email = normalEmail_(p.email);
+  if (!email) return textOut_('ERROR: invalid email');
+  var sh = sheet_(SUBS_SHEET, SUBS_HEADER);
+  var row = findRow_(sh, 1, email);
+  if (row) {
+    var r = sh.getRange(row, 1, 1, SUBS_HEADER.length).getValues()[0];
+    // Already confirmed: nothing to do, and nothing that tells a stranger so.
+    if (r[1] !== 'confirmed') {
+      var last = r[6] instanceof Date ? r[6].getTime() : 0;
+      if (Date.now() - last > 10 * 60 * 1000) sendConfirm_(sh, row, email, r[2]);
+    }
+    return textOut_('OK');
+  }
+  var token = Utilities.getUuid();
+  sh.appendRow([cell_(email), 'pending', token, new Date(), '', ' ', '', 'website']);
+  sendConfirm_(sh, sh.getLastRow(), email, token);
+  return textOut_('OK');
+}
+
+/** The confirmation email, unless today's share is used up (the daily
+ *  trigger sends it then). */
+function sendConfirm_(sh, row, email, token) {
+  if (MailApp.getRemainingDailyQuota() <= MAIL_RESERVE || !takeConfirmSlot_()) return false;
+  var link = WEBAPP_URL + '?nl=confirm&t=' + encodeURIComponent(token);
+  var inner = '<h1 style="font-size:22px;margin:0 0 12px">Confirm your subscription</h1>' +
+    '<p>Someone (hopefully you) asked to receive Cabinet Designer news at this address.</p>' +
+    '<p style="margin:24px 0"><a href="' + link + '" style="background:#D4763A;color:#ffffff;' +
+    'padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">' +
+    'Confirm subscription</a></p>' +
+    '<p>If it was not you, ignore this email: without confirmation the address is ' +
+    'deleted within ' + PENDING_DAYS + ' days.</p>';
+  MailApp.sendEmail({
+    to: email, name: 'Cabinet Designer', replyTo: NOTIFY_EMAIL,
+    subject: 'Confirm your subscription to Cabinet Designer news',
+    body: 'Someone (hopefully you) asked to receive Cabinet Designer news at this address.\n\n' +
+          'Confirm here: ' + link + '\n\nIf it was not you, ignore this email: without ' +
+          'confirmation the address is deleted within ' + PENDING_DAYS + ' days.',
+    htmlBody: mailHtml_(inner, 'Cabinet Designer &middot; <a href="' + SITE_URL +
+                        '" style="color:#7a6a5c">cabinetdesigner.uk</a>')
+  });
+  sh.getRange(row, 7).setValue(new Date());
+  return true;
+}
+
+function takeConfirmSlot_() {
+  var props = PropertiesService.getScriptProperties();
+  var today = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');
+  var state = JSON.parse(props.getProperty('NL_CONFIRMS') || '{}');
+  if (state.day !== today) state = { day: today, n: 0 };
+  if (state.n >= CONFIRMS_PER_DAY) return false;
+  state.n++;
+  props.setProperty('NL_CONFIRMS', JSON.stringify(state));
+  return true;
+}
+
+/* -- confirm / unsubscribe pages (doGet ?nl=...) ---------------------------- */
+/* The link only opens a page; the change happens on its button. Mail
+ * scanners open every link of an email, and a plain GET would confirm (or
+ * unsubscribe) on their behalf. */
+
+function newsletterPage_(kind, token) {
+  token = String(token || '');
+  var valid = /^[0-9a-f-]{36}$/i.test(token);
+  var confirm = kind === 'confirm';
+  var title = confirm ? 'Confirm your subscription' : 'Unsubscribe';
+  var text = !valid ? 'This link is not valid.'
+           : confirm ? 'One click and you will receive Cabinet Designer news by email.'
+                     : 'One click and you will no longer receive Cabinet Designer news.';
+  var button = !valid ? '' : '<button id="b">' + (confirm ? 'Confirm subscription'
+                                                          : 'Unsubscribe') + '</button>';
+  var html = '<!doctype html><html><head><base target="_top"><style>' +
+    'body{margin:0;background:#1A1410;color:#F5EFE6;font-family:Arial,Helvetica,sans-serif}' +
+    '.c{max-width:520px;margin:12vh auto;padding:32px;background:#2A221D;border-radius:12px}' +
+    'h1{font-size:24px;margin:0 0 12px}p{color:#B8A99A;line-height:1.6}' +
+    'button{background:#D4763A;color:#fff;border:0;border-radius:8px;padding:12px 22px;' +
+    'font-size:16px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}' +
+    'a{color:#D4763A}</style></head><body><div class="c"><h1>' + title + '</h1>' +
+    '<p id="m">' + text + '</p>' + button +
+    '<p style="margin-top:28px"><a href="' + SITE_URL + '/news.html">Read the news</a>' +
+    ' &middot; <a href="' + SITE_URL + '">cabinetdesigner.uk</a></p></div>' +
+    (valid ? '<script>var b=document.getElementById("b"),m=document.getElementById("m");' +
+      'b.onclick=function(){b.disabled=true;google.script.run' +
+      '.withSuccessHandler(function(t){m.textContent=t;b.style.display="none";})' +
+      '.withFailureHandler(function(){m.textContent="Something went wrong, please try again.";' +
+      'b.disabled=false;}).' + (confirm ? 'newsletterConfirm' : 'newsletterUnsubscribe') +
+      '(' + JSON.stringify(token) + ');};</script>' : '') +
+    '</body></html>';
+  return HtmlService.createHtmlOutput(html).setTitle(title + ' — Cabinet Designer')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+/** Called by the confirm page's button. */
+function newsletterConfirm(token) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var sh = sheet_(SUBS_SHEET, SUBS_HEADER);
+    var row = /^[0-9a-f-]{36}$/i.test(String(token)) ? findRow_(sh, 3, String(token)) : 0;
+    if (!row) return 'This link is no longer valid. Subscribe again from cabinetdesigner.uk.';
+    if (sh.getRange(row, 2).getValue() === 'confirmed') return 'You are already subscribed. Thank you!';
+    sh.getRange(row, 2).setValue('confirmed');
+    sh.getRange(row, 5).setValue(new Date());
+    notifyTelegram_('📰 Nuovo iscritto alla newsletter (confermati: ' + confirmedCount_(sh) + ')');
+    return 'Subscription confirmed. Thank you! You will receive the next Cabinet Designer news.';
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Called by the unsubscribe page's button: the row is deleted. */
+function newsletterUnsubscribe(token) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var sh = sheet_(SUBS_SHEET, SUBS_HEADER);
+    var row = /^[0-9a-f-]{36}$/i.test(String(token)) ? findRow_(sh, 3, String(token)) : 0;
+    if (!row) return 'This address is not subscribed (any more).';
+    sh.deleteRow(row);
+    notifyTelegram_('📭 Disiscrizione dalla newsletter (confermati: ' + confirmedCount_(sh) + ')');
+    return 'You have been unsubscribed and your address has been deleted.';
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function confirmedCount_(sh) {
+  if (sh.getLastRow() < 2) return 0;
+  return sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues()
+           .filter(function (r) { return r[0] === 'confirmed'; }).length;
+}
+
+/* -- sending ---------------------------------------------------------------- */
+
+function newsletterSendTest() {
+  var ui = SpreadsheetApp.getUi();
+  var sh = SpreadsheetApp.getActiveSheet();
+  var row = sh.getActiveRange() ? sh.getActiveRange().getRow() : 0;
+  if (sh.getName() !== NEWS_SHEET || row < 2) {
+    ui.alert('Seleziona prima una riga della scheda News.');
+    return;
+  }
+  var item = newsRows_().filter(function (n) { return n.row === row; })[0];
+  if (!item) { ui.alert('La riga ' + row + ' non ha un titolo.'); return; }
+  sendIssue_(NOTIFY_EMAIL, item, item.publish ? SITE_URL + '/news.html#n-' + item.id : '',
+             '[PROVA] ', WEBAPP_URL + '?nl=unsubscribe&t=prova');
+  ui.alert('Prova inviata a ' + NOTIFY_EMAIL + '.');
+}
+
+function newsletterSendNow() {
+  var ui = SpreadsheetApp.getUi();
+  var todo = newsRows_().filter(function (n) { return n.email && !n.emailed; });
+  if (!todo.length) {
+    ui.alert('Nessuna novità da inviare: spunta Email su una riga non ancora inviata ' +
+             '(colonna Emailed vuota).');
+    return;
+  }
+  var subs = sheet_(SUBS_SHEET, SUBS_HEADER);
+  var n = confirmedCount_(subs);
+  var quota = Math.max(0, MailApp.getRemainingDailyQuota() - MAIL_RESERVE);
+  var titles = todo.map(function (t) { return '«' + t.title + '»'; }).join(', ');
+  var answer = ui.alert('Invia newsletter',
+    'Inviare ' + titles + ' a ' + n + ' iscritti confermati?\n\n' +
+    'Oggi Gmail ne consente ancora ' + quota + ': il resto parte da solo nei giorni seguenti.',
+    ui.ButtonSet.YES_NO);
+  if (answer !== ui.Button.YES) return;
+  var news = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NEWS_SHEET);
+  var props = PropertiesService.getScriptProperties();
+  todo.forEach(function (t) {
+    props.setProperty('NL_START_' + t.id, String(Date.now()));
+    news.getRange(t.row, 8).setValue('In corso');
+  });
+  var left = sendPending_();
+  ui.alert(left ? 'Invio avviato: ne restano ' + left + ', partono da soli domattina.'
+                : 'Newsletter inviata.');
+}
+
+/** Sends what is "In corso" to every subscriber confirmed before it started
+ *  and not served yet, within today's quota. Returns how many are left. */
+function sendPending_() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var news = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NEWS_SHEET);
+    var issues = newsRows_().filter(function (n) { return /^In corso/.test(n.emailed); });
+    if (!issues.length) return 0;
+    var subs = sheet_(SUBS_SHEET, SUBS_HEADER);
+    var props = PropertiesService.getScriptProperties();
+    var started = Date.now();
+    var left = 0;
+    issues.sort(function (a, b) { return a.id - b.id; });
+    issues.forEach(function (issue) {
+      var since = parseInt(props.getProperty('NL_START_' + issue.id), 10) || Date.now();
+      var tag = ' ' + issue.id + ' ';
+      var link = issue.publish ? SITE_URL + '/news.html#n-' + issue.id : '';
+      var rows = subs.getLastRow() < 2 ? [] :
+        subs.getRange(2, 1, subs.getLastRow() - 1, SUBS_HEADER.length).getValues();
+      var sent = 0, todo = 0;
+      rows.forEach(function (r, i) {
+        var confirmed = r[4] instanceof Date ? r[4].getTime() : 0;
+        if (r[1] !== 'confirmed' || confirmed > since) return;
+        var received = String(r[5] || ' ');
+        if (received.indexOf(tag) >= 0) return;
+        todo++;
+        if (MailApp.getRemainingDailyQuota() <= MAIL_RESERVE ||
+            Date.now() - started > 5 * 60 * 1000) return;
+        var unsub = WEBAPP_URL + '?nl=unsubscribe&t=' + encodeURIComponent(r[2]);
+        sendIssue_(String(r[0]), issue, link, '', unsub);
+        subs.getRange(i + 2, 6).setValue(received + issue.id + ' ');
+        sent++;
+      });
+      var remaining = todo - sent;
+      if (remaining > 0) {
+        news.getRange(issue.row, 8).setValue('In corso: ne restano ' + remaining);
+        left += remaining;
+      } else {
+        news.getRange(issue.row, 8).setValue('Inviata ' + Utilities.formatDate(
+          new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'));
+        props.deleteProperty('NL_START_' + issue.id);
+        notifyTelegram_('📰 Newsletter «' + issue.title + '» inviata.');
+      }
+    });
+    return left;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function sendIssue_(to, issue, link, prefix, unsubscribe) {
+  var inner = '<h1 style="font-size:22px;margin:0 0 6px">' + esc_(issue.title) + '</h1>' +
+    (issue.date ? '<div style="color:#7a6a5c;font-size:13px;margin-bottom:16px">' +
+                  issue.date + '</div>' : '') +
+    (issue.image ? '<img src="' + esc_(issue.image) + '" alt="" style="max-width:100%;' +
+                   'border-radius:8px;margin-bottom:16px">' : '') +
+    renderText_(issue.text).replace(/<a /g, '<a style="color:#D4763A" ') +
+    (link ? '<p style="margin-top:24px"><a href="' + link + '" style="color:#D4763A">' +
+            'Read it on the website &rarr;</a></p>' : '');
+  var footer = 'You receive this email because you subscribed to Cabinet Designer news on ' +
+    '<a href="' + SITE_URL + '" style="color:#7a6a5c">cabinetdesigner.uk</a>.' +
+    (unsubscribe ? ' <a href="' + unsubscribe + '" style="color:#7a6a5c">Unsubscribe</a>' : '');
+  MailApp.sendEmail({
+    to: to, name: 'Cabinet Designer', replyTo: NOTIFY_EMAIL,
+    subject: (prefix || '') + issue.title,
+    body: issue.title + '\n\n' + issue.text + (link ? '\n\nRead it on the website: ' + link : '') +
+          (unsubscribe ? '\n\nUnsubscribe: ' + unsubscribe : ''),
+    htmlBody: mailHtml_(inner, footer)
+  });
+}
+
+function mailHtml_(inner, footer) {
+  return '<!doctype html><html><body style="margin:0;background:#F5EFE6;' +
+    'font-family:Arial,Helvetica,sans-serif;color:#1A1410">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
+    '<td align="center" style="padding:24px 12px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" ' +
+    'style="max-width:600px;background:#ffffff;border-radius:10px">' +
+    '<tr><td style="background:#1A1410;color:#F5EFE6;padding:18px 24px;' +
+    'border-radius:10px 10px 0 0;font-size:18px;font-weight:bold">Cabinet Designer</td></tr>' +
+    '<tr><td style="padding:24px;font-size:15px;line-height:1.6">' + inner + '</td></tr>' +
+    '<tr><td style="padding:16px 24px;font-size:12px;color:#7a6a5c;border-top:1px solid #eee">' +
+    footer + '</td></tr></table></td></tr></table></body></html>';
+}
+
+/** Daily trigger: continues the sends that did not fit, sends the
+ *  confirmations held back, deletes the addresses never confirmed. */
+function newsletterDaily() {
+  sendPending_();
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SUBS_SHEET);
+  if (!sh || sh.getLastRow() < 2) return;
+  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, SUBS_HEADER.length).getValues();
+  var limit = Date.now() - PENDING_DAYS * 24 * 3600 * 1000;
+  for (var i = rows.length - 1; i >= 0; i--) {
+    var r = rows[i];
+    if (r[1] === 'confirmed') continue;
+    var since = r[3] instanceof Date ? r[3].getTime() : 0;
+    if (since < limit) { sh.deleteRow(i + 2); continue; }
+    if (!(r[6] instanceof Date)) sendConfirm_(sh, i + 2, String(r[0]), String(r[2]));
+  }
+}
+
+function newsletterStatus() {
+  var subs = sheet_(SUBS_SHEET, SUBS_HEADER);
+  var confirmed = confirmedCount_(subs);
+  var pending = Math.max(0, subs.getLastRow() - 1) - confirmed;
+  var sending = newsRows_().filter(function (n) { return /^In corso/.test(n.emailed); });
+  SpreadsheetApp.getUi().alert('Iscritti confermati: ' + confirmed +
+    '\nIn attesa di conferma: ' + pending +
+    '\nEmail ancora disponibili oggi: ' + MailApp.getRemainingDailyQuota() +
+    ' (' + MAIL_RESERVE + ' tenute per licenze e contatti)' +
+    (sending.length ? '\nInvii in corso: ' + sending.map(function (n) {
+      return '«' + n.title + '» (' + n.emailed + ')'; }).join(', ') : ''));
+}

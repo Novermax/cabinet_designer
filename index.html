@@ -168,6 +168,7 @@
         <li><a href="#editions" class="nav-link">Editions</a></li>
         <li><a href="#comparison" class="nav-link">Compare</a></li>
         <li><a href="#download" class="nav-link">Download</a></li>
+        <li><a href="news.html" class="nav-link">News</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
         <li><a href="#download" class="nav-link nav-cta">Free Trial</a></li>
       </ul>
@@ -1228,21 +1229,22 @@
   </section>
 
   <!-- ===== NEWSLETTER ===== -->
-  <section class="newsletter">
+  <section class="newsletter" id="newsletter">
     <div class="container newsletter-box fade-section">
       <div class="newsletter-content">
         <h3>Stay in the Loop</h3>
-        <p>Get tips and updates from the Cabinet Designer team.</p>
+        <p>Cabinet Designer news by email, only when there is something new.
+          <a href="news.html">Read all the news</a> &middot;
+          <a href="privacy.html#newsletter" class="newsletter-privacy">Privacy</a></p>
       </div>
       <iframe name="newsletter_hidden_iframe" id="newsletter_hidden_iframe" style="display:none;"></iframe>
 
       <form class="newsletter-form" id="newsletterForm"
             action="https://script.google.com/macros/s/AKfycbwBr_eCBurBgWLB67oTVHHlJxTA_fxoWdV7x9fJ0n__UrcBAefE2VWuYGLpDDEfPhsu/exec"
             method="POST" target="newsletter_hidden_iframe">
-        <input type="hidden" name="action" value="contact">
-        <input type="hidden" name="name" value="Newsletter subscriber">
-        <input type="hidden" name="message" value="Newsletter signup">
-        <input type="email" name="email" placeholder="Enter your email" required>
+        <input type="hidden" name="action" value="subscribe">
+        <input type="text" name="website" class="newsletter-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="email" name="email" placeholder="Enter your email" required aria-label="Email address">
         <button type="submit" class="btn btn-primary" id="newsletterSubmitBtn">Subscribe</button>
       </form>
     </div>
@@ -1325,5 +1327,6 @@
   </footer>
 
   <script src="js/script.js"></script>
+  <script src="js/newsletter.js"></script>
 </body>
 </html>

@@ -249,43 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // =============================================================
-  // 7. NEWSLETTER FORM
-  // =============================================================
-  const newsletterForm = document.getElementById('newsletterForm');
-  if (newsletterForm) {
-    const newsletterIframe = document.getElementById('newsletter_hidden_iframe');
-    const newsletterSubmitBtn = document.getElementById('newsletterSubmitBtn');
-    let newsletterSubmitted = false;
-
-    newsletterForm.addEventListener('submit', (e) => {
-      const input = newsletterForm.querySelector('input[type="email"]');
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      if (!input.value.trim() || !emailPattern.test(input.value.trim())) {
-        input.style.borderColor = '#e74c3c';
-        e.preventDefault();
-        return;
-      }
-
-      input.style.borderColor = '';
-      newsletterSubmitted = true;
-      newsletterSubmitBtn.disabled = true;
-      newsletterSubmitBtn.textContent = 'Sending…';
-    });
-
-    if (newsletterIframe) {
-      newsletterIframe.addEventListener('load', () => {
-        if (!newsletterSubmitted) return; // ignore the initial about:blank load
-        const input = newsletterForm.querySelector('input[type="email"]');
-        newsletterSubmitBtn.disabled = false;
-        newsletterSubmitBtn.textContent = 'Subscribed!';
-        input.value = '';
-        setTimeout(() => { newsletterSubmitBtn.textContent = 'Subscribe'; }, 3000);
-        newsletterSubmitted = false;
-      });
-    }
-  }
+  // 7. NEWSLETTER FORM: js/newsletter.js (shared with news.html)
 
   // =============================================================
   // 8. FLOATING PARTICLES (Hero)

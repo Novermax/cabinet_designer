@@ -13,6 +13,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cabinetdesigner.uk/news.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cabinetdesigner.uk/privacy.html</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>yearly</changefreq>
