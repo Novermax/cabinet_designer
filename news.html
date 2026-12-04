@@ -27,6 +27,9 @@
     .news-item h2 { font-size: 1.5rem; margin: 6px 0 16px; }
     .news-item h2 a { color: inherit; }
     .news-item img { max-width: 100%; border-radius: var(--radius-sm); margin-bottom: 18px; display: block; }
+    .news-video { position: relative; aspect-ratio: 16 / 9; margin-bottom: 18px; border-radius: var(--radius-sm); overflow: hidden; background: #000; }
+    .news-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .news-video-link { display: inline-block; margin-bottom: 18px; color: var(--accent); font-weight: 600; }
     .news-body p, .news-body li { color: var(--text-muted); line-height: 1.8; overflow-wrap: anywhere; }
     .news-item h2 { overflow-wrap: anywhere; }
     .news-body p { margin-bottom: 12px; }
@@ -124,6 +127,26 @@
               var img = document.createElement('img');
               img.src = n.image; img.alt = ''; img.loading = 'lazy';
               art.appendChild(img);
+            }
+            if (n.youtube && /^[A-Za-z0-9_-]{11}$/.test(n.youtube)) {
+              // youtube-nocookie: YouTube sets no cookie until the visitor plays it.
+              var wrap = document.createElement('div');
+              wrap.className = 'news-video';
+              var frame = document.createElement('iframe');
+              frame.src = 'https://www.youtube-nocookie.com/embed/' + n.youtube;
+              frame.title = n.title;
+              frame.loading = 'lazy';
+              frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+              frame.allowFullscreen = true;
+              frame.referrerPolicy = 'strict-origin-when-cross-origin';
+              wrap.appendChild(frame);
+              art.appendChild(wrap);
+            } else if (n.video && /^https:\/\//.test(n.video)) {
+              var vl = document.createElement('a');
+              vl.className = 'news-video-link';
+              vl.href = n.video; vl.target = '_blank'; vl.rel = 'noopener';
+              vl.innerHTML = '<i class="fas fa-play-circle"></i> Watch the video';
+              art.appendChild(vl);
             }
             var body = document.createElement('div');
             body.className = 'news-body';

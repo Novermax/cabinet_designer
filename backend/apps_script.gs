@@ -1062,6 +1062,7 @@ function textOut_(s) { return ContentService.createTextOutput(s); }
  * ONE place to write, two ways out. Sheet "News", one row per news item:
  *
  *   A Date | B Title | C Text | D Image | E Publish | F Email | G Id | H Emailed
+ *   | I Video
  *
  *   - Publish ticked -> on the public board https://cabinetdesigner.uk/news.html
  *     (served by doGet ?news=1; any edit of the sheet refreshes it).
@@ -1076,6 +1077,10 @@ function textOut_(s) { return ContentService.createTextOutput(s); }
  * "- " is a bullet, **bold**, [text](https://link), and bare https:// links
  * become links. HTML is not interpreted (it is shown as written).
  * Image (column D): optional, an https:// link to a picture.
+ * Video (column I): optional, a YouTube link (youtu.be/..., youtube.com/watch?v=...,
+ * /shorts/...). On the board it plays in the page; in the email (no email
+ * client plays video) it is the video's cover, linked to YouTube. Any other
+ * https:// link becomes a "Watch the video" link.
  *
  * Subscribers (sheet "Subscribers"): double opt-in. The website form adds
  * the address as "pending" and emails a confirmation link; only "confirmed"
@@ -1090,7 +1095,9 @@ function textOut_(s) { return ContentService.createTextOutput(s); }
 var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwBr_eCBurBgWLB67oTVHHlJxTA_fxoWdV7x9fJ0n__UrcBAefE2VWuYGLpDDEfPhsu/exec';
 var SITE_URL = 'https://cabinetdesigner.uk';
 var NEWS_SHEET = 'News';
-var NEWS_HEADER = ['Date', 'Title', 'Text', 'Image', 'Publish', 'Email', 'Id', 'Emailed'];
+// Columns are only ever appended: rows already written keep their places.
+var NEWS_HEADER = ['Date', 'Title', 'Text', 'Image', 'Publish', 'Email', 'Id', 'Emailed',
+                   'Video'];
 var SUBS_SHEET = 'Subscribers';
 var SUBS_HEADER = ['Email', 'Status', 'Token', 'Subscribed', 'Confirmed', 'Received',
                    'Confirm sent', 'Source'];
@@ -1103,6 +1110,7 @@ var NEWS_CACHE_SECONDS = 600;
 /* -- the spreadsheet's menu ------------------------------------------------ */
 
 function onOpen() {
+  sheet_(NEWS_SHEET, NEWS_HEADER);   // a column added by a newer version gets its header
   SpreadsheetApp.getUi().createMenu('Newsletter')
     .addItem('Invia una prova a me (riga selezionata)', 'newsletterSendTest')
     .addItem('Invia ora le novità spuntate', 'newsletterSendNow')
@@ -1175,7 +1183,7 @@ function newsOut_() {
   if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
   var items = newsRows_().filter(function (n) { return n.publish; }).map(function (n) {
     return { id: n.id, date: n.date, title: n.title, html: renderText_(n.text),
-             image: n.image };
+             image: n.image, video: n.video, youtube: n.youtube };
   });
   items.sort(function (a, b) {
     return a.date === b.date ? b.id - a.id : (a.date < b.date ? 1 : -1);
@@ -1211,7 +1219,8 @@ function newsRows_() {
                date: r[0] instanceof Date
                  ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), 'yyyy-MM-dd') : '',
                image: safeUrl_(r[3]), publish: r[4] === true, email: r[5] === true,
-               emailed: String(r[7] || '') });
+               emailed: String(r[7] || ''), video: safeUrl_(r[8]),
+               youtube: youtubeId_(r[8]) });
   });
   return out;
 }
@@ -1250,6 +1259,13 @@ function inline_(s) {
 function esc_(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/** The 11-character id of a YouTube link, or "". */
+function youtubeId_(u) {
+  var m = /^https:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/
+            .exec(String(u || '').trim());
+  return m ? m[1] : '';
 }
 
 function safeUrl_(u) {
@@ -1500,6 +1516,7 @@ function sendIssue_(to, issue, link, prefix, unsubscribe) {
                   issue.date + '</div>' : '') +
     (issue.image ? '<img src="' + esc_(issue.image) + '" alt="" style="max-width:100%;' +
                    'border-radius:8px;margin-bottom:16px">' : '') +
+    videoHtml_(issue) +
     renderText_(issue.text).replace(/<a /g, '<a style="color:#D4763A" ') +
     (link ? '<p style="margin-top:24px"><a href="' + link + '" style="color:#D4763A">' +
             'Read it on the website &rarr;</a></p>' : '');
@@ -1509,10 +1526,26 @@ function sendIssue_(to, issue, link, prefix, unsubscribe) {
   MailApp.sendEmail({
     to: to, name: 'Cabinet Designer', replyTo: NOTIFY_EMAIL,
     subject: (prefix || '') + issue.title,
-    body: issue.title + '\n\n' + issue.text + (link ? '\n\nRead it on the website: ' + link : '') +
+    body: issue.title + '\n\n' + issue.text +
+          (issue.video ? '\n\nWatch the video: ' + issue.video : '') + (link ? '\n\nRead it on the website: ' + link : '') +
           (unsubscribe ? '\n\nUnsubscribe: ' + unsubscribe : ''),
     htmlBody: mailHtml_(inner, footer)
   });
+}
+
+/** The video in an email: no client plays it, so the cover (YouTube's
+ *  own thumbnail) with a "play" bar under it, both linked to the video. */
+function videoHtml_(issue) {
+  if (!issue.video) return '';
+  var href = esc_(issue.video);
+  var bar = '<a href="' + href + '" style="display:block;background:#1A1410;color:#F5EFE6;' +
+    'text-decoration:none;font-weight:bold;padding:10px 14px;border-radius:0 0 8px 8px">' +
+    '&#9654;&nbsp; Watch the video</a>';
+  if (!issue.youtube) return '<p style="margin:0 0 16px">' + bar + '</p>';
+  return '<div style="margin:0 0 16px"><a href="' + href + '" style="display:block">' +
+    '<img src="https://img.youtube.com/vi/' + issue.youtube + '/hqdefault.jpg" ' +
+    'alt="Watch the video" style="display:block;width:100%;max-width:552px;' +
+    'border-radius:8px 8px 0 0"></a>' + bar + '</div>';
 }
 
 function mailHtml_(inner, footer) {
