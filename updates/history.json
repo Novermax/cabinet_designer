@@ -1,5 +1,895 @@
 [
   {
+    "version": "8.1.0",
+    "date": "2026-12-05",
+    "notes": [
+      "Floor-plan cabinet: concave plans and curves: The outline drawn in your CAD program may now also be concave: an L-shaped or U-shaped unit, a niche with a notch. Arcs, circles, ellipses, splines and polyline bulges are accepted too: on import every curve is cut into straight sides of equal length, set in Technology configuration › DXF files › Segment length (100 mm by default); straight stretches stay one side. At a re-entrant corner two sides meet on a symmetric mitre; a door or a back wall there is refused. In the CNC program an inside corner of the outline is reported, because the bit leaves its radius there.",
+      "Floor-plan cabinet: mitred doors and angled hinges: A door beside a side at an angle can now have mitred side edges (door option Side edges: Straight / Mitred). The door and the side are cut on the same mitre with the 5-axis blade, the gap is perpendicular to the cut and the door opens clear of the side. The hinge catalogue has a new Mounting angle, with two new originals at +30 and +45 degrees; on a side the hinge angle must match the angle of the corner. With a full-width top or bottom the doors now sit inside the drawing, so the boards stay on the DXF outline and cover them. Chapter 19 of the user manual explains everything.",
+      "Slanted-top cabinet: usable slanted bay: The new option \"Usable slanted bay\" brings the inside of the cabinet up under the inclined top, instead of stopping at the lower ceiling. A horizontal divider under the slope is bevelled against the top with the 5-axis blade and doweled to it along its own length. Shelves stay in the rectangular part of each bay, drawers are not offered in a bay cut by the top, and a door follows the shape of its bay. Off by default: saved projects do not change.",
+      "Manufacturers' catalogue: The Hardware Library menu has a new \"Manufacturers' catalogue…\": hinges, handles, drawer runners, sliding door kits, feet, shelf pins and joint fittings from the makers' catalogues, with their links and technical values, already inside the program (nothing to import). Photos are downloaded from the maker's own page the first time you look at them. \"Create article from this\" opens a new article already filled with name, maker, link, photo and the values from the catalogue; the first save lists the measures to check and asks you to confirm them.",
+      "Photos and 3D models of articles: Every Hardware Library article can have a photo and, for hinges and handles, a STEP model, drawn in the 3D view, in the Composer and in the render in place of the simplified hardware. Without the file the simplified hardware is drawn as before; holes and CNC programs do not change.",
+      "Boring-head blade direction: Technology configuration › Output format has three new optional rows for Maestro files: the machine configuration (.cfgx), which says along which axis each boring-head blade cuts (for example spindle 66 only along X), the tool equipment (.atrx), which says which tool is mounted on which spindle, and the material store (MaterialStore.mstx or an import .csv). Before generating the CNC programs, the Missing tools window warns when a back groove or a drawer bottom groove named for a boring-head blade runs along an axis that blade cannot cut, or when the blade is mounted on no blade spindle, and lets you pick another tool right there. With the material store set, a grained piece is turned as nesting will lay it, with the grain along the sheet's. It is a warning, never a block.",
+      "Materials in the Maestro store: With the material store set, before generating the CNC programs Cabinet Designer checks that every material of the pieces is in the store at the thickness needed (name and thickness must match, case aside), so a nesting in Maestro does not stop for a missing material. Missing materials, missing thicknesses (with the ones the store has), names spelt differently (faggio americano against faggio_americano) and pieces without material are listed; OK generates anyway, Cancel stops with nothing written.",
+      "Material catalogue for Maestro: The new \"Export for Maestro…\" button in the material catalogue writes the MaterialStore.csv file that Maestro imports: one row per material and admitted thickness, sheet 3660 × 2200, unlimited quantity, grain from the material. A material with no admitted thickness is written at 18 mm and the message at the end says so.",
+      "AI assistant: eyes on the 3D view: The assistant now sees exactly what you see (zoom and angle included) and moves the view as you ask, in Cabinet Designer and in the Composer: \"a bit more to the right\" or \"more from above\" turns the camera round what it is looking at, \"move to the left\" slides it, \"show me this corner closely\" frames a corner of the cabinet, a panel, a module of the room or a point and comes close to it. It can read and set an exact point of view and, after each move, look at the result and correct it. Every change of framing is a smooth movement, also when you ask for several one after the other. The project never changes.",
+      "Composer: the same checks as Cabinet Designer: Before generating the CNC programs of a room the Composer now also warns when the back groove or drawer bottom groove tool is wider than the groove (from the .tlgx), when a boring-head blade cannot cut the groove's axis, and when a material or thickness is missing from the Maestro material store, over every module of the room. The tools are frozen in the modules, so the message says to set the tool in Cabinet Designer and export the module again.",
+      "Knobs with two holes: A knob whose article states a hole spacing is now drilled with two holes and still drawn as one knob. A knob without its own spacing keeps its single hole.",
+      "Machining warnings: After generating the CNC programs the warnings now open in a window that fits its content and scrolls, with every warning listed (before, a long list pushed the OK button off the screen and stopped at 12), plus Copy to clipboard and Save….",
+      "3D view: After zooming with the mouse wheel in perspective view, the cabinet now keeps turning around the point you were looking at."
+    ],
+    "i18n": {
+      "it": {
+        "new": [
+          {
+            "title": "Mobile da pianta",
+            "body": [
+              "piante concave e curve: La pianta disegnata in CAD ora può essere anche concava: un mobile a L o a U, una nicchia con un dente. Archi, cerchi, ellissi, spline e polilinee con raccordi sono accettati: all'importazione ogni curva diventa una serie di lati dritti di uguale lunghezza, regolata in Configurazione tecnologica › File DXF › Lunghezza segmento (100 mm di serie); i tratti dritti restano un lato solo.",
+              "In un vertice rientrante due fianchi si incontrano su uno smusso simmetrico; un'anta o una schiena lì non sono ammesse. Nel programma CNC un angolo interno del contorno viene segnalato, perché la fresa lascia lì il suo raggio."
+            ]
+          },
+          {
+            "title": "Mobile da pianta",
+            "body": [
+              "ante a smusso e cerniere angolate: Un'anta accanto a un fianco inclinato può ora avere i bordi laterali a smusso (opzione dell'anta Bordi laterali: Dritti / A smusso). Anta e fianco si tagliano sullo stesso smusso con la lama 5 assi, la luce è perpendicolare al taglio e l'anta si apre senza toccare il fianco.",
+              "Il catalogo cerniere ha il nuovo Angolo di montaggio, con due originali a +30 e +45 gradi; su un fianco l'angolo della cerniera deve corrispondere a quello del vertice. Con cappello o fondo a tutta larghezza le ante stanno dentro il disegno, così le tavole restano sul contorno del DXF e le coprono. Il capitolo 19 del manuale spiega tutto."
+            ]
+          },
+          {
+            "title": "Mobile inclinato",
+            "body": [
+              "vano inclinato utilizzabile: La nuova opzione «Vano inclinato utilizzabile» porta l'interno del mobile fin sotto il cappello inclinato, invece di fermarsi al soffitto più basso. Un divisorio orizzontale sotto la pendenza viene smussato contro il cappello con la lama 5 assi e fissato con tasselli lungo la sua lunghezza.",
+              "I ripiani restano nella parte rettangolare di ogni vano, i cassetti non sono proposti in un vano tagliato dal cappello e un'anta segue la forma del suo vano. Spenta di serie: i progetti salvati non cambiano."
+            ]
+          },
+          {
+            "title": "Catalogo produttori",
+            "body": [
+              "Il menu Libreria Ferramenta ha il nuovo «Catalogo produttori…»: cerniere, maniglie, guide, kit per ante scorrevoli, piedini, reggipiani e giunzioni dai cataloghi dei produttori, con link e valori tecnici, già dentro il programma (niente da importare). Le foto si scaricano dalla pagina del produttore la prima volta che le guardi.",
+              "«Crea articolo da questo» apre un nuovo articolo già compilato con nome, produttore, link, foto e i valori del catalogo; il primo salvataggio elenca le misure da controllare e chiede di confermarle."
+            ]
+          },
+          {
+            "title": "Foto e modelli 3D degli articoli",
+            "body": [
+              "Ogni articolo della Libreria Ferramenta può avere una foto e, per cerniere e maniglie, un modello STEP, disegnato nella vista 3D, nel Composer e nel render al posto della ferramenta semplificata. Senza il file si disegna la ferramenta semplificata come prima; fori e programmi CNC non cambiano."
+            ]
+          },
+          {
+            "title": "Controllo della lama della foratrice",
+            "body": [
+              "Configurazione tecnologica › Formato di output ha tre nuove righe facoltative per i file di Maestro: la configurazione macchina (.cfgx), che dice lungo quale asse taglia ogni lama della foratrice (per esempio il mandrino 66 solo lungo X), l'attrezzaggio (.atrx), che dice quale utensile è montato su quale mandrino, e il magazzino materiali (MaterialStore.mstx o un .csv di importazione).",
+              "Prima di generare i programmi CNC, la finestra Utensili mancanti avvisa quando uno scasso schiena o una cava del fondo cassetto affidato a una lama della foratrice corre su un asse che quella lama non può tagliare, o quando la lama non è montata su nessun mandrino lama, e permette di scegliere subito un altro utensile. Con il magazzino, un pezzo venato viene girato come lo poserà il nesting, con la venatura lungo quella della lastra. È un avviso, mai un blocco."
+            ]
+          },
+          {
+            "title": "Materiali nel magazzino di Maestro",
+            "body": [
+              "Con il magazzino materiali impostato, prima di generare i programmi CNC Cabinet Designer controlla che ogni materiale dei pezzi sia nel magazzino allo spessore richiesto (nome e spessore devono coincidere, maiuscole a parte), così un nesting in Maestro non si ferma per un materiale mancante.",
+              "Sono elencati materiali mancanti, spessori mancanti (con quelli che il magazzino ha), nomi scritti diversamente (faggio americano contro faggio_americano) e pezzi senza materiale; OK genera comunque, Annulla si ferma senza scrivere nulla."
+            ]
+          },
+          {
+            "title": "Catalogo materiali per Maestro",
+            "body": [
+              "Il nuovo pulsante «Esporta per Maestro…» nel catalogo materiali scrive il file MaterialStore.csv che Maestro importa: una riga per materiale e spessore ammesso, lastra 3660 × 2200, quantità illimitata, venatura dal materiale. Un materiale senza spessori ammessi viene scritto a 18 mm e il messaggio finale lo dice."
+            ]
+          },
+          {
+            "title": "Assistente AI",
+            "body": [
+              "vede e muove la vista 3D: L'assistente ora vede esattamente quello che vedi tu (zoom e angolazione compresi) e muove la vista come gli chiedi, in Cabinet Designer e nel Composer: «un po' più a destra» o «più dall'alto» girano la camera attorno a ciò che sta guardando, «spostati a sinistra» la fa scorrere, «fammi vedere bene quest'angolo» inquadra un angolo del mobile, un pannello, un modulo della stanza o un punto e ci si avvicina.",
+              "Può leggere e impostare un punto di vista esatto e, dopo ogni movimento, guardare il risultato e correggerlo. Ogni cambio d'inquadratura è un movimento morbido, anche quando ne chiedi diversi uno dopo l'altro. Il progetto non cambia mai."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "gli stessi controlli di Cabinet Designer: Prima di generare i programmi CNC di una stanza, il Composer ora avvisa anche quando l'utensile dello scasso schiena o della cava del fondo è più largo della cava (dal .tlgx), quando una lama della foratrice non può tagliarne l'asse e quando un materiale o uno spessore manca dal magazzino di Maestro, su tutti i moduli della stanza. Gli utensili sono congelati nei moduli: il messaggio dice di impostarli in Cabinet Designer e riesportare il modulo."
+            ]
+          },
+          {
+            "title": "Pomoli a due fori",
+            "body": [
+              "Un pomolo il cui articolo dichiara un interasse viene ora forato con due fori ed è sempre disegnato come un pomolo. Un pomolo senza interasse proprio mantiene il foro singolo."
+            ]
+          },
+          {
+            "title": "Avvisi delle lavorazioni",
+            "body": [
+              "Dopo la generazione dei programmi CNC gli avvisi si aprono in una finestra che si adatta al contenuto e scorre, con tutti gli avvisi elencati (prima una lista lunga spingeva il pulsante OK fuori dallo schermo e si fermava a 12), più Copia negli appunti e Salva…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Vista 3D",
+            "body": [
+              "Dopo uno zoom con la rotellina in vista prospettica, il mobile ora continua a ruotare attorno al punto che stavi guardando."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "new": [
+          {
+            "title": "Floor-plan cabinet",
+            "body": [
+              "concave plans and curves: The outline drawn in your CAD program may now also be concave: an L-shaped or U-shaped unit, a niche with a notch. Arcs, circles, ellipses, splines and polyline bulges are accepted too: on import every curve is cut into straight sides of equal length, set in Technology configuration › DXF files › Segment length (100 mm by default); straight stretches stay one side.",
+              "At a re-entrant corner two sides meet on a symmetric mitre; a door or a back wall there is refused. In the CNC program an inside corner of the outline is reported, because the bit leaves its radius there."
+            ]
+          },
+          {
+            "title": "Floor-plan cabinet",
+            "body": [
+              "mitred doors and angled hinges: A door beside a side at an angle can now have mitred side edges (door option Side edges: Straight / Mitred). The door and the side are cut on the same mitre with the 5-axis blade, the gap is perpendicular to the cut and the door opens clear of the side.",
+              "The hinge catalogue has a new Mounting angle, with two new originals at +30 and +45 degrees; on a side the hinge angle must match the angle of the corner. With a full-width top or bottom the doors now sit inside the drawing, so the boards stay on the DXF outline and cover them. Chapter 19 of the user manual explains everything."
+            ]
+          },
+          {
+            "title": "Slanted-top cabinet",
+            "body": [
+              "usable slanted bay: The new option \"Usable slanted bay\" brings the inside of the cabinet up under the inclined top, instead of stopping at the lower ceiling. A horizontal divider under the slope is bevelled against the top with the 5-axis blade and doweled to it along its own length.",
+              "Shelves stay in the rectangular part of each bay, drawers are not offered in a bay cut by the top, and a door follows the shape of its bay. Off by default: saved projects do not change."
+            ]
+          },
+          {
+            "title": "Manufacturers' catalogue",
+            "body": [
+              "The Hardware Library menu has a new \"Manufacturers' catalogue…\": hinges, handles, drawer runners, sliding door kits, feet, shelf pins and joint fittings from the makers' catalogues, with their links and technical values, already inside the program (nothing to import). Photos are downloaded from the maker's own page the first time you look at them.",
+              "\"Create article from this\" opens a new article already filled with name, maker, link, photo and the values from the catalogue; the first save lists the measures to check and asks you to confirm them."
+            ]
+          },
+          {
+            "title": "Photos and 3D models of articles",
+            "body": [
+              "Every Hardware Library article can have a photo and, for hinges and handles, a STEP model, drawn in the 3D view, in the Composer and in the render in place of the simplified hardware. Without the file the simplified hardware is drawn as before; holes and CNC programs do not change."
+            ]
+          },
+          {
+            "title": "Boring-head blade direction",
+            "body": [
+              "Technology configuration › Output format has three new optional rows for Maestro files: the machine configuration (.cfgx), which says along which axis each boring-head blade cuts (for example spindle 66 only along X), the tool equipment (.atrx), which says which tool is mounted on which spindle, and the material store (MaterialStore.mstx or an import .csv).",
+              "Before generating the CNC programs, the Missing tools window warns when a back groove or a drawer bottom groove named for a boring-head blade runs along an axis that blade cannot cut, or when the blade is mounted on no blade spindle, and lets you pick another tool right there. With the material store set, a grained piece is turned as nesting will lay it, with the grain along the sheet's. It is a warning, never a block."
+            ]
+          },
+          {
+            "title": "Materials in the Maestro store",
+            "body": [
+              "With the material store set, before generating the CNC programs Cabinet Designer checks that every material of the pieces is in the store at the thickness needed (name and thickness must match, case aside), so a nesting in Maestro does not stop for a missing material.",
+              "Missing materials, missing thicknesses (with the ones the store has), names spelt differently (faggio americano against faggio_americano) and pieces without material are listed; OK generates anyway, Cancel stops with nothing written."
+            ]
+          },
+          {
+            "title": "Material catalogue for Maestro",
+            "body": [
+              "The new \"Export for Maestro…\" button in the material catalogue writes the MaterialStore.csv file that Maestro imports: one row per material and admitted thickness, sheet 3660 × 2200, unlimited quantity, grain from the material. A material with no admitted thickness is written at 18 mm and the message at the end says so."
+            ]
+          },
+          {
+            "title": "AI assistant",
+            "body": [
+              "eyes on the 3D view: The assistant now sees exactly what you see (zoom and angle included) and moves the view as you ask, in Cabinet Designer and in the Composer: \"a bit more to the right\" or \"more from above\" turns the camera round what it is looking at, \"move to the left\" slides it, \"show me this corner closely\" frames a corner of the cabinet, a panel, a module of the room or a point and comes close to it.",
+              "It can read and set an exact point of view and, after each move, look at the result and correct it. Every change of framing is a smooth movement, also when you ask for several one after the other. The project never changes."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "the same checks as Cabinet Designer: Before generating the CNC programs of a room the Composer now also warns when the back groove or drawer bottom groove tool is wider than the groove (from the .tlgx), when a boring-head blade cannot cut the groove's axis, and when a material or thickness is missing from the Maestro material store, over every module of the room. The tools are frozen in the modules, so the message says to set the tool in Cabinet Designer and export the module again."
+            ]
+          },
+          {
+            "title": "Knobs with two holes",
+            "body": [
+              "A knob whose article states a hole spacing is now drilled with two holes and still drawn as one knob. A knob without its own spacing keeps its single hole."
+            ]
+          },
+          {
+            "title": "Machining warnings",
+            "body": [
+              "After generating the CNC programs the warnings now open in a window that fits its content and scrolls, with every warning listed (before, a long list pushed the OK button off the screen and stopped at 12), plus Copy to clipboard and Save…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "3D view",
+            "body": [
+              "After zooming with the mouse wheel in perspective view, the cabinet now keeps turning around the point you were looking at."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "new": [
+          {
+            "title": "Meuble sur plan",
+            "body": [
+              "plans concaves et courbes: Le contour dessiné dans votre CAO peut désormais être concave : un meuble en L ou en U, une niche avec un décrochement. Arcs, cercles, ellipses, splines et polylignes à arrondis sont acceptés : à l'import chaque courbe devient une suite de côtés droits de longueur égale, réglée dans Configuration technologique › Fichiers DXF › Longueur de segment (100 mm par défaut) ; les tronçons droits restent un seul côté.",
+              "À un sommet rentrant, deux côtés se rejoignent sur une coupe d'onglet symétrique ; une porte ou un dos y est refusé. Dans le programme CNC, un angle intérieur du contour est signalé, car la fraise y laisse son rayon."
+            ]
+          },
+          {
+            "title": "Meuble sur plan",
+            "body": [
+              "portes à onglet et charnières inclinées: Une porte à côté d'un côté en biais peut désormais avoir des chants latéraux à onglet (option de la porte Chants latéraux : Droits / À onglet). La porte et le côté sont coupés sur le même onglet avec la lame 5 axes, le jeu est perpendiculaire à la coupe et la porte s'ouvre sans toucher le côté.",
+              "Le catalogue des charnières a un nouvel Angle de montage, avec deux originaux à +30 et +45 degrés ; sur un côté l'angle de la charnière doit correspondre à celui du sommet. Avec un dessus ou un fond pleine largeur, les portes restent à l'intérieur du dessin : les panneaux suivent le contour du DXF et les couvrent. Le chapitre 19 du manuel explique tout."
+            ]
+          },
+          {
+            "title": "Meuble à dessus incliné",
+            "body": [
+              "niche inclinée utilisable: La nouvelle option « Niche inclinée utilisable » amène l'intérieur du meuble jusque sous le dessus incliné, au lieu de s'arrêter au plafond le plus bas. Une séparation horizontale sous la pente est biseautée contre le dessus avec la lame 5 axes et tourillonnée sur sa propre longueur.",
+              "Les étagères restent dans la partie rectangulaire de chaque niche, les tiroirs ne sont pas proposés dans une niche coupée par le dessus et une porte suit la forme de sa niche. Désactivée par défaut : les projets enregistrés ne changent pas."
+            ]
+          },
+          {
+            "title": "Catalogue des fabricants",
+            "body": [
+              "Le menu Bibliothèque de quincaillerie a un nouveau « Catalogue des fabricants… » : charnières, poignées, coulisses, kits de portes coulissantes, pieds, taquets et ferrures d'assemblage des catalogues des fabricants, avec leurs liens et valeurs techniques, déjà dans le programme (rien à importer). Les photos sont téléchargées depuis la page du fabricant la première fois que vous les regardez.",
+              "« Créer un article à partir de celui-ci » ouvre un nouvel article déjà rempli avec nom, fabricant, lien, photo et les valeurs du catalogue ; le premier enregistrement liste les cotes à vérifier et vous demande de les confirmer."
+            ]
+          },
+          {
+            "title": "Photos et modèles 3D des articles",
+            "body": [
+              "Chaque article de la Bibliothèque de quincaillerie peut avoir une photo et, pour charnières et poignées, un modèle STEP, dessiné dans la vue 3D, dans le Composer et dans le rendu à la place de la quincaillerie simplifiée. Sans le fichier, la quincaillerie simplifiée est dessinée comme avant ; perçages et programmes CNC ne changent pas."
+            ]
+          },
+          {
+            "title": "Sens de la lame du groupe de perçage",
+            "body": [
+              "Configuration technologique › Format de sortie a trois nouvelles lignes facultatives pour les fichiers Maestro : la configuration machine (.cfgx), qui indique le long de quel axe coupe chaque lame du groupe de perçage (par exemple la broche 66 seulement le long de X), l'outillage (.atrx), qui indique quel outil est monté sur quelle broche, et le magasin matériaux (MaterialStore.mstx ou un .csv d'import).",
+              "Avant de générer les programmes CNC, la fenêtre Outils manquants avertit quand une rainure de dos ou de fond de tiroir confiée à une lame du groupe de perçage suit un axe que cette lame ne peut pas couper, ou quand la lame n'est montée sur aucune broche lame, et permet de choisir tout de suite un autre outil. Avec le magasin, une pièce veinée est tournée comme le nesting la posera, le fil le long de celui du panneau. C'est un avertissement, jamais un blocage."
+            ]
+          },
+          {
+            "title": "Matériaux dans le magasin Maestro",
+            "body": [
+              "Avec le magasin matériaux défini, avant de générer les programmes CNC Cabinet Designer vérifie que chaque matériau des pièces est dans le magasin à l'épaisseur voulue (nom et épaisseur doivent correspondre, casse mise à part), pour qu'un nesting dans Maestro ne s'arrête pas faute de matériau.",
+              "Sont listés les matériaux manquants, les épaisseurs manquantes (avec celles que le magasin possède), les noms écrits différemment (faggio americano contre faggio_americano) et les pièces sans matériau ; OK génère quand même, Annuler s'arrête sans rien écrire."
+            ]
+          },
+          {
+            "title": "Catalogue des matériaux pour Maestro",
+            "body": [
+              "Le nouveau bouton « Exporter pour Maestro… » du catalogue des matériaux écrit le fichier MaterialStore.csv que Maestro importe : une ligne par matériau et épaisseur admise, panneau 3660 × 2200, quantité illimitée, fil d'après le matériau. Un matériau sans épaisseur admise est écrit à 18 mm et le message final le dit."
+            ]
+          },
+          {
+            "title": "Assistant IA",
+            "body": [
+              "il voit et déplace la vue 3D: L'assistant voit désormais exactement ce que vous voyez (zoom et angle compris) et déplace la vue comme vous le demandez, dans Cabinet Designer et dans le Composer : « un peu plus à droite » ou « plus d'en haut » fait tourner la caméra autour de ce qu'elle regarde, « décale-toi à gauche » la fait glisser, « montre-moi bien ce coin » cadre un coin du meuble, un panneau, un module de la pièce ou un point et s'en approche.",
+              "Il peut lire et définir un point de vue exact et, après chaque mouvement, regarder le résultat et le corriger. Chaque changement de cadrage est un mouvement fluide, même quand vous en demandez plusieurs à la suite. Le projet ne change jamais."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "les mêmes contrôles que Cabinet Designer: Avant de générer les programmes CNC d'une pièce, le Composer avertit désormais aussi quand l'outil de la rainure de dos ou de fond de tiroir est plus large que la rainure (d'après le .tlgx), quand une lame du groupe de perçage ne peut pas couper l'axe de la rainure et quand un matériau ou une épaisseur manque au magasin Maestro, sur tous les modules de la pièce. Les outils sont figés dans les modules : le message dit de les régler dans Cabinet Designer et de réexporter le module."
+            ]
+          },
+          {
+            "title": "Boutons à deux trous",
+            "body": [
+              "Un bouton dont l'article indique un entraxe est désormais percé de deux trous et toujours dessiné comme un bouton. Un bouton sans entraxe propre garde son trou unique."
+            ]
+          },
+          {
+            "title": "Avertissements d'usinage",
+            "body": [
+              "Après la génération des programmes CNC, les avertissements s'ouvrent dans une fenêtre qui s'adapte à son contenu et défile, avec tous les avertissements listés (avant, une longue liste poussait le bouton OK hors de l'écran et s'arrêtait à 12), plus Copier dans le presse-papiers et Enregistrer…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Vue 3D",
+            "body": [
+              "Après un zoom avec la molette en vue perspective, le meuble continue désormais de tourner autour du point que vous regardiez."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "new": [
+          {
+            "title": "Grundriss-Möbel",
+            "body": [
+              "konkave Grundrisse und Kurven: Der im CAD gezeichnete Umriss darf jetzt auch konkav sein: ein L- oder U-förmiges Möbel, eine Nische mit Versprung. Bögen, Kreise, Ellipsen, Splines und Polylinien mit Rundungen werden akzeptiert: Beim Import wird jede Kurve in gerade Seiten gleicher Länge zerlegt, einstellbar unter Technologiekonfiguration › DXF-Dateien › Segmentlänge (standardmäßig 100 mm); gerade Abschnitte bleiben eine Seite.",
+              "An einer einspringenden Ecke treffen zwei Seiten auf einer symmetrischen Gehrung zusammen; eine Tür oder Rückwand dort wird abgelehnt. Im CNC-Programm wird eine Innenecke des Umrisses gemeldet, weil der Fräser dort seinen Radius stehen lässt."
+            ]
+          },
+          {
+            "title": "Grundriss-Möbel",
+            "body": [
+              "Türen mit Gehrung und abgewinkelte Scharniere: Eine Tür neben einer schrägen Seite kann jetzt seitliche Gehrungskanten haben (Türoption Seitenkanten: Gerade / Gehrung). Tür und Seite werden mit dem 5-Achs-Sägeblatt auf derselben Gehrung geschnitten, die Fuge steht senkrecht zum Schnitt und die Tür öffnet, ohne die Seite zu berühren.",
+              "Der Scharnierkatalog hat den neuen Montagewinkel, mit zwei neuen Originalen bei +30 und +45 Grad; an einer Seite muss der Scharnierwinkel dem Winkel der Ecke entsprechen. Mit durchgehendem Oberboden oder Boden liegen die Türen jetzt innerhalb der Zeichnung, sodass die Platten auf dem DXF-Umriss bleiben und sie abdecken. Kapitel 19 des Handbuchs erklärt alles."
+            ]
+          },
+          {
+            "title": "Möbel mit schrägem Oberboden",
+            "body": [
+              "nutzbares Schrägfach: Die neue Option „Nutzbares Schrägfach“ führt den Innenraum des Möbels bis unter den schrägen Oberboden, statt an der niedrigeren Decke aufzuhören. Ein waagerechter Zwischenboden unter der Schräge wird mit dem 5-Achs-Sägeblatt gegen den Oberboden abgeschrägt und entlang seiner eigenen Länge verdübelt.",
+              "Fachböden bleiben im rechteckigen Teil jedes Fachs, Schubkästen werden in einem vom Oberboden angeschnittenen Fach nicht angeboten, und eine Tür folgt der Form ihres Fachs. Standardmäßig aus: gespeicherte Projekte ändern sich nicht."
+            ]
+          },
+          {
+            "title": "Herstellerkatalog",
+            "body": [
+              "Das Menü Beschlagbibliothek hat den neuen „Herstellerkatalog…“: Scharniere, Griffe, Schubkastenführungen, Schiebetür-Sets, Füße, Bodenträger und Verbindungsbeschläge aus den Herstellerkatalogen, mit Links und technischen Werten, bereits im Programm (nichts zu importieren). Fotos werden beim ersten Ansehen von der Seite des Herstellers geladen.",
+              "„Artikel daraus erstellen“ öffnet einen neuen Artikel, bereits ausgefüllt mit Name, Hersteller, Link, Foto und den Katalogwerten; das erste Speichern listet die zu prüfenden Maße auf und bittet um Bestätigung."
+            ]
+          },
+          {
+            "title": "Fotos und 3D-Modelle der Artikel",
+            "body": [
+              "Jeder Artikel der Beschlagbibliothek kann ein Foto und, bei Scharnieren und Griffen, ein STEP-Modell haben, das in der 3D-Ansicht, im Composer und im Rendering anstelle des vereinfachten Beschlags gezeichnet wird. Ohne Datei wird wie bisher der vereinfachte Beschlag gezeichnet; Bohrungen und CNC-Programme ändern sich nicht."
+            ]
+          },
+          {
+            "title": "Richtung des Bohraggregat-Sägeblatts",
+            "body": [
+              "Technologiekonfiguration › Ausgabeformat hat drei neue optionale Zeilen für Maestro-Dateien: die Maschinenkonfiguration (.cfgx), die angibt, entlang welcher Achse jedes Sägeblatt des Bohraggregats schneidet (zum Beispiel Spindel 66 nur entlang X), die Werkzeugbestückung (.atrx), die angibt, welches Werkzeug auf welcher Spindel sitzt, und das Materiallager (MaterialStore.mstx oder eine Import-.csv).",
+              "Vor dem Erzeugen der CNC-Programme warnt das Fenster Fehlende Werkzeuge, wenn eine Rückwand- oder Schubkastenbodennut, die einem Bohraggregat-Sägeblatt zugewiesen ist, auf einer Achse verläuft, die dieses Sägeblatt nicht schneiden kann, oder wenn das Sägeblatt auf keiner Sägeblattspindel sitzt, und lässt Sie sofort ein anderes Werkzeug wählen. Mit Materiallager wird ein gemasertes Teil so gedreht, wie das Nesting es auflegt, mit der Maserung entlang der Platte. Es ist eine Warnung, nie eine Sperre."
+            ]
+          },
+          {
+            "title": "Materialien im Maestro-Lager",
+            "body": [
+              "Ist das Materiallager eingestellt, prüft Cabinet Designer vor dem Erzeugen der CNC-Programme, dass jedes Material der Teile in der benötigten Stärke im Lager ist (Name und Stärke müssen übereinstimmen, Groß-/Kleinschreibung egal), damit ein Nesting in Maestro nicht wegen eines fehlenden Materials anhält.",
+              "Aufgelistet werden fehlende Materialien, fehlende Stärken (mit denen, die das Lager hat), anders geschriebene Namen (faggio americano gegenüber faggio_americano) und Teile ohne Material; OK erzeugt trotzdem, Abbrechen hält an, ohne etwas zu schreiben."
+            ]
+          },
+          {
+            "title": "Materialkatalog für Maestro",
+            "body": [
+              "Die neue Schaltfläche „Für Maestro exportieren…“ im Materialkatalog schreibt die Datei MaterialStore.csv, die Maestro importiert: eine Zeile pro Material und zulässiger Stärke, Platte 3660 × 2200, unbegrenzte Menge, Maserung aus dem Material. Ein Material ohne zulässige Stärken wird mit 18 mm geschrieben, und die Meldung am Ende sagt es."
+            ]
+          },
+          {
+            "title": "KI-Assistent",
+            "body": [
+              "sieht und bewegt die 3D-Ansicht: Der Assistent sieht jetzt genau das, was Sie sehen (Zoom und Blickwinkel inklusive), und bewegt die Ansicht nach Ihren Wünschen, in Cabinet Designer und im Composer: „etwas mehr nach rechts“ oder „mehr von oben“ dreht die Kamera um das, was sie anschaut, „schieb nach links“ verschiebt sie, „zeig mir diese Ecke genau“ rahmt eine Ecke des Möbels, eine Platte, ein Modul des Raums oder einen Punkt ein und fährt heran.",
+              "Er kann einen genauen Standpunkt lesen und setzen und nach jeder Bewegung das Ergebnis ansehen und korrigieren. Jeder Wechsel der Ansicht ist eine weiche Bewegung, auch wenn Sie mehrere nacheinander verlangen. Das Projekt ändert sich nie."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "dieselben Prüfungen wie Cabinet Designer: Vor dem Erzeugen der CNC-Programme eines Raums warnt der Composer jetzt auch, wenn das Werkzeug der Rückwand- oder Schubkastenbodennut breiter als die Nut ist (laut .tlgx), wenn ein Bohraggregat-Sägeblatt die Achse der Nut nicht schneiden kann und wenn ein Material oder eine Stärke im Maestro-Materiallager fehlt, über alle Module des Raums. Die Werkzeuge sind in den Modulen eingefroren: Die Meldung sagt, sie in Cabinet Designer einzustellen und das Modul neu zu exportieren."
+            ]
+          },
+          {
+            "title": "Knöpfe mit zwei Bohrungen",
+            "body": [
+              "Ein Knopf, dessen Artikel einen Lochabstand angibt, wird jetzt mit zwei Bohrungen gebohrt und weiterhin als ein Knopf gezeichnet. Ein Knopf ohne eigenen Lochabstand behält seine einzelne Bohrung."
+            ]
+          },
+          {
+            "title": "Bearbeitungswarnungen",
+            "body": [
+              "Nach dem Erzeugen der CNC-Programme öffnen sich die Warnungen jetzt in einem Fenster, das sich dem Inhalt anpasst und scrollt, mit allen Warnungen (vorher schob eine lange Liste die OK-Schaltfläche aus dem Bildschirm und hörte bei 12 auf), dazu In die Zwischenablage kopieren und Speichern…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "3D-Ansicht",
+            "body": [
+              "Nach dem Zoomen mit dem Mausrad in der Perspektivansicht dreht sich das Möbel jetzt weiter um den Punkt, den Sie betrachtet haben."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "new": [
+          {
+            "title": "Mueble de planta",
+            "body": [
+              "plantas cóncavas y curvas: El contorno dibujado en tu CAD ahora también puede ser cóncavo: un mueble en L o en U, un nicho con un entrante. Se aceptan arcos, círculos, elipses, splines y polilíneas con redondeos: al importar, cada curva se convierte en una serie de lados rectos de igual longitud, ajustada en Configuración tecnológica › Archivos DXF › Longitud de segmento (100 mm por defecto); los tramos rectos quedan como un solo lado.",
+              "En un vértice entrante dos laterales se encuentran en un inglete simétrico; una puerta o una trasera ahí se rechaza. En el programa CNC se señala un ángulo interior del contorno, porque la fresa deja allí su radio."
+            ]
+          },
+          {
+            "title": "Mueble de planta",
+            "body": [
+              "puertas a inglete y bisagras en ángulo: Una puerta junto a un lateral en ángulo puede tener ahora los cantos laterales a inglete (opción de la puerta Cantos laterales: Rectos / A inglete). Puerta y lateral se cortan en el mismo inglete con la sierra de 5 ejes, la holgura es perpendicular al corte y la puerta se abre sin tocar el lateral.",
+              "El catálogo de bisagras tiene el nuevo Ángulo de montaje, con dos originales a +30 y +45 grados; en un lateral el ángulo de la bisagra debe coincidir con el del vértice. Con techo o suelo de ancho completo las puertas quedan dentro del dibujo, así los tableros siguen el contorno del DXF y las cubren. El capítulo 19 del manual lo explica todo."
+            ]
+          },
+          {
+            "title": "Mueble de techo inclinado",
+            "body": [
+              "hueco inclinado aprovechable: La nueva opción «Hueco inclinado aprovechable» lleva el interior del mueble hasta debajo del techo inclinado, en lugar de detenerse en el techo más bajo. Una división horizontal bajo la pendiente se bisela contra el techo con la sierra de 5 ejes y se fija con espigas a lo largo de su propia longitud.",
+              "Los estantes quedan en la parte rectangular de cada hueco, los cajones no se ofrecen en un hueco cortado por el techo y una puerta sigue la forma de su hueco. Desactivada por defecto: los proyectos guardados no cambian."
+            ]
+          },
+          {
+            "title": "Catálogo de fabricantes",
+            "body": [
+              "El menú Biblioteca de herrajes tiene el nuevo «Catálogo de fabricantes…»: bisagras, tiradores, guías, kits de puertas correderas, patas, soportes de estante y herrajes de unión de los catálogos de los fabricantes, con sus enlaces y valores técnicos, ya dentro del programa (nada que importar). Las fotos se descargan de la página del fabricante la primera vez que las miras.",
+              "«Crear artículo a partir de este» abre un artículo nuevo ya rellenado con nombre, fabricante, enlace, foto y los valores del catálogo; el primer guardado lista las medidas a comprobar y pide confirmarlas."
+            ]
+          },
+          {
+            "title": "Fotos y modelos 3D de los artículos",
+            "body": [
+              "Cada artículo de la Biblioteca de herrajes puede tener una foto y, para bisagras y tiradores, un modelo STEP, dibujado en la vista 3D, en el Composer y en el render en lugar del herraje simplificado. Sin el archivo se dibuja el herraje simplificado como antes; taladros y programas CNC no cambian."
+            ]
+          },
+          {
+            "title": "Dirección de la sierra del grupo de taladrado",
+            "body": [
+              "Configuración tecnológica › Formato de salida tiene tres nuevas filas opcionales para archivos de Maestro: la configuración de máquina (.cfgx), que indica a lo largo de qué eje corta cada sierra del grupo de taladrado (por ejemplo el husillo 66 solo a lo largo de X), el utillaje (.atrx), que indica qué herramienta está montada en qué husillo, y el almacén de materiales (MaterialStore.mstx o un .csv de importación).",
+              "Antes de generar los programas CNC, la ventana Herramientas que faltan avisa cuando una ranura de trasera o de fondo de cajón asignada a una sierra del grupo de taladrado corre por un eje que esa sierra no puede cortar, o cuando la sierra no está montada en ningún husillo de sierra, y permite elegir allí mismo otra herramienta. Con el almacén, una pieza con veta se gira como la colocará el nesting, con la veta a lo largo de la del tablero. Es un aviso, nunca un bloqueo."
+            ]
+          },
+          {
+            "title": "Materiales en el almacén de Maestro",
+            "body": [
+              "Con el almacén de materiales configurado, antes de generar los programas CNC Cabinet Designer comprueba que cada material de las piezas esté en el almacén con el espesor necesario (nombre y espesor deben coincidir, sin importar mayúsculas), para que un nesting en Maestro no se detenga por un material que falta.",
+              "Se listan los materiales que faltan, los espesores que faltan (con los que tiene el almacén), los nombres escritos de otra forma (faggio americano frente a faggio_americano) y las piezas sin material; OK genera de todos modos, Cancelar se detiene sin escribir nada."
+            ]
+          },
+          {
+            "title": "Catálogo de materiales para Maestro",
+            "body": [
+              "El nuevo botón «Exportar para Maestro…» del catálogo de materiales escribe el archivo MaterialStore.csv que Maestro importa: una fila por material y espesor admitido, tablero 3660 × 2200, cantidad ilimitada, veta según el material. Un material sin espesores admitidos se escribe a 18 mm y el mensaje final lo indica."
+            ]
+          },
+          {
+            "title": "Asistente IA",
+            "body": [
+              "ve y mueve la vista 3D: El asistente ve ahora exactamente lo que ves tú (zoom y ángulo incluidos) y mueve la vista como le pidas, en Cabinet Designer y en el Composer: «un poco más a la derecha» o «más desde arriba» giran la cámara alrededor de lo que está mirando, «muévete a la izquierda» la desplaza, «enséñame bien esta esquina» encuadra una esquina del mueble, un panel, un módulo de la habitación o un punto y se acerca.",
+              "Puede leer y fijar un punto de vista exacto y, después de cada movimiento, mirar el resultado y corregirlo. Cada cambio de encuadre es un movimiento suave, también cuando pides varios seguidos. El proyecto nunca cambia."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "los mismos controles que Cabinet Designer: Antes de generar los programas CNC de una habitación, el Composer ahora también avisa cuando la herramienta de la ranura de trasera o de fondo de cajón es más ancha que la ranura (según el .tlgx), cuando una sierra del grupo de taladrado no puede cortar el eje de la ranura y cuando falta un material o un espesor en el almacén de Maestro, en todos los módulos de la habitación. Las herramientas están congeladas en los módulos: el mensaje indica configurarlas en Cabinet Designer y volver a exportar el módulo."
+            ]
+          },
+          {
+            "title": "Pomos con dos taladros",
+            "body": [
+              "Un pomo cuyo artículo declara una distancia entre centros se taladra ahora con dos agujeros y se sigue dibujando como un pomo. Un pomo sin distancia propia mantiene su agujero único."
+            ]
+          },
+          {
+            "title": "Avisos de mecanizado",
+            "body": [
+              "Después de generar los programas CNC, los avisos se abren en una ventana que se ajusta a su contenido y se desplaza, con todos los avisos listados (antes, una lista larga empujaba el botón OK fuera de la pantalla y se detenía en 12), además de Copiar al portapapeles y Guardar…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Vista 3D",
+            "body": [
+              "Después de hacer zoom con la rueda del ratón en vista en perspectiva, el mueble sigue ahora girando alrededor del punto que estabas mirando."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "new": [
+          {
+            "title": "Móvel de planta",
+            "body": [
+              "plantas côncavas e curvas: O contorno desenhado no seu CAD pode agora ser também côncavo: um móvel em L ou em U, um nicho com um recorte. São aceites arcos, círculos, elipses, splines e polilinhas com concordâncias: na importação cada curva torna-se uma série de lados retos de igual comprimento, definida em Configuração tecnológica › Ficheiros DXF › Comprimento do segmento (100 mm por defeito); os troços retos ficam um só lado.",
+              "Num vértice reentrante dois laterais encontram-se num chanfro simétrico; uma porta ou umas costas aí são recusadas. No programa CNC um canto interior do contorno é assinalado, porque a fresa deixa ali o seu raio."
+            ]
+          },
+          {
+            "title": "Móvel de planta",
+            "body": [
+              "portas em chanfro e dobradiças angulares: Uma porta junto a um lateral em ângulo pode agora ter as orlas laterais em chanfro (opção da porta Orlas laterais: Retas / Em chanfro). Porta e lateral são cortados no mesmo chanfro com a serra de 5 eixos, a folga é perpendicular ao corte e a porta abre sem tocar no lateral.",
+              "O catálogo de dobradiças tem o novo Ângulo de montagem, com dois originais a +30 e +45 graus; num lateral o ângulo da dobradiça deve corresponder ao do vértice. Com tampo ou fundo de largura total as portas ficam dentro do desenho, assim as placas ficam no contorno do DXF e cobrem-nas. O capítulo 19 do manual explica tudo."
+            ]
+          },
+          {
+            "title": "Móvel de tampo inclinado",
+            "body": [
+              "vão inclinado aproveitável: A nova opção «Vão inclinado aproveitável» leva o interior do móvel até por baixo do tampo inclinado, em vez de parar no teto mais baixo. Uma divisória horizontal sob a inclinação é chanfrada contra o tampo com a serra de 5 eixos e cavilhada ao longo do seu próprio comprimento.",
+              "As prateleiras ficam na parte retangular de cada vão, as gavetas não são propostas num vão cortado pelo tampo e uma porta segue a forma do seu vão. Desligada por defeito: os projetos guardados não mudam."
+            ]
+          },
+          {
+            "title": "Catálogo de fabricantes",
+            "body": [
+              "O menu Biblioteca de ferragens tem o novo «Catálogo de fabricantes…»: dobradiças, puxadores, corrediças, kits de portas de correr, pés, suportes de prateleira e ferragens de união dos catálogos dos fabricantes, com ligações e valores técnicos, já dentro do programa (nada para importar). As fotos são descarregadas da página do fabricante na primeira vez que as vê.",
+              "«Criar artigo a partir deste» abre um artigo novo já preenchido com nome, fabricante, ligação, foto e os valores do catálogo; a primeira gravação lista as medidas a verificar e pede para as confirmar."
+            ]
+          },
+          {
+            "title": "Fotos e modelos 3D dos artigos",
+            "body": [
+              "Cada artigo da Biblioteca de ferragens pode ter uma foto e, para dobradiças e puxadores, um modelo STEP, desenhado na vista 3D, no Composer e no render em vez da ferragem simplificada. Sem o ficheiro desenha-se a ferragem simplificada como antes; furações e programas CNC não mudam."
+            ]
+          },
+          {
+            "title": "Direção da serra do grupo de furação",
+            "body": [
+              "Configuração tecnológica › Formato de saída tem três novas linhas opcionais para ficheiros do Maestro: a configuração da máquina (.cfgx), que indica ao longo de que eixo corta cada serra do grupo de furação (por exemplo o mandril 66 só ao longo de X), o ferramental (.atrx), que indica que ferramenta está montada em que mandril, e o armazém de materiais (MaterialStore.mstx ou um .csv de importação).",
+              "Antes de gerar os programas CNC, a janela Ferramentas em falta avisa quando uma ranhura de costas ou de fundo de gaveta atribuída a uma serra do grupo de furação corre num eixo que essa serra não consegue cortar, ou quando a serra não está montada em nenhum mandril de serra, e permite escolher logo outra ferramenta. Com o armazém, uma peça com veio é rodada como o nesting a colocará, com o veio ao longo do da chapa. É um aviso, nunca um bloqueio."
+            ]
+          },
+          {
+            "title": "Materiais no armazém do Maestro",
+            "body": [
+              "Com o armazém de materiais definido, antes de gerar os programas CNC o Cabinet Designer verifica que cada material das peças está no armazém com a espessura necessária (nome e espessura devem coincidir, maiúsculas à parte), para que um nesting no Maestro não pare por falta de um material.",
+              "São listados os materiais em falta, as espessuras em falta (com as que o armazém tem), os nomes escritos de outra forma (faggio americano contra faggio_americano) e as peças sem material; OK gera mesmo assim, Cancelar para sem escrever nada."
+            ]
+          },
+          {
+            "title": "Catálogo de materiais para o Maestro",
+            "body": [
+              "O novo botão «Exportar para o Maestro…» no catálogo de materiais escreve o ficheiro MaterialStore.csv que o Maestro importa: uma linha por material e espessura admitida, chapa 3660 × 2200, quantidade ilimitada, veio a partir do material. Um material sem espessuras admitidas é escrito com 18 mm e a mensagem final indica-o."
+            ]
+          },
+          {
+            "title": "Assistente IA",
+            "body": [
+              "vê e move a vista 3D: O assistente vê agora exatamente o que vê (zoom e ângulo incluídos) e move a vista como lhe pedir, no Cabinet Designer e no Composer: «um pouco mais à direita» ou «mais de cima» rodam a câmara em torno do que está a ver, «desloca-te para a esquerda» fá-la deslizar, «mostra-me bem este canto» enquadra um canto do móvel, um painel, um módulo da divisão ou um ponto e aproxima-se.",
+              "Pode ler e definir um ponto de vista exato e, depois de cada movimento, ver o resultado e corrigi-lo. Cada mudança de enquadramento é um movimento suave, mesmo quando pede vários seguidos. O projeto nunca muda."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "os mesmos controlos do Cabinet Designer: Antes de gerar os programas CNC de uma divisão, o Composer agora também avisa quando a ferramenta da ranhura de costas ou de fundo de gaveta é mais larga do que a ranhura (pelo .tlgx), quando uma serra do grupo de furação não consegue cortar o eixo da ranhura e quando falta um material ou uma espessura no armazém do Maestro, em todos os módulos da divisão. As ferramentas estão congeladas nos módulos: a mensagem diz para as definir no Cabinet Designer e exportar de novo o módulo."
+            ]
+          },
+          {
+            "title": "Puxadores-botão com dois furos",
+            "body": [
+              "Um puxador-botão cujo artigo declara um entre-eixos é agora furado com dois furos e continua desenhado como um botão. Um botão sem entre-eixos próprio mantém o furo único."
+            ]
+          },
+          {
+            "title": "Avisos de maquinação",
+            "body": [
+              "Depois de gerar os programas CNC, os avisos abrem-se numa janela que se ajusta ao conteúdo e desliza, com todos os avisos listados (antes, uma lista longa empurrava o botão OK para fora do ecrã e parava em 12), além de Copiar para a área de transferência e Guardar…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Vista 3D",
+            "body": [
+              "Depois de fazer zoom com a roda do rato na vista em perspetiva, o móvel continua agora a rodar em torno do ponto que estava a ver."
+            ]
+          }
+        ]
+      },
+      "nl": {
+        "new": [
+          {
+            "title": "Kast op plattegrond",
+            "body": [
+              "concave plattegronden en bochten: De omtrek die u in uw CAD tekent mag nu ook concaaf zijn: een L- of U-vormige kast, een nis met een inham. Bogen, cirkels, ellipsen, splines en polylijnen met afrondingen worden geaccepteerd: bij het importeren wordt elke bocht een reeks rechte zijden van gelijke lengte, in te stellen onder Technologieconfiguratie › DXF-bestanden › Segmentlengte (standaard 100 mm); rechte stukken blijven één zijde.",
+              "Op een inspringend hoekpunt komen twee zijden samen in een symmetrisch verstek; een deur of achterwand daar wordt geweigerd. In het CNC-programma wordt een binnenhoek van de omtrek gemeld, omdat de frees daar zijn radius laat staan."
+            ]
+          },
+          {
+            "title": "Kast op plattegrond",
+            "body": [
+              "deuren in verstek en scharnieren onder een hoek: Een deur naast een schuine zijde kan nu zijkanten in verstek hebben (deuroptie Zijkanten: Recht / In verstek). Deur en zijde worden met het 5-assige zaagblad op hetzelfde verstek gezaagd, de naad staat haaks op de zaagsnede en de deur opent zonder de zijde te raken.",
+              "De scharniercatalogus heeft de nieuwe Montagehoek, met twee nieuwe originelen op +30 en +45 graden; op een zijde moet de scharnierhoek overeenkomen met de hoek van het hoekpunt. Met een bovenblad of bodem over de volle breedte liggen de deuren nu binnen de tekening, zodat de platen op de DXF-omtrek blijven en ze afdekken. Hoofdstuk 19 van de handleiding legt alles uit."
+            ]
+          },
+          {
+            "title": "Kast met schuin bovenblad",
+            "body": [
+              "bruikbaar schuin vak: De nieuwe optie \"Bruikbaar schuin vak\" brengt de binnenkant van de kast tot onder het schuine bovenblad, in plaats van te stoppen bij het laagste plafond. Een horizontale tussenwand onder de helling wordt met het 5-assige zaagblad tegen het bovenblad afgeschuind en over zijn eigen lengte gedeuveld.",
+              "Legplanken blijven in het rechthoekige deel van elk vak, laden worden niet aangeboden in een vak dat door het bovenblad wordt afgesneden en een deur volgt de vorm van zijn vak. Standaard uit: opgeslagen projecten veranderen niet."
+            ]
+          },
+          {
+            "title": "Fabrikantencatalogus",
+            "body": [
+              "Het menu Beslagbibliotheek heeft de nieuwe \"Fabrikantencatalogus…\": scharnieren, grepen, ladegeleiders, schuifdeursets, poten, plankdragers en verbindingsbeslag uit de catalogi van de fabrikanten, met links en technische waarden, al in het programma (niets te importeren). Foto's worden de eerste keer dat u ze bekijkt van de pagina van de fabrikant gedownload.",
+              "\"Artikel hiervan maken\" opent een nieuw artikel dat al is ingevuld met naam, fabrikant, link, foto en de catalogus­waarden; bij de eerste keer opslaan worden de te controleren maten getoond en wordt om bevestiging gevraagd."
+            ]
+          },
+          {
+            "title": "Foto's en 3D-modellen van artikelen",
+            "body": [
+              "Elk artikel van de Beslagbibliotheek kan een foto hebben en, voor scharnieren en grepen, een STEP-model, getekend in de 3D-weergave, in de Composer en in de render in plaats van het vereenvoudigde beslag. Zonder bestand wordt het vereenvoudigde beslag getekend zoals voorheen; boringen en CNC-programma's veranderen niet."
+            ]
+          },
+          {
+            "title": "Richting van het zaagblad van de boorunit",
+            "body": [
+              "Technologieconfiguratie › Uitvoerformaat heeft drie nieuwe optionele regels voor Maestro-bestanden: de machineconfiguratie (.cfgx), die zegt langs welke as elk zaagblad van de boorunit zaagt (bijvoorbeeld spindel 66 alleen langs X), de gereedschapsbezetting (.atrx), die zegt welk gereedschap op welke spindel zit, en het materiaalmagazijn (MaterialStore.mstx of een import-.csv).",
+              "Vóór het genereren van de CNC-programma's waarschuwt het venster Ontbrekend gereedschap wanneer een achterwand- of ladebodemgroef die aan een zaagblad van de boorunit is toegewezen langs een as loopt die dat zaagblad niet kan zagen, of wanneer het zaagblad op geen enkele zaagspindel zit, en kunt u er meteen ander gereedschap kiezen. Met het magazijn wordt een generfd deel gedraaid zoals de nesting het neerlegt, met de nerf langs die van de plaat. Het is een waarschuwing, nooit een blokkade."
+            ]
+          },
+          {
+            "title": "Materialen in het Maestro-magazijn",
+            "body": [
+              "Met het materiaalmagazijn ingesteld controleert Cabinet Designer vóór het genereren van de CNC-programma's of elk materiaal van de delen in de nodige dikte in het magazijn staat (naam en dikte moeten overeenkomen, hoofdletters buiten beschouwing), zodat een nesting in Maestro niet stopt door een ontbrekend materiaal.",
+              "Ontbrekende materialen, ontbrekende diktes (met de diktes die het magazijn heeft), anders gespelde namen (faggio americano tegenover faggio_americano) en delen zonder materiaal worden opgesomd; OK genereert toch, Annuleren stopt zonder iets te schrijven."
+            ]
+          },
+          {
+            "title": "Materiaalcatalogus voor Maestro",
+            "body": [
+              "De nieuwe knop \"Exporteren voor Maestro…\" in de materiaalcatalogus schrijft het bestand MaterialStore.csv dat Maestro importeert: één regel per materiaal en toegestane dikte, plaat 3660 × 2200, onbeperkte hoeveelheid, nerf volgens het materiaal. Een materiaal zonder toegestane diktes wordt op 18 mm geschreven en de melding aan het eind zegt dat."
+            ]
+          },
+          {
+            "title": "AI-assistent",
+            "body": [
+              "ziet en beweegt de 3D-weergave: De assistent ziet nu precies wat u ziet (zoom en hoek inbegrepen) en beweegt de weergave zoals u vraagt, in Cabinet Designer en in de Composer: \"iets meer naar rechts\" of \"meer van boven\" draait de camera rond waar hij naar kijkt, \"schuif naar links\" verschuift hem, \"laat deze hoek goed zien\" kadert een hoek van de kast, een paneel, een module van de ruimte of een punt in en komt dichterbij.",
+              "Hij kan een exact standpunt lezen en instellen en na elke beweging het resultaat bekijken en corrigeren. Elke wisseling van kadrering is een vloeiende beweging, ook als u er meerdere achter elkaar vraagt. Het project verandert nooit."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "dezelfde controles als Cabinet Designer: Vóór het genereren van de CNC-programma's van een ruimte waarschuwt de Composer nu ook wanneer het gereedschap van de achterwand- of ladebodemgroef breder is dan de groef (volgens de .tlgx), wanneer een zaagblad van de boorunit de as van de groef niet kan zagen en wanneer een materiaal of dikte ontbreekt in het Maestro-materiaalmagazijn, over alle modules van de ruimte. Het gereedschap is in de modules bevroren: de melding zegt het in Cabinet Designer in te stellen en de module opnieuw te exporteren."
+            ]
+          },
+          {
+            "title": "Knoppen met twee gaten",
+            "body": [
+              "Een knop waarvan het artikel een gatafstand opgeeft, wordt nu met twee gaten geboord en nog steeds als één knop getekend. Een knop zonder eigen gatafstand houdt zijn enkele gat."
+            ]
+          },
+          {
+            "title": "Bewerkingswaarschuwingen",
+            "body": [
+              "Na het genereren van de CNC-programma's openen de waarschuwingen nu in een venster dat zich aanpast aan de inhoud en scrolt, met alle waarschuwingen (voorheen duwde een lange lijst de OK-knop van het scherm en stopte bij 12), plus Kopiëren naar klembord en Opslaan…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "3D-weergave",
+            "body": [
+              "Na zoomen met het muiswiel in perspectiefweergave blijft de kast nu draaien rond het punt waar u naar keek."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "new": [
+          {
+            "title": "Szafka z rzutu",
+            "body": [
+              "rzuty wklęsłe i krzywe: Obrys narysowany w programie CAD może teraz być także wklęsły: szafka w kształcie L lub U, wnęka z uskokiem. Akceptowane są łuki, okręgi, elipsy, splajny i polilinie z zaokrągleniami: przy imporcie każda krzywa zamienia się w serię prostych boków o równej długości, ustawianej w Konfiguracja technologiczna › Pliki DXF › Długość segmentu (domyślnie 100 mm); proste odcinki pozostają jednym bokiem.",
+              "W wierzchołku wklęsłym dwa boki spotykają się na symetrycznym ukosie; drzwi lub plecy w tym miejscu są odrzucane. W programie CNC zgłaszany jest narożnik wewnętrzny obrysu, bo frez zostawia tam swój promień."
+            ]
+          },
+          {
+            "title": "Szafka z rzutu",
+            "body": [
+              "drzwi na ukos i zawiasy kątowe: Drzwi obok ukośnego boku mogą mieć teraz krawędzie boczne na ukos (opcja drzwi Krawędzie boczne: Proste / Na ukos). Drzwi i bok są cięte na tym samym ukosie piłą 5-osiową, szczelina jest prostopadła do cięcia, a drzwi otwierają się bez dotykania boku.",
+              "Katalog zawiasów ma nowy Kąt montażu, z dwoma nowymi oryginałami +30 i +45 stopni; na boku kąt zawiasu musi odpowiadać kątowi wierzchołka. Przy wieńcu lub dnie na pełną szerokość drzwi mieszczą się wewnątrz rysunku, więc płyty pozostają na obrysie DXF i je zakrywają. Rozdział 19 instrukcji wyjaśnia wszystko."
+            ]
+          },
+          {
+            "title": "Szafka ze skośnym wieńcem",
+            "body": [
+              "użyteczna skośna wnęka: Nowa opcja „Użyteczna skośna wnęka” doprowadza wnętrze szafki aż pod skośny wieniec, zamiast zatrzymywać je na niższym suficie. Pozioma przegroda pod skosem jest ścinana do wieńca piłą 5-osiową i kołkowana wzdłuż własnej długości.",
+              "Półki pozostają w prostokątnej części każdej wnęki, szuflady nie są proponowane we wnęce przeciętej wieńcem, a drzwi podążają za kształtem swojej wnęki. Domyślnie wyłączona: zapisane projekty się nie zmieniają."
+            ]
+          },
+          {
+            "title": "Katalog producentów",
+            "body": [
+              "Menu Biblioteka okuć ma nowy „Katalog producentów…”: zawiasy, uchwyty, prowadnice, zestawy do drzwi przesuwnych, nóżki, podpórki półek i okucia łączące z katalogów producentów, z linkami i wartościami technicznymi, już w programie (nic do importowania). Zdjęcia są pobierane ze strony producenta, gdy oglądasz je pierwszy raz.",
+              "„Utwórz artykuł na tej podstawie” otwiera nowy artykuł wypełniony nazwą, producentem, linkiem, zdjęciem i wartościami z katalogu; pierwsze zapisanie wymienia wymiary do sprawdzenia i prosi o ich potwierdzenie."
+            ]
+          },
+          {
+            "title": "Zdjęcia i modele 3D artykułów",
+            "body": [
+              "Każdy artykuł Biblioteki okuć może mieć zdjęcie, a zawiasy i uchwyty także model STEP, rysowany w widoku 3D, w Composerze i w renderze zamiast uproszczonego okucia. Bez pliku rysowane jest uproszczone okucie jak dotąd; otwory i programy CNC się nie zmieniają."
+            ]
+          },
+          {
+            "title": "Kierunek piły zespołu wiertarskiego",
+            "body": [
+              "Konfiguracja technologiczna › Format wyjściowy ma trzy nowe opcjonalne wiersze dla plików Maestro: konfigurację maszyny (.cfgx), która określa, wzdłuż której osi tnie każda piła zespołu wiertarskiego (na przykład wrzeciono 66 tylko wzdłuż X), oprzyrządowanie (.atrx), które określa, które narzędzie jest na którym wrzecionie, oraz magazyn materiałów (MaterialStore.mstx lub plik .csv do importu).",
+              "Przed wygenerowaniem programów CNC okno Brakujące narzędzia ostrzega, gdy wpust plecówki lub dna szuflady przypisany do piły zespołu wiertarskiego biegnie wzdłuż osi, której ta piła nie może ciąć, albo gdy piła nie jest zamontowana na żadnym wrzecionie piły, i pozwala od razu wybrać inne narzędzie. Z magazynem element z usłojeniem jest obracany tak, jak ułoży go nesting, z usłojeniem wzdłuż usłojenia płyty. To ostrzeżenie, nigdy blokada."
+            ]
+          },
+          {
+            "title": "Materiały w magazynie Maestro",
+            "body": [
+              "Gdy magazyn materiałów jest ustawiony, przed wygenerowaniem programów CNC Cabinet Designer sprawdza, czy każdy materiał elementów jest w magazynie o wymaganej grubości (nazwa i grubość muszą się zgadzać, wielkość liter bez znaczenia), aby nesting w Maestro nie zatrzymał się z powodu brakującego materiału.",
+              "Wymienione są brakujące materiały, brakujące grubości (z tymi, które magazyn ma), nazwy zapisane inaczej (faggio americano wobec faggio_americano) i elementy bez materiału; OK generuje mimo to, Anuluj zatrzymuje bez zapisywania czegokolwiek."
+            ]
+          },
+          {
+            "title": "Katalog materiałów dla Maestro",
+            "body": [
+              "Nowy przycisk „Eksportuj dla Maestro…” w katalogu materiałów zapisuje plik MaterialStore.csv importowany przez Maestro: jeden wiersz na materiał i dopuszczalną grubość, płyta 3660 × 2200, nieograniczona ilość, usłojenie z materiału. Materiał bez dopuszczalnych grubości jest zapisywany jako 18 mm, a końcowy komunikat o tym informuje."
+            ]
+          },
+          {
+            "title": "Asystent AI",
+            "body": [
+              "widzi i porusza widokiem 3D: Asystent widzi teraz dokładnie to, co ty (z powiększeniem i kątem) i porusza widokiem tak, jak prosisz, w Cabinet Designer i w Composerze: „trochę bardziej w prawo” lub „bardziej z góry” obraca kamerę wokół tego, na co patrzy, „przesuń w lewo” ją przesuwa, „pokaż mi dobrze ten narożnik” kadruje narożnik szafki, panel, moduł pomieszczenia lub punkt i przybliża się.",
+              "Może odczytać i ustawić dokładny punkt widzenia, a po każdym ruchu obejrzeć wynik i go poprawić. Każda zmiana kadru to płynny ruch, także gdy prosisz o kilka po kolei. Projekt nigdy się nie zmienia."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "te same kontrole co Cabinet Designer: Przed wygenerowaniem programów CNC pomieszczenia Composer ostrzega teraz także, gdy narzędzie wpustu plecówki lub dna szuflady jest szersze niż wpust (według .tlgx), gdy piła zespołu wiertarskiego nie może ciąć osi wpustu oraz gdy w magazynie materiałów Maestro brakuje materiału lub grubości, dla wszystkich modułów pomieszczenia. Narzędzia są zamrożone w modułach: komunikat mówi, aby ustawić je w Cabinet Designer i ponownie wyeksportować moduł."
+            ]
+          },
+          {
+            "title": "Gałki z dwoma otworami",
+            "body": [
+              "Gałka, której artykuł podaje rozstaw otworów, jest teraz wiercona dwoma otworami i nadal rysowana jako jedna gałka. Gałka bez własnego rozstawu zachowuje pojedynczy otwór."
+            ]
+          },
+          {
+            "title": "Ostrzeżenia obróbki",
+            "body": [
+              "Po wygenerowaniu programów CNC ostrzeżenia otwierają się teraz w oknie dopasowanym do zawartości i przewijanym, z wszystkimi ostrzeżeniami (wcześniej długa lista wypychała przycisk OK poza ekran i kończyła się na 12), plus Kopiuj do schowka i Zapisz…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Widok 3D",
+            "body": [
+              "Po powiększeniu kółkiem myszy w widoku perspektywicznym szafka obraca się teraz dalej wokół punktu, na który patrzyłeś."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "new": [
+          {
+            "title": "خزانة من المسقط",
+            "body": [
+              "مساقط مقعّرة ومنحنيات: يمكن الآن أن يكون المحيط المرسوم في برنامج CAD مقعّرًا أيضًا: خزانة على شكل L أو U، أو كوّة بها نتوء. تُقبل الأقواس والدوائر والقطوع الناقصة والمنحنيات الشريحية والخطوط المتعددة المستديرة: عند الاستيراد يتحول كل منحنى إلى سلسلة من الأضلاع المستقيمة متساوية الطول، تُضبط في إعداد التقنية › ملفات DXF › طول القطعة (100 مم افتراضيًا)؛ وتبقى المقاطع المستقيمة ضلعًا واحدًا.",
+              "عند الزاوية الداخلية يلتقي جانبان على شطف متماثل؛ ويُرفض وضع باب أو ظهر هناك. وفي برنامج CNC يُبلَّغ عن الزاوية الداخلية للمحيط، لأن الفريزة تترك نصف قطرها هناك."
+            ]
+          },
+          {
+            "title": "خزانة من المسقط",
+            "body": [
+              "أبواب مشطوفة ومفصلات بزاوية: يمكن الآن أن تكون للباب المجاور لجانب مائل حواف جانبية مشطوفة (خيار الباب الحواف الجانبية: مستقيمة / مشطوفة). يُقطع الباب والجانب على الشطف نفسه بشفرة الخمسة محاور، ويكون الخلوص عموديًا على القطع ويُفتح الباب دون أن يلمس الجانب.",
+              "في كتالوج المفصلات زاوية تركيب جديدة، مع نسختين أصليتين جديدتين بزاوية +30 و+45 درجة؛ على الجانب يجب أن تطابق زاوية المفصلة زاوية الرأس. ومع سقف أو قاع بكامل العرض تبقى الأبواب داخل الرسم، فتبقى الألواح على محيط DXF وتغطيها. يشرح الفصل 19 من الدليل كل شيء."
+            ]
+          },
+          {
+            "title": "خزانة بسقف مائل",
+            "body": [
+              "فراغ مائل قابل للاستخدام: الخيار الجديد «فراغ مائل قابل للاستخدام» يمدّ داخل الخزانة حتى أسفل السقف المائل، بدل التوقف عند السقف الأخفض. يُشطف الفاصل الأفقي الواقع تحت الميل مقابل السقف بشفرة الخمسة محاور ويُثبت بالدسرات على امتداد طوله.",
+              "تبقى الرفوف في الجزء المستطيل من كل فراغ، ولا تُقترح الأدراج في فراغ يقطعه السقف، ويتبع الباب شكل فراغه. معطّل افتراضيًا: المشاريع المحفوظة لا تتغير."
+            ]
+          },
+          {
+            "title": "كتالوج الشركات المصنّعة",
+            "body": [
+              "في قائمة مكتبة الإكسسوارات أمر جديد «كتالوج الشركات المصنّعة…»: مفصلات ومقابض ومجاري أدراج وأطقم أبواب منزلقة وأرجل وحوامل رفوف وتوصيلات من كتالوجات المصنّعين، مع روابطها وقيمها الفنية، موجودة داخل البرنامج (لا شيء للاستيراد). تُنزَّل الصور من صفحة المصنّع في أول مرة تشاهدها.",
+              "«إنشاء صنف من هذا» يفتح صنفًا جديدًا معبأً بالاسم والمصنّع والرابط والصورة وقيم الكتالوج؛ ويعرض الحفظ الأول المقاسات الواجب التحقق منها ويطلب تأكيدها."
+            ]
+          },
+          {
+            "title": "صور ونماذج ثلاثية الأبعاد للأصناف",
+            "body": [
+              "يمكن أن يكون لكل صنف في مكتبة الإكسسوارات صورة، وللمفصلات والمقابض نموذج STEP يُرسم في العرض ثلاثي الأبعاد وفي Composer وفي التصيير بدل الإكسسوار المبسّط. بدون الملف يُرسم الإكسسوار المبسّط كما في السابق؛ ولا تتغير الثقوب ولا برامج CNC."
+            ]
+          },
+          {
+            "title": "اتجاه شفرة وحدة الثقب",
+            "body": [
+              "في إعداد التقنية › تنسيق الإخراج ثلاثة أسطر اختيارية جديدة لملفات Maestro: إعداد الماكينة (‎.cfgx) الذي يحدد المحور الذي تقطع عليه كل شفرة في وحدة الثقب (مثلًا المغزل 66 على X فقط)، وتجهيز الأدوات (‎.atrx) الذي يحدد أي أداة مركبة على أي مغزل، ومخزن المواد (MaterialStore.mstx أو ملف ‎.csv للاستيراد).",
+              "قبل إنشاء برامج CNC تنبّه نافذة الأدوات الناقصة عندما يمتد مجرى ظهر أو مجرى قاع درج مخصص لشفرة وحدة الثقب على محور لا تستطيع تلك الشفرة قطعه، أو عندما لا تكون الشفرة مركبة على أي مغزل شفرة، وتتيح اختيار أداة أخرى فورًا. ومع مخزن المواد تُدار القطعة ذات العروق كما سيضعها التعشيش، بعروق على امتداد عروق اللوح. إنه تنبيه، وليس منعًا أبدًا."
+            ]
+          },
+          {
+            "title": "المواد في مخزن Maestro",
+            "body": [
+              "عند ضبط مخزن المواد، يتحقق Cabinet Designer قبل إنشاء برامج CNC من وجود كل مادة من مواد القطع في المخزن بالسماكة المطلوبة (يجب أن يتطابق الاسم والسماكة بغض النظر عن حالة الأحرف)، حتى لا يتوقف التعشيش في Maestro بسبب مادة ناقصة.",
+              "تُسرد المواد الناقصة والسماكات الناقصة (مع السماكات الموجودة في المخزن) والأسماء المكتوبة بشكل مختلف (faggio americano مقابل faggio_americano) والقطع بلا مادة؛ موافق يُنشئ البرامج رغم ذلك، وإلغاء يتوقف دون كتابة أي شيء."
+            ]
+          },
+          {
+            "title": "كتالوج المواد لـ Maestro",
+            "body": [
+              "الزر الجديد «تصدير لـ Maestro…» في كتالوج المواد يكتب ملف MaterialStore.csv الذي يستورده Maestro: سطر لكل مادة وسماكة مسموحة، لوح 3660 × 2200، كمية غير محدودة، والعروق حسب المادة. المادة التي لا سماكة مسموحة لها تُكتب بسماكة 18 مم وتذكر الرسالة النهائية ذلك."
+            ]
+          },
+          {
+            "title": "المساعد الذكي",
+            "body": [
+              "يرى العرض ثلاثي الأبعاد ويحرّكه: يرى المساعد الآن بالضبط ما تراه (بما في ذلك التكبير والزاوية) ويحرّك العرض كما تطلب، في Cabinet Designer وفي Composer: «قليلًا إلى اليمين» أو «من أعلى أكثر» تُدير الكاميرا حول ما تنظر إليه، و«تحرّك إلى اليسار» تزيحها، و«أرني هذه الزاوية جيدًا» تؤطّر زاوية الخزانة أو لوحًا أو وحدة من الغرفة أو نقطة وتقترب منها.",
+              "يمكنه قراءة نقطة رؤية دقيقة وضبطها، وبعد كل حركة النظر إلى النتيجة وتصحيحها. كل تغيير في التأطير حركة سلسة، حتى عندما تطلب عدة حركات متتالية. والمشروع لا يتغير أبدًا."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer",
+            "body": [
+              "الفحوص نفسها الموجودة في Cabinet Designer: قبل إنشاء برامج CNC لغرفة، ينبّه Composer الآن أيضًا عندما تكون أداة مجرى الظهر أو مجرى قاع الدرج أعرض من المجرى (حسب ‎.tlgx)، وعندما لا تستطيع شفرة وحدة الثقب قطع محور المجرى، وعندما تنقص مادة أو سماكة في مخزن مواد Maestro، على جميع وحدات الغرفة. الأدوات مجمّدة في الوحدات: تطلب الرسالة ضبطها في Cabinet Designer وإعادة تصدير الوحدة."
+            ]
+          },
+          {
+            "title": "مقابض زر بثقبين",
+            "body": [
+              "المقبض الزر الذي يحدد صنفه مسافة بين الثقبين يُثقب الآن بثقبين ويظل مرسومًا كمقبض زر واحد. ويحتفظ المقبض الذي لا مسافة خاصة به بثقبه المفرد."
+            ]
+          },
+          {
+            "title": "تنبيهات التشغيل",
+            "body": [
+              "بعد إنشاء برامج CNC تُفتح التنبيهات الآن في نافذة تتكيف مع محتواها وقابلة للتمرير، مع سرد جميع التنبيهات (سابقًا كانت القائمة الطويلة تدفع زر موافق خارج الشاشة وتتوقف عند 12)، بالإضافة إلى نسخ إلى الحافظة وحفظ…."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "العرض ثلاثي الأبعاد",
+            "body": [
+              "بعد التكبير بعجلة الفأرة في العرض المنظوري، تواصل الخزانة الآن الدوران حول النقطة التي كنت تنظر إليها."
+            ]
+          }
+        ]
+      }
+    },
+    "media": [
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/8.1.0/floorplan_concave.png",
+        "caption": "Floor-plan cabinet: concave plan with a curved corner"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/8.1.0/mitred_doors.png",
+        "caption": "Floor-plan cabinet: mitred door on an angled hinge"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/8.1.0/slant_bay.png",
+        "caption": "Slanted-top cabinet: usable slanted bay"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/8.1.0/vendor_catalog.png",
+        "caption": "Manufacturers' catalogue"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/8.1.0/blade_check.png",
+        "caption": "Boring-head blade direction check"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/8.1.0/store_check.png",
+        "caption": "Materials missing from the Maestro store"
+      }
+    ]
+  },
+  {
     "version": "8.0.0",
     "date": "2026-11-22",
     "notes": [
