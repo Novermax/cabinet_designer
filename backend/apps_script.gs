@@ -17,6 +17,8 @@
  *                                -> erases that installation's rows
  *   - telemetry_unlink (in-app, licence link turned off)
  *                                -> blanks the licence code on its rows
+ *   - news_release (packaging/rilascia_sito.py, owner only, shared secret)
+ *                                -> adds / updates the release's row in "News"
  *
  * GET requests serve the public news board (?news=1, JSON for news.html) and
  * the newsletter's confirm / unsubscribe pages (?nl=confirm|unsubscribe).
@@ -54,6 +56,7 @@ function doPost(e) {
     if (action === 'license_alert') return handleLicenseAlert_(p);
     if (action === 'contact')   return handleContact_(p);
     if (action === 'subscribe') return handleSubscribe_(p);
+    if (action === 'news_release') return handleNewsRelease_(p);
     // request.html posts no action at all; any OTHER unknown action (e.g. a
     // newer app calling a handler this deployment lacks) must not become a
     // blank licence request + e-mail.
@@ -1196,6 +1199,51 @@ function newsOut_() {
 function newsRefresh() {
   CacheService.getScriptCache().remove(NEWS_CACHE_KEY);
   SpreadsheetApp.getUi().alert('Bacheca aggiornata: il sito mostra già le righe con Publish spuntato.');
+}
+
+/**
+ * The site release tool (packaging/rilascia_sito.py) puts the release on the
+ * board. Owner only: Script Properties -> NEWS_POST_SECRET = <the string in
+ * %LOCALAPPDATA%\CabinetDesigner\news_release_secret.txt>; without the
+ * property every call is refused.
+ *
+ * One row per release, found by its title: publishing the same version again
+ * rewrites Text, Image and Video and leaves everything else alone (Date,
+ * Publish, Email, Id, Emailed). A new row is written in the first row without
+ * a title, with Publish ticked and Email NOT ticked: sending it stays the
+ * Newsletter menu's job.
+ */
+function handleNewsRelease_(p) {
+  var secret = PropertiesService.getScriptProperties().getProperty('NEWS_POST_SECRET');
+  if (!secret || String(p.secret || '') !== secret) return textOut_('ERROR: not authorised');
+  var title = String(p.title || '').trim();
+  if (!title) return textOut_('ERROR: no title');
+  var sh = sheet_(NEWS_SHEET, NEWS_HEADER);
+  var text = String(p.text || '');
+  var image = safeUrl_(p.image) || '';
+  var video = safeUrl_(p.video) || '';
+  var last = sh.getLastRow();
+  var titles = last >= 2 ? sh.getRange(2, 2, last - 1, 1).getValues() : [];
+  var row = 0, free = 0;
+  for (var i = 0; i < titles.length; i++) {
+    var t = String(titles[i][0] || '').trim();
+    if (t === title) { row = i + 2; break; }
+    if (!t && !free) free = i + 2;
+  }
+  var verb = 'updated';
+  if (row) {
+    sh.getRange(row, 3, 1, 2).setValues([[text, image]]);
+    sh.getRange(row, 9).setValue(video);
+  } else {
+    verb = 'added';
+    row = free || last + 1;
+    if (!free) sh.getRange(row, 5, 1, 2).insertCheckboxes();
+    sh.getRange(row, 1, 1, 6).setValues([[new Date(), title, text, image, true, false]]);
+    sh.getRange(row, 9).setValue(video);
+  }
+  newsRows_();   // gives the new row its Id
+  CacheService.getScriptCache().remove(NEWS_CACHE_KEY);
+  return textOut_('OK ' + verb + ' row ' + row);
 }
 
 /** Every row with a title, as an object; gives an Id to the rows that have
