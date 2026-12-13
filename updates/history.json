@@ -1,5 +1,598 @@
 [
   {
+    "version": "8.3.0",
+    "date": "2026-12-13",
+    "notes": [
+      "Quote with machining, labour and markups: File › Export quote… now also prices the work. Panels are counted as whole sheets (the m² of the pieces plus the nesting waste over the useful area of the sheet, rounded up); the machine time is estimated from the cabinet's CNC programs, item by item (milling, plunges, bores, tool changes, rapids), with each tool's feed read from the Maestro .tlgx file; labour counts loading and unloading, labelling and, if you want, assembly. Then the markups (for materials, hardware and machining, or one for all) with the margin on the price beside them, the net price, VAT and the total. Before exporting, a window asks the hourly costs, markups and VAT of that quote, starting from Technology configuration (new section Machining times and costs). In the Excel file every value sits in one cell: change it and everything recomputes. In the Composer too, for the whole room.",
+      "AI assistant: reads the quote: ask \"make the quote with the machine at 50 €/h, the operator at 30 €/h and a 35% markup\" and the assistant answers with sheets, times, costs, markups and total, or fills in the quote window and exports the file. Rates said in the chat hold for that quote and do not change the saved ones.",
+      "Cabinet typology as cards: The Cabinet typology row now opens a grid of cards, each with a 3/4 view of the cabinet and its name; resting the mouse on a card says what that typology is for. Keyboard and AI assistant choose it as before.",
+      "DXF cabinet: the drawing first: Choosing DXF cabinet in Cabinet typology now opens the DXF drawing window straight away; cancel it and the typology goes back to the one you had. To load another drawing use Change DXF drawing… beside the typology. The File menu entry Import DXF plan is gone.",
+      "Diagonal-cut corner unit: mitred doors: The doors of the diagonal front can now have mitred side edges (door option Side edges › Mitred), as on the DXF cabinet. The returns are cut on the same mitre with the 5-axis blade and their inside does not move: shelves, dowels and hinge plates stay where they were. The hinge must be an angled one whose Mounting angle matches the corner, and the door turns on the outer edge of the mitre. With equal width and depth (and equal returns) the +45° hinge fits; otherwise the message says which angle is needed.",
+      "Sheet format in materials: Every material of the Materials Library can give the length and width of the sheet you buy: the quote counts sheets of that format. Empty = the format of Technology configuration (3660 × 2200 by default).",
+      "Usable slanted bay on by default: A new Slanted-top cabinet now starts with Usable slanted bay on, so the inside goes up under the inclined top. Saved projects keep what they had.",
+      "Price per sheet in materials: In Library › Materials › Material catalogue… you can type the price of a whole sheet (Price per sheet): the program writes the €/m² that charges exactly that sheet and says which sheet format it used. A sheet price typed by mistake in the €/m² field inflated the quote with nothing to tell you.",
+      "AI assistant with LM Studio: LM Studio puts the tools of every connected program in one list: with Cabinet Designer and the Composer both connected, the Composer could answer requests meant for Cabinet Designer. In the AI assistant window LM Studio now has one row per program and is connected to one at a time. A Claude Desktop extension that is installed but turned off now reads \"extension turned off\", no longer connected."
+    ],
+    "i18n": {
+      "it": {
+        "new": [
+          {
+            "title": "Preventivo con lavorazione, manodopera e ricarichi",
+            "body": [
+              "File › Esporta preventivo… ora calcola anche il costo di lavorazione. I pannelli si contano a lastre intere (m² dei pezzi più lo sfrido nesting sull'area utile della lastra, arrotondati per eccesso); il tempo macchina si stima dai programmi CNC del mobile, voce per voce (fresature, discese, forature, cambi utensile, rapidi), con l'avanzamento di ogni utensile letto dal file .tlgx di Maestro; la manodopera conta carico e scarico, etichettatura e, se vuoi, il montaggio. Poi i ricarichi (per materiali, ferramenta e lavorazione, o uno solo) con accanto il margine sul prezzo, il prezzo netto, l'IVA e il totale.",
+              "Prima di esportare una finestra chiede costi orari, ricarichi e IVA di quel preventivo, partendo dalla Configurazione tecnologica (nuova sezione Tempi e costi di lavorazione). Nel file Excel ogni valore sta in una cella: cambiandolo, tutto si ricalcola. Anche nel Composer, per la stanza intera."
+            ]
+          },
+          {
+            "title": "Assistente AI",
+            "body": [
+              "legge il preventivo: chiedi «fammi il preventivo con macchina a 50 €/h, operatore a 30 €/h e ricarico 35%» e l'assistente risponde con lastre, tempi, costi, ricarichi e totale, oppure compila la finestra del preventivo ed esporta il file. Le tariffe dette in chat valgono per quel preventivo e non cambiano quelle salvate."
+            ]
+          },
+          {
+            "title": "Tipologia mobile a schede",
+            "body": [
+              "La riga Tipologia mobile apre ora una griglia di schede, ognuna con la vista 3/4 del mobile e il suo nome; fermando il mouse su una scheda si legge a cosa serve quella tipologia. Tastiera e assistente AI la scelgono come prima."
+            ]
+          },
+          {
+            "title": "Mobile da DXF",
+            "body": [
+              "prima il disegno: Scegliendo Mobile da DXF in Tipologia mobile si apre subito la finestra del disegno DXF; annullandola, la tipologia torna quella di prima. Per caricare un altro disegno c'è Cambia disegno DXF… accanto alla tipologia. La voce Importa pianta DXF del menu File non c'è più."
+            ]
+          },
+          {
+            "title": "Angoliera a taglio diagonale",
+            "body": [
+              "ante a smusso: Le ante del fronte diagonale possono ora avere i bordi laterali a smusso (opzione dell'anta Bordi laterali › A smusso), come sul Mobile da DXF. I fianchetti si tagliano sullo stesso smusso con la lama 5 assi e il loro interno non si sposta: ripiani, tasselli e basette restano dove erano.",
+              "La cerniera deve essere angolata, con l'Angolo di montaggio uguale a quello dello spigolo, e l'anta gira sullo spigolo esterno dello smusso. Con larghezza e profondità uguali (e fianchetti uguali) va la cerniera a +45°; altrimenti il messaggio dice l'angolo che serve."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Formato lastra nei materiali",
+            "body": [
+              "Ogni materiale della Libreria Materiali può dire la lunghezza e la larghezza della lastra che compri: il preventivo conta le lastre su quel formato. Vuoto = il formato della Configurazione tecnologica (3660 × 2200 di serie)."
+            ]
+          },
+          {
+            "title": "Vano inclinato utilizzabile acceso di serie",
+            "body": [
+              "Un nuovo Mobile inclinato parte con Vano inclinato utilizzabile acceso: l'interno sale sotto il cappello inclinato. I progetti salvati restano come erano."
+            ]
+          },
+          {
+            "title": "Prezzo a lastra nei materiali",
+            "body": [
+              "In Libreria › Materiali › Catalogo materiali… puoi scrivere il prezzo di una lastra intera (Prezzo a lastra): il programma scrive il €/m² che fa pagare esattamente quella lastra e dice su quale formato l'ha calcolato. Un prezzo a lastra scritto per sbaglio nel campo €/m² gonfiava il preventivo senza avvisare."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Assistente AI con LM Studio",
+            "body": [
+              "LM Studio mette gli strumenti di tutti i programmi collegati in una sola lista: con Cabinet Designer e Composer collegati insieme, il Composer poteva rispondere a richieste destinate a Cabinet Designer. Nella finestra Assistente AI LM Studio ha ora una riga per programma e si collega a uno alla volta. Un'estensione di Claude Desktop installata ma spenta ora si legge «estensione spenta», non più collegata."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "new": [
+          {
+            "title": "Quote with machining, labour and markups",
+            "body": [
+              "File › Export quote… now also prices the work. Panels are counted as whole sheets (the m² of the pieces plus the nesting waste over the useful area of the sheet, rounded up); the machine time is estimated from the cabinet's CNC programs, item by item (milling, plunges, bores, tool changes, rapids), with each tool's feed read from the Maestro .tlgx file; labour counts loading and unloading, labelling and, if you want, assembly. Then the markups (for materials, hardware and machining, or one for all) with the margin on the price beside them, the net price, VAT and the total.",
+              "Before exporting, a window asks the hourly costs, markups and VAT of that quote, starting from Technology configuration (new section Machining times and costs). In the Excel file every value sits in one cell: change it and everything recomputes. In the Composer too, for the whole room."
+            ]
+          },
+          {
+            "title": "AI assistant",
+            "body": [
+              "reads the quote: ask \"make the quote with the machine at 50 €/h, the operator at 30 €/h and a 35% markup\" and the assistant answers with sheets, times, costs, markups and total, or fills in the quote window and exports the file. Rates said in the chat hold for that quote and do not change the saved ones."
+            ]
+          },
+          {
+            "title": "Cabinet typology as cards",
+            "body": [
+              "The Cabinet typology row now opens a grid of cards, each with a 3/4 view of the cabinet and its name; resting the mouse on a card says what that typology is for. Keyboard and AI assistant choose it as before."
+            ]
+          },
+          {
+            "title": "DXF cabinet",
+            "body": [
+              "the drawing first: Choosing DXF cabinet in Cabinet typology now opens the DXF drawing window straight away; cancel it and the typology goes back to the one you had. To load another drawing use Change DXF drawing… beside the typology. The File menu entry Import DXF plan is gone."
+            ]
+          },
+          {
+            "title": "Diagonal-cut corner unit",
+            "body": [
+              "mitred doors: The doors of the diagonal front can now have mitred side edges (door option Side edges › Mitred), as on the DXF cabinet. The returns are cut on the same mitre with the 5-axis blade and their inside does not move: shelves, dowels and hinge plates stay where they were.",
+              "The hinge must be an angled one whose Mounting angle matches the corner, and the door turns on the outer edge of the mitre. With equal width and depth (and equal returns) the +45° hinge fits; otherwise the message says which angle is needed."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Sheet format in materials",
+            "body": [
+              "Every material of the Materials Library can give the length and width of the sheet you buy: the quote counts sheets of that format. Empty = the format of Technology configuration (3660 × 2200 by default)."
+            ]
+          },
+          {
+            "title": "Usable slanted bay on by default",
+            "body": [
+              "A new Slanted-top cabinet now starts with Usable slanted bay on, so the inside goes up under the inclined top. Saved projects keep what they had."
+            ]
+          },
+          {
+            "title": "Price per sheet in materials",
+            "body": [
+              "In Library › Materials › Material catalogue… you can type the price of a whole sheet (Price per sheet): the program writes the €/m² that charges exactly that sheet and says which sheet format it used. A sheet price typed by mistake in the €/m² field inflated the quote with nothing to tell you."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "AI assistant with LM Studio",
+            "body": [
+              "LM Studio puts the tools of every connected program in one list: with Cabinet Designer and the Composer both connected, the Composer could answer requests meant for Cabinet Designer. In the AI assistant window LM Studio now has one row per program and is connected to one at a time. A Claude Desktop extension that is installed but turned off now reads \"extension turned off\", no longer connected."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "new": [
+          {
+            "title": "Devis avec usinage, main-d'œuvre et majorations",
+            "body": [
+              "Fichier › Exporter le devis… chiffre maintenant aussi le travail. Les panneaux sont comptés en panneaux entiers (m² des pièces plus la chute nesting sur la surface utile du panneau, arrondis au supérieur) ; le temps machine est estimé à partir des programmes CNC du meuble, poste par poste (fraisages, plongées, perçages, changements d'outil, rapides), avec l'avance de chaque outil lue dans le fichier .tlgx de Maestro ; la main-d'œuvre compte chargement et déchargement, étiquetage et, si vous le souhaitez, le montage. Puis les majorations (matériaux, quincaillerie et usinage, ou une seule) avec la marge sur le prix à côté, le prix net, la TVA et le total.",
+              "Avant l'export, une fenêtre demande les coûts horaires, les majorations et la TVA de ce devis, à partir de la Configuration technologique (nouvelle section Temps et coûts d'usinage). Dans le fichier Excel chaque valeur est dans une cellule : en la modifiant, tout se recalcule. Aussi dans le Composer, pour toute la pièce."
+            ]
+          },
+          {
+            "title": "Assistant IA",
+            "body": [
+              "lit le devis : demandez « fais le devis avec la machine à 50 €/h, l'opérateur à 30 €/h et une majoration de 35 % » et l'assistant répond avec panneaux, temps, coûts, majorations et total, ou remplit la fenêtre du devis et exporte le fichier. Les tarifs donnés dans le chat valent pour ce devis et ne changent pas ceux enregistrés."
+            ]
+          },
+          {
+            "title": "Typologie de meuble en fiches",
+            "body": [
+              "La ligne Typologie de meuble ouvre maintenant une grille de fiches, chacune avec la vue 3/4 du meuble et son nom ; en laissant la souris sur une fiche, on lit à quoi sert cette typologie. Le clavier et l'assistant IA la choisissent comme avant."
+            ]
+          },
+          {
+            "title": "Meuble depuis DXF",
+            "body": [
+              "d'abord le dessin: Choisir Meuble depuis DXF dans Typologie de meuble ouvre tout de suite la fenêtre du dessin DXF ; si vous l'annulez, la typologie revient à la précédente. Pour charger un autre dessin, utilisez Changer le dessin DXF… à côté de la typologie. L'entrée Importer un plan DXF du menu Fichier a disparu."
+            ]
+          },
+          {
+            "title": "Meuble d'angle à coupe diagonale",
+            "body": [
+              "portes en onglet: Les portes de la façade diagonale peuvent maintenant avoir des chants latéraux en onglet (option de la porte Chants latéraux › En onglet), comme sur le Meuble depuis DXF. Les retours sont coupés sur le même onglet avec la lame 5 axes et leur intérieur ne bouge pas : tablettes, tourillons et embases restent où ils étaient.",
+              "La charnière doit être une charnière angulaire dont l'Angle de montage correspond à l'angle, et la porte tourne sur l'arête extérieure de l'onglet. Avec largeur et profondeur égales (et retours égaux), la charnière +45° convient ; sinon le message indique l'angle nécessaire."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Format du panneau dans les matériaux",
+            "body": [
+              "Chaque matériau de la Bibliothèque des matériaux peut indiquer la longueur et la largeur du panneau acheté : le devis compte les panneaux à ce format. Vide = le format de la Configuration technologique (3660 × 2200 par défaut)."
+            ]
+          },
+          {
+            "title": "Compartiment incliné utilisable activé par défaut",
+            "body": [
+              "Un nouveau Meuble incliné démarre avec Compartiment incliné utilisable activé : l'intérieur monte sous le dessus incliné. Les projets enregistrés restent tels qu'ils étaient."
+            ]
+          },
+          {
+            "title": "Prix par panneau dans les matériaux",
+            "body": [
+              "Dans Bibliothèque › Matériaux › Catalogue des matériaux…, vous pouvez saisir le prix d'un panneau entier (Prix par panneau) : le programme écrit le €/m² qui facture exactement ce panneau et indique sur quel format il l'a calculé. Un prix par panneau saisi par erreur dans le champ €/m² gonflait le devis sans aucun avertissement."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Assistant IA avec LM Studio",
+            "body": [
+              "LM Studio met les outils de tous les programmes connectés dans une seule liste : avec Cabinet Designer et le Composer connectés ensemble, le Composer pouvait répondre à des demandes destinées à Cabinet Designer. Dans la fenêtre Assistant IA, LM Studio a maintenant une ligne par programme et se connecte à un seul à la fois. Une extension Claude Desktop installée mais désactivée s'affiche maintenant « extension désactivée », et non plus connectée."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "new": [
+          {
+            "title": "Angebot mit Bearbeitung, Arbeit und Aufschlägen",
+            "body": [
+              "Datei › Angebot exportieren… berechnet jetzt auch die Arbeit. Platten werden als ganze Platten gezählt (m² der Teile plus Nesting-Verschnitt über die Nutzfläche der Platte, aufgerundet); die Maschinenzeit wird aus den CNC-Programmen des Möbels Posten für Posten geschätzt (Fräsen, Eintauchen, Bohrungen, Werkzeugwechsel, Eilgänge), mit dem Vorschub jedes Werkzeugs aus der Maestro-.tlgx-Datei; die Arbeit zählt Be- und Entladen, Etikettieren und auf Wunsch die Montage. Dann die Aufschläge (für Material, Beschläge und Bearbeitung, oder einer für alles) mit der Marge auf den Preis daneben, Nettopreis, MwSt. und Gesamtsumme.",
+              "Vor dem Export fragt ein Fenster Stundensätze, Aufschläge und MwSt. dieses Angebots ab, ausgehend von der Technologiekonfiguration (neuer Abschnitt Bearbeitungszeiten und -kosten). In der Excel-Datei steht jeder Wert in einer Zelle: ändern Sie ihn, rechnet alles neu. Auch im Composer, für den ganzen Raum."
+            ]
+          },
+          {
+            "title": "KI-Assistent",
+            "body": [
+              "liest das Angebot: Fragen Sie „mach das Angebot mit der Maschine zu 50 €/h, dem Bediener zu 30 €/h und 35 % Aufschlag“, und der Assistent antwortet mit Platten, Zeiten, Kosten, Aufschlägen und Summe oder füllt das Angebotsfenster aus und exportiert die Datei. Im Chat genannte Sätze gelten für dieses Angebot und ändern die gespeicherten nicht."
+            ]
+          },
+          {
+            "title": "Möbeltypologie als Karten",
+            "body": [
+              "Die Zeile Möbeltypologie öffnet jetzt ein Raster aus Karten, jede mit der 3/4-Ansicht des Möbels und seinem Namen; lässt man die Maus auf einer Karte ruhen, steht dort, wofür diese Typologie gedacht ist. Tastatur und KI-Assistent wählen sie wie bisher."
+            ]
+          },
+          {
+            "title": "Schrank aus DXF",
+            "body": [
+              "zuerst die Zeichnung: Wer in Möbeltypologie Schrank aus DXF wählt, bekommt sofort das Fenster der DXF-Zeichnung; wird es abgebrochen, kehrt die Typologie zur vorherigen zurück. Eine andere Zeichnung lädt man mit DXF-Zeichnung wechseln… neben der Typologie. Der Eintrag DXF-Grundriss importieren im Menü Datei entfällt."
+            ]
+          },
+          {
+            "title": "Eckschrank mit Diagonalschnitt",
+            "body": [
+              "Türen auf Gehrung: Die Türen der diagonalen Front können jetzt Seitenkanten auf Gehrung haben (Türoption Seitenkanten › Auf Gehrung), wie beim Schrank aus DXF. Die Rückläufe werden mit dem 5-Achs-Sägeblatt auf derselben Gehrung geschnitten und ihre Innenseite bleibt, wo sie war: Fachböden, Dübel und Montageplatten bleiben an ihrem Platz.",
+              "Das Scharnier muss ein Winkelscharnier sein, dessen Montagewinkel zur Ecke passt, und die Tür dreht sich um die Außenkante der Gehrung. Bei gleicher Breite und Tiefe (und gleichen Rückläufen) passt das +45°-Scharnier; sonst nennt die Meldung den benötigten Winkel."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Plattenformat bei Materialien",
+            "body": [
+              "Jedes Material der Materialbibliothek kann Länge und Breite der gekauften Platte angeben: Das Angebot zählt Platten in diesem Format. Leer = das Format der Technologiekonfiguration (standardmäßig 3660 × 2200)."
+            ]
+          },
+          {
+            "title": "Schräges Fach nutzbar standardmäßig an",
+            "body": [
+              "Ein neuer Schrägschrank startet mit eingeschaltetem Schräges Fach nutzbar: Der Innenraum reicht bis unter den schrägen Deckel. Gespeicherte Projekte bleiben, wie sie waren."
+            ]
+          },
+          {
+            "title": "Preis pro Platte bei den Materialien",
+            "body": [
+              "Unter Bibliothek › Materialien › Materialkatalog… lässt sich der Preis einer ganzen Platte eingeben (Preis pro Platte): Das Programm schreibt den €/m²-Wert, der genau diese Platte berechnet, und nennt das verwendete Plattenformat. Ein versehentlich ins €/m²-Feld eingegebener Plattenpreis blähte das Angebot ohne jeden Hinweis auf."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "KI-Assistent mit LM Studio",
+            "body": [
+              "LM Studio legt die Werkzeuge aller verbundenen Programme in eine einzige Liste: Waren Cabinet Designer und der Composer gleichzeitig verbunden, konnte der Composer auf Anfragen an Cabinet Designer antworten. Im Fenster KI-Assistent hat LM Studio jetzt eine Zeile pro Programm und wird jeweils mit einem verbunden. Eine installierte, aber ausgeschaltete Claude-Desktop-Erweiterung heißt jetzt „Erweiterung ausgeschaltet“ statt verbunden."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "new": [
+          {
+            "title": "Presupuesto con mecanizado, mano de obra y recargos",
+            "body": [
+              "Archivo › Exportar presupuesto… ahora también calcula el trabajo. Los tableros se cuentan enteros (m² de las piezas más el desperdicio de nesting sobre el área útil del tablero, redondeados hacia arriba); el tiempo de máquina se estima a partir de los programas CNC del mueble, partida por partida (fresados, bajadas, taladros, cambios de herramienta, rápidos), con el avance de cada herramienta leído del archivo .tlgx de Maestro; la mano de obra cuenta carga y descarga, etiquetado y, si quieres, el montaje. Después los recargos (de materiales, herrajes y mecanizado, o uno solo) con el margen sobre el precio al lado, el precio neto, el IVA y el total.",
+              "Antes de exportar, una ventana pide los costes horarios, los recargos y el IVA de ese presupuesto, partiendo de la Configuración tecnológica (nueva sección Tiempos y costes de mecanizado). En el archivo Excel cada valor está en una celda: al cambiarlo, todo se recalcula. También en el Composer, para toda la estancia."
+            ]
+          },
+          {
+            "title": "Asistente de IA",
+            "body": [
+              "lee el presupuesto: pide «hazme el presupuesto con la máquina a 50 €/h, el operario a 30 €/h y un recargo del 35 %» y el asistente responde con tableros, tiempos, costes, recargos y total, o rellena la ventana del presupuesto y exporta el archivo. Las tarifas dichas en el chat valen para ese presupuesto y no cambian las guardadas."
+            ]
+          },
+          {
+            "title": "Tipología de mueble en fichas",
+            "body": [
+              "La fila Tipología de mueble abre ahora una cuadrícula de fichas, cada una con la vista 3/4 del mueble y su nombre; dejando el ratón sobre una ficha se lee para qué sirve esa tipología. El teclado y el asistente de IA la eligen como antes."
+            ]
+          },
+          {
+            "title": "Mueble desde DXF",
+            "body": [
+              "primero el dibujo: Al elegir Mueble desde DXF en Tipología de mueble se abre enseguida la ventana del dibujo DXF; si la cancelas, la tipología vuelve a la anterior. Para cargar otro dibujo está Cambiar dibujo DXF… junto a la tipología. La entrada Importar planta DXF del menú Archivo ya no existe."
+            ]
+          },
+          {
+            "title": "Mueble esquinero de corte diagonal",
+            "body": [
+              "puertas en inglete: Las puertas del frente diagonal pueden tener ahora los cantos laterales en inglete (opción de la puerta Cantos laterales › En inglete), como en el Mueble desde DXF. Los retornos se cortan en el mismo inglete con la hoja de 5 ejes y su interior no se mueve: estantes, espigas y bases se quedan donde estaban.",
+              "La bisagra debe ser angular, con el Ángulo de montaje igual al de la esquina, y la puerta gira sobre la arista exterior del inglete. Con ancho y fondo iguales (y retornos iguales) sirve la bisagra de +45°; si no, el mensaje indica el ángulo necesario."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Formato de tablero en los materiales",
+            "body": [
+              "Cada material de la Biblioteca de materiales puede indicar el largo y el ancho del tablero que compras: el presupuesto cuenta tableros de ese formato. Vacío = el formato de la Configuración tecnológica (3660 × 2200 por defecto)."
+            ]
+          },
+          {
+            "title": "Hueco inclinado utilizable activado por defecto",
+            "body": [
+              "Un nuevo Mueble inclinado empieza con Hueco inclinado utilizable activado: el interior sube bajo el techo inclinado. Los proyectos guardados se quedan como estaban."
+            ]
+          },
+          {
+            "title": "Precio por tablero en los materiales",
+            "body": [
+              "En Biblioteca › Materiales › Catálogo de materiales… puedes escribir el precio de un tablero entero (Precio por tablero): el programa escribe el €/m² que cobra exactamente ese tablero e indica con qué formato lo ha calculado. Un precio por tablero escrito por error en el campo €/m² inflaba el presupuesto sin ningún aviso."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Asistente de IA con LM Studio",
+            "body": [
+              "LM Studio pone las herramientas de todos los programas conectados en una sola lista: con Cabinet Designer y el Composer conectados a la vez, el Composer podía responder a peticiones destinadas a Cabinet Designer. En la ventana Asistente de IA, LM Studio tiene ahora una fila por programa y se conecta a uno cada vez. Una extensión de Claude Desktop instalada pero desactivada se muestra ahora como «extensión desactivada», ya no como conectada."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "new": [
+          {
+            "title": "Orçamento com maquinação, mão de obra e margens",
+            "body": [
+              "Ficheiro › Exportar orçamento… agora também calcula o trabalho. As chapas contam-se inteiras (m² das peças mais o desperdício de nesting sobre a área útil da chapa, arredondados por excesso); o tempo de máquina estima-se a partir dos programas CNC do móvel, rubrica a rubrica (fresagens, descidas, furos, trocas de ferramenta, rápidos), com o avanço de cada ferramenta lido do ficheiro .tlgx do Maestro; a mão de obra conta carga e descarga, etiquetagem e, se quiser, a montagem. Depois as margens (de materiais, ferragens e maquinação, ou uma só) com a margem sobre o preço ao lado, o preço líquido, o IVA e o total.",
+              "Antes de exportar, uma janela pede os custos horários, as margens e o IVA desse orçamento, partindo da Configuração tecnológica (nova secção Tempos e custos de maquinação). No ficheiro Excel cada valor está numa célula: ao alterá-lo, tudo se recalcula. Também no Composer, para toda a divisão."
+            ]
+          },
+          {
+            "title": "Assistente de IA",
+            "body": [
+              "lê o orçamento: peça «faz-me o orçamento com a máquina a 50 €/h, o operador a 30 €/h e uma margem de 35 %» e o assistente responde com chapas, tempos, custos, margens e total, ou preenche a janela do orçamento e exporta o ficheiro. As tarifas ditas no chat valem para esse orçamento e não mudam as guardadas."
+            ]
+          },
+          {
+            "title": "Tipologia de móvel em fichas",
+            "body": [
+              "A linha Tipologia de móvel abre agora uma grelha de fichas, cada uma com a vista 3/4 do móvel e o seu nome; deixando o rato sobre uma ficha lê-se para que serve essa tipologia. O teclado e o assistente de IA escolhem-na como antes."
+            ]
+          },
+          {
+            "title": "Móvel a partir de DXF",
+            "body": [
+              "primeiro o desenho: Ao escolher Móvel a partir de DXF em Tipologia de móvel abre-se logo a janela do desenho DXF; se a cancelar, a tipologia volta à anterior. Para carregar outro desenho existe Mudar desenho DXF… ao lado da tipologia. A entrada Importar planta DXF do menu Ficheiro deixou de existir."
+            ]
+          },
+          {
+            "title": "Móvel de canto com corte diagonal",
+            "body": [
+              "portas em meia-esquadria: As portas da frente diagonal podem agora ter as orlas laterais em meia-esquadria (opção da porta Orlas laterais › Em meia-esquadria), como no Móvel a partir de DXF. Os retornos são cortados na mesma meia-esquadria com a lâmina de 5 eixos e o seu interior não se move: prateleiras, cavilhas e bases ficam onde estavam.",
+              "A dobradiça deve ser angular, com o Ângulo de montagem igual ao do canto, e a porta roda sobre a aresta exterior da meia-esquadria. Com largura e profundidade iguais (e retornos iguais) serve a dobradiça de +45°; caso contrário, a mensagem indica o ângulo necessário."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Formato da chapa nos materiais",
+            "body": [
+              "Cada material da Biblioteca de materiais pode indicar o comprimento e a largura da chapa que compra: o orçamento conta chapas nesse formato. Vazio = o formato da Configuração tecnológica (3660 × 2200 por predefinição)."
+            ]
+          },
+          {
+            "title": "Vão inclinado utilizável ativo por predefinição",
+            "body": [
+              "Um novo Móvel inclinado começa com Vão inclinado utilizável ativo: o interior sobe por baixo do tampo inclinado. Os projetos guardados ficam como estavam."
+            ]
+          },
+          {
+            "title": "Preço por placa nos materiais",
+            "body": [
+              "Em Biblioteca › Materiais › Catálogo de materiais… pode escrever o preço de uma placa inteira (Preço por placa): o programa escreve o €/m² que cobra exatamente essa placa e indica com que formato o calculou. Um preço por placa escrito por engano no campo €/m² inflacionava o orçamento sem qualquer aviso."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Assistente de IA com LM Studio",
+            "body": [
+              "O LM Studio põe as ferramentas de todos os programas ligados numa só lista: com o Cabinet Designer e o Composer ligados ao mesmo tempo, o Composer podia responder a pedidos destinados ao Cabinet Designer. Na janela Assistente de IA, o LM Studio tem agora uma linha por programa e liga-se a um de cada vez. Uma extensão do Claude Desktop instalada mas desativada aparece agora como «extensão desativada», já não como ligada."
+            ]
+          }
+        ]
+      },
+      "nl": {
+        "new": [
+          {
+            "title": "Offerte met bewerking, arbeid en opslagen",
+            "body": [
+              "Bestand › Offerte exporteren… rekent nu ook het werk. Panelen worden als hele platen geteld (m² van de onderdelen plus het nestingverlies over het nuttige plaatoppervlak, naar boven afgerond); de machinetijd wordt geschat uit de CNC-programma's van de kast, post per post (frezen, induiken, boren, gereedschapswissels, ijlgangen), met de voeding van elk gereedschap uit het Maestro-.tlgx-bestand; arbeid telt laden en lossen, etiketteren en desgewenst de montage. Daarna de opslagen (voor materialen, beslag en bewerking, of één voor alles) met de marge op de prijs ernaast, de nettoprijs, de btw en het totaal.",
+              "Vóór het exporteren vraagt een venster de uurtarieven, opslagen en btw van die offerte, uitgaande van Technologieconfiguratie (nieuwe sectie Bewerkingstijden en -kosten). In het Excel-bestand staat elke waarde in één cel: wijzig ze en alles wordt herberekend. Ook in de Composer, voor de hele ruimte."
+            ]
+          },
+          {
+            "title": "AI-assistent",
+            "body": [
+              "leest de offerte: vraag „maak de offerte met de machine op 50 €/u, de operator op 30 €/u en 35% opslag” en de assistent antwoordt met platen, tijden, kosten, opslagen en totaal, of vult het offertevenster in en exporteert het bestand. Tarieven die in de chat genoemd worden gelden voor die offerte en wijzigen de opgeslagen niet."
+            ]
+          },
+          {
+            "title": "Meubeltypologie als kaarten",
+            "body": [
+              "De regel Meubeltypologie opent nu een raster van kaarten, elk met het 3/4-aanzicht van de kast en de naam; wie de muis op een kaart laat rusten, leest waarvoor die typologie dient. Toetsenbord en AI-assistent kiezen hem zoals voorheen."
+            ]
+          },
+          {
+            "title": "Kast uit DXF",
+            "body": [
+              "eerst de tekening: Wie in Meubeltypologie Kast uit DXF kiest, krijgt meteen het venster van de DXF-tekening; annuleert u het, dan keert de typologie terug naar de vorige. Een andere tekening laadt u met DXF-tekening wijzigen… naast de typologie. Het item DXF-plattegrond importeren in het menu Bestand is verdwenen."
+            ]
+          },
+          {
+            "title": "Hoekkast met diagonale voorzijde",
+            "body": [
+              "deuren in verstek: De deuren van de diagonale voorzijde kunnen nu zijkanten in verstek hebben (deuroptie Zijkanten › In verstek), zoals bij de Kast uit DXF. De retourpanelen worden met het 5-assige zaagblad op hetzelfde verstek gezaagd en hun binnenzijde verschuift niet: legplanken, deuvels en montageplaten blijven waar ze waren.",
+              "Het scharnier moet een hoekscharnier zijn waarvan de Montagehoek bij de hoek past, en de deur draait om de buitenrand van het verstek. Met gelijke breedte en diepte (en gelijke retourpanelen) past het +45°-scharnier; anders noemt de melding de benodigde hoek."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Plaatformaat bij materialen",
+            "body": [
+              "Elk materiaal van de Materialenbibliotheek kan de lengte en breedte van de plaat opgeven die u koopt: de offerte telt platen van dat formaat. Leeg = het formaat van Technologieconfiguratie (standaard 3660 × 2200)."
+            ]
+          },
+          {
+            "title": "Schuin vak bruikbaar standaard aan",
+            "body": [
+              "Een nieuwe Schuine kast start met Schuin vak bruikbaar aan: de binnenkant loopt door tot onder het schuine bovenblad. Opgeslagen projecten blijven zoals ze waren."
+            ]
+          },
+          {
+            "title": "Prijs per plaat bij de materialen",
+            "body": [
+              "In Bibliotheek › Materialen › Materiaalcatalogus… kunt u de prijs van een hele plaat invullen (Prijs per plaat): het programma schrijft de €/m² die precies die plaat rekent en zegt op welk plaatformaat het is berekend. Een plaatprijs die per vergissing in het €/m²-veld stond, blies de offerte op zonder enige waarschuwing."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "AI-assistent met LM Studio",
+            "body": [
+              "LM Studio zet de tools van alle verbonden programma's in één lijst: met Cabinet Designer en de Composer tegelijk verbonden kon de Composer antwoorden op verzoeken voor Cabinet Designer. In het venster AI-assistent heeft LM Studio nu één regel per programma en wordt het met één tegelijk verbonden. Een geïnstalleerde maar uitgeschakelde Claude Desktop-extensie heet nu „extensie uitgeschakeld”, niet meer verbonden."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "new": [
+          {
+            "title": "Wycena z obróbką, robocizną i narzutami",
+            "body": [
+              "Plik › Eksportuj wycenę… liczy teraz także pracę. Płyty liczy się w całych arkuszach (m² elementów plus odpad nestingu względem powierzchni użytkowej płyty, zaokrąglone w górę); czas maszyny szacuje się z programów CNC mebla, pozycja po pozycji (frezowanie, zagłębienia, otwory, zmiany narzędzia, ruchy szybkie), z posuwem każdego narzędzia odczytanym z pliku .tlgx Maestro; robocizna obejmuje załadunek i rozładunek, etykietowanie oraz, jeśli chcesz, montaż. Następnie narzuty (na materiały, okucia i obróbkę albo jeden na wszystko) z marżą od ceny obok, cena netto, VAT i suma.",
+              "Przed eksportem okno pyta o stawki godzinowe, narzuty i VAT tej wyceny, zaczynając od Konfiguracji technologicznej (nowa sekcja Czasy i koszty obróbki). W pliku Excel każda wartość jest w jednej komórce: po jej zmianie wszystko się przelicza. Także w Composerze, dla całego pomieszczenia."
+            ]
+          },
+          {
+            "title": "Asystent AI",
+            "body": [
+              "czyta wycenę: poproś „zrób wycenę z maszyną po 50 €/h, operatorem po 30 €/h i narzutem 35%”, a asystent odpowie płytami, czasami, kosztami, narzutami i sumą albo wypełni okno wyceny i wyeksportuje plik. Stawki podane w czacie obowiązują dla tej wyceny i nie zmieniają zapisanych."
+            ]
+          },
+          {
+            "title": "Typologia mebla jako karty",
+            "body": [
+              "Wiersz Typologia mebla otwiera teraz siatkę kart, każda z widokiem 3/4 mebla i jego nazwą; po zatrzymaniu myszy na karcie widać, do czego służy ta typologia. Klawiatura i asystent AI wybierają ją jak dotąd."
+            ]
+          },
+          {
+            "title": "Szafka z DXF",
+            "body": [
+              "najpierw rysunek: Wybranie Szafka z DXF w Typologia mebla od razu otwiera okno rysunku DXF; po jego anulowaniu typologia wraca do poprzedniej. Inny rysunek wczytuje się przyciskiem Zmień rysunek DXF… obok typologii. Pozycji Importuj rzut DXF w menu Plik już nie ma."
+            ]
+          },
+          {
+            "title": "Szafka narożna ze ścięciem diagonalnym",
+            "body": [
+              "drzwi na ukos: Drzwi frontu diagonalnego mogą teraz mieć krawędzie boczne na ukos (opcja drzwi Krawędzie boczne › Na ukos), jak w Szafce z DXF. Boki narożne są cięte pod tym samym kątem piłą 5-osiową, a ich wnętrze się nie przesuwa: półki, kołki i prowadniki zawiasów zostają tam, gdzie były.",
+              "Zawias musi być kątowy, z Kątem montażu równym kątowi narożnika, a drzwi obracają się na zewnętrznej krawędzi ukosu. Przy równej szerokości i głębokości (i równych bokach narożnych) pasuje zawias +45°; w przeciwnym razie komunikat podaje potrzebny kąt."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Format płyty w materiałach",
+            "body": [
+              "Każdy materiał z Biblioteki materiałów może podawać długość i szerokość kupowanej płyty: wycena liczy płyty w tym formacie. Puste = format z Konfiguracji technologicznej (domyślnie 3660 × 2200)."
+            ]
+          },
+          {
+            "title": "Skośna komora użytkowa domyślnie włączona",
+            "body": [
+              "Nowa Szafka skośna zaczyna z włączoną opcją Skośna komora użytkowa: wnętrze sięga pod skośny wieniec. Zapisane projekty zostają takie, jakie były."
+            ]
+          },
+          {
+            "title": "Cena za płytę w materiałach",
+            "body": [
+              "W Biblioteka › Materiały › Katalog materiałów… można wpisać cenę całej płyty (Cena za płytę): program zapisuje €/m², które daje dokładnie tę cenę płyty, i podaje, na jakim formacie ją policzył. Cena płyty wpisana przez pomyłkę w pole €/m² zawyżała wycenę bez żadnego ostrzeżenia."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Asystent AI z LM Studio",
+            "body": [
+              "LM Studio umieszcza narzędzia wszystkich połączonych programów na jednej liście: gdy Cabinet Designer i Composer były połączone jednocześnie, Composer mógł odpowiadać na żądania przeznaczone dla Cabinet Designer. W oknie Asystent AI LM Studio ma teraz jeden wiersz na program i łączy się z jednym naraz. Zainstalowane, ale wyłączone rozszerzenie Claude Desktop jest teraz opisane jako „rozszerzenie wyłączone”, a nie jako połączone."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "new": [
+          {
+            "title": "عرض سعر يشمل التشغيل والعمالة وهوامش الربح",
+            "body": [
+              "ملف ← تصدير عرض السعر… يحسب الآن تكلفة العمل أيضًا. تُحسب الألواح كاملة (م² القطع مضافًا إليها هدر التعشيش على المساحة المفيدة للوح، مقرّبة للأعلى)؛ ويُقدَّر وقت الماكينة من برامج CNC للخزانة بندًا بندًا (التفريز، النزول، الثقوب، تغيير الأدوات، الحركات السريعة) بتغذية كل أداة المقروءة من ملف ‎.tlgx‎ الخاص بـ Maestro؛ وتشمل العمالة التحميل والتفريغ ووضع الملصقات، والتركيب إن أردت. ثم هوامش الربح (للمواد والإكسسوارات والتشغيل، أو هامش واحد للكل) وبجانبها الهامش من السعر، والسعر الصافي، والضريبة، والإجمالي.",
+              "قبل التصدير تطلب نافذة تكاليف الساعة وهوامش الربح والضريبة لذلك العرض، انطلاقًا من الإعدادات التقنية (قسم جديد: أوقات وتكاليف التشغيل). في ملف Excel كل قيمة في خلية واحدة: بتغييرها يُعاد حساب كل شيء. وكذلك في Composer للغرفة كاملة."
+            ]
+          },
+          {
+            "title": "مساعد الذكاء الاصطناعي",
+            "body": [
+              "يقرأ عرض السعر: اطلب «اعمل لي عرض السعر بالماكينة 50 €/ساعة والعامل 30 €/ساعة وهامش ربح 35%» فيجيب المساعد بالألواح والأوقات والتكاليف وهوامش الربح والإجمالي، أو يملأ نافذة عرض السعر ويصدّر الملف. الأسعار المذكورة في المحادثة تسري على ذلك العرض ولا تغيّر المحفوظة."
+            ]
+          },
+          {
+            "title": "نوع الخزانة على شكل بطاقات",
+            "body": [
+              "يفتح سطر نوع الخزانة الآن شبكة من البطاقات، لكل منها منظر 3/4 للخزانة واسمها؛ وعند إبقاء الفأرة على بطاقة يظهر الغرض من ذلك النوع. تختاره لوحة المفاتيح والمساعد الذكي كما في السابق."
+            ]
+          },
+          {
+            "title": "خزانة من ملف DXF",
+            "body": [
+              "الرسم أولاً: اختيار خزانة من ملف DXF في نوع الخزانة يفتح الآن نافذة رسم DXF مباشرة؛ وإذا ألغيتها يعود النوع إلى ما كان عليه. لتحميل رسم آخر استخدم تغيير رسم DXF… بجانب النوع. لم يعد عنصر استيراد مخطط DXF موجوداً في قائمة الملف."
+            ]
+          },
+          {
+            "title": "خزانة زاوية بقطع قُطري",
+            "body": [
+              "أبواب مشطوفة: يمكن الآن أن تكون الحواف الجانبية لأبواب الواجهة القُطرية مشطوفة بزاوية (خيار الباب الحواف الجانبية › مشطوفة بزاوية)، كما في خزانة من ملف DXF. تُقطع الجوانب الراجعة على الشطف نفسه بشفرة خماسية المحاور ولا يتحرك داخلها: تبقى الرفوف والأوتاد وقواعد المفصلات في أماكنها.",
+              "يجب أن تكون المفصلة زاوية، وأن تطابق زاوية التركيب فيها زاوية الركن، ويدور الباب على الحافة الخارجية للشطف. مع عرض وعمق متساويين (وجوانب راجعة متساوية) تناسب المفصلة +45°؛ وإلا تذكر الرسالة الزاوية المطلوبة."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "مقاس اللوح في المواد",
+            "body": [
+              "يمكن لكل مادة في مكتبة المواد أن تحدد طول وعرض اللوح الذي تشتريه: يحسب عرض السعر الألواح بهذا المقاس. فارغ = مقاس الإعدادات التقنية (3660 × 2200 افتراضيًا)."
+            ]
+          },
+          {
+            "title": "حجيرة مائلة قابلة للاستخدام مفعّلة افتراضياً",
+            "body": [
+              "تبدأ خزانة بسقف مائل جديدة مع تفعيل حجيرة مائلة قابلة للاستخدام: يرتفع الداخل حتى أسفل السقف المائل. تبقى المشاريع المحفوظة كما كانت."
+            ]
+          },
+          {
+            "title": "سعر اللوح في المواد",
+            "body": [
+              "في المكتبة › المواد › كتالوج المواد… يمكنك كتابة سعر لوح كامل (سعر اللوح): يكتب البرنامج قيمة €/م² التي تحتسب ذلك اللوح تماماً ويذكر المقاس الذي حسبها عليه. كان سعر اللوح المكتوب خطأً في حقل €/م² يضخّم عرض السعر دون أي تنبيه."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "المساعد الذكي مع LM Studio",
+            "body": [
+              "يضع LM Studio أدوات جميع البرامج المتصلة في قائمة واحدة: عند اتصال Cabinet Designer وComposer معاً كان يمكن أن يجيب Composer عن طلبات موجهة إلى Cabinet Designer. في نافذة المساعد الذكي أصبح لـ LM Studio الآن سطر لكل برنامج ويتصل ببرنامج واحد في كل مرة. وإضافة Claude Desktop المثبتة لكن المتوقفة تظهر الآن «الإضافة متوقفة» ولم تعد تظهر متصلة."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "version": "8.2.0",
     "date": "2026-12-08",
     "notes": [
