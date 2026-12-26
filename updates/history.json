@@ -6,8 +6,8 @@
       "Quote with machining, labour and markups: File › Export quote… now also prices the work. Panels are counted as whole sheets (the m² of the pieces plus the nesting waste over the useful area of the sheet, rounded up); the machine time is estimated from the cabinet's CNC programs, item by item (milling, plunges, bores, tool changes, rapids), with each tool's feed read from the Maestro .tlgx file; labour counts loading and unloading, labelling and, if you want, assembly. Then the markups (for materials, hardware and machining, or one for all) with the margin on the price beside them, the net price, VAT and the total. Before exporting, a window asks the hourly costs, markups and VAT of that quote, starting from Technology configuration (new section Machining times and costs). In the Excel file every value sits in one cell: change it and everything recomputes. In the Composer too, for the whole room.",
       "AI assistant: reads the quote: ask \"make the quote with the machine at 50 €/h, the operator at 30 €/h and a 35% markup\" and the assistant answers with sheets, times, costs, markups and total, or fills in the quote window and exports the file. Rates said in the chat hold for that quote and do not change the saved ones.",
       "Cabinet typology as cards: The Cabinet typology row now opens a grid of cards, each with a 3/4 view of the cabinet and its name; resting the mouse on a card says what that typology is for. Keyboard and AI assistant choose it as before.",
-      "DXF cabinet: the drawing first: Choosing DXF cabinet in Cabinet typology now opens the DXF drawing window straight away; cancel it and the typology goes back to the one you had. To load another drawing use Change DXF drawing… beside the typology. The File menu entry Import DXF plan is gone.",
-      "Diagonal-cut corner unit: mitred doors: The doors of the diagonal front can now have mitred side edges (door option Side edges › Mitred), as on the DXF cabinet. The returns are cut on the same mitre with the 5-axis blade and their inside does not move: shelves, dowels and hinge plates stay where they were. The hinge must be an angled one whose Mounting angle matches the corner, and the door turns on the outer edge of the mitre. With equal width and depth (and equal returns) the +45° hinge fits; otherwise the message says which angle is needed.",
+      "DXF cabinet, the drawing first: Choosing DXF cabinet in Cabinet typology now opens the DXF drawing window straight away; cancel it and the typology goes back to the one you had. To load another drawing use Change DXF drawing… beside the typology. The File menu entry Import DXF plan is gone.",
+      "Diagonal-cut corner unit, mitred doors: The doors of the diagonal front can now have mitred side edges (door option Side edges › Mitred), as on the DXF cabinet. The returns are cut on the same mitre with the 5-axis blade and their inside does not move: shelves, dowels and hinge plates stay where they were. The hinge must be an angled one whose Mounting angle matches the corner, and the door turns on the outer edge of the mitre. With equal width and depth (and equal returns) the +45° hinge fits; otherwise the message says which angle is needed.",
       "Sheet format in materials: Every material of the Materials Library can give the length and width of the sheet you buy: the quote counts sheets of that format. Empty = the format of Technology configuration (3660 × 2200 by default).",
       "Usable slanted bay on by default: A new Slanted-top cabinet now starts with Usable slanted bay on, so the inside goes up under the inclined top. Saved projects keep what they had.",
       "Price per sheet in materials: In Library › Materials › Material catalogue… you can type the price of a whole sheet (Price per sheet): the program writes the €/m² that charges exactly that sheet and says which sheet format it used. A sheet price typed by mistake in the €/m² field inflated the quote with nothing to tell you.",
@@ -36,15 +36,15 @@
             ]
           },
           {
-            "title": "Mobile da DXF",
+            "title": "Mobile da DXF, prima il disegno",
             "body": [
-              "prima il disegno: Scegliendo Mobile da DXF in Tipologia mobile si apre subito la finestra del disegno DXF; annullandola, la tipologia torna quella di prima. Per caricare un altro disegno c'è Cambia disegno DXF… accanto alla tipologia. La voce Importa pianta DXF del menu File non c'è più."
+              "Scegliendo Mobile da DXF in Tipologia mobile si apre subito la finestra del disegno DXF; annullandola, la tipologia torna quella di prima. Per caricare un altro disegno c'è Cambia disegno DXF… accanto alla tipologia. La voce Importa pianta DXF del menu File non c'è più."
             ]
           },
           {
-            "title": "Angoliera a taglio diagonale",
+            "title": "Angoliera a taglio diagonale, ante a smusso",
             "body": [
-              "ante a smusso: Le ante del fronte diagonale possono ora avere i bordi laterali a smusso (opzione dell'anta Bordi laterali › A smusso), come sul Mobile da DXF. I fianchetti si tagliano sullo stesso smusso con la lama 5 assi e il loro interno non si sposta: ripiani, tasselli e basette restano dove erano.",
+              "Le ante del fronte diagonale possono ora avere i bordi laterali a smusso (opzione dell'anta Bordi laterali › A smusso), come sul Mobile da DXF. I fianchetti si tagliano sullo stesso smusso con la lama 5 assi e il loro interno non si sposta: ripiani, tasselli e basette restano dove erano.",
               "La cerniera deve essere angolata, con l'Angolo di montaggio uguale a quello dello spigolo, e l'anta gira sullo spigolo esterno dello smusso. Con larghezza e profondità uguali (e fianchetti uguali) va la cerniera a +45°; altrimenti il messaggio dice l'angolo che serve."
             ]
           }
@@ -100,15 +100,15 @@
             ]
           },
           {
-            "title": "DXF cabinet",
+            "title": "DXF cabinet, the drawing first",
             "body": [
-              "the drawing first: Choosing DXF cabinet in Cabinet typology now opens the DXF drawing window straight away; cancel it and the typology goes back to the one you had. To load another drawing use Change DXF drawing… beside the typology. The File menu entry Import DXF plan is gone."
+              "Choosing DXF cabinet in Cabinet typology now opens the DXF drawing window straight away; cancel it and the typology goes back to the one you had. To load another drawing use Change DXF drawing… beside the typology. The File menu entry Import DXF plan is gone."
             ]
           },
           {
-            "title": "Diagonal-cut corner unit",
+            "title": "Diagonal-cut corner unit, mitred doors",
             "body": [
-              "mitred doors: The doors of the diagonal front can now have mitred side edges (door option Side edges › Mitred), as on the DXF cabinet. The returns are cut on the same mitre with the 5-axis blade and their inside does not move: shelves, dowels and hinge plates stay where they were.",
+              "The doors of the diagonal front can now have mitred side edges (door option Side edges › Mitred), as on the DXF cabinet. The returns are cut on the same mitre with the 5-axis blade and their inside does not move: shelves, dowels and hinge plates stay where they were.",
               "The hinge must be an angled one whose Mounting angle matches the corner, and the door turns on the outer edge of the mitre. With equal width and depth (and equal returns) the +45° hinge fits; otherwise the message says which angle is needed."
             ]
           }
@@ -164,15 +164,15 @@
             ]
           },
           {
-            "title": "Meuble depuis DXF",
+            "title": "Meuble depuis DXF, d'abord le dessin",
             "body": [
-              "d'abord le dessin: Choisir Meuble depuis DXF dans Typologie de meuble ouvre tout de suite la fenêtre du dessin DXF ; si vous l'annulez, la typologie revient à la précédente. Pour charger un autre dessin, utilisez Changer le dessin DXF… à côté de la typologie. L'entrée Importer un plan DXF du menu Fichier a disparu."
+              "Choisir Meuble depuis DXF dans Typologie de meuble ouvre tout de suite la fenêtre du dessin DXF ; si vous l'annulez, la typologie revient à la précédente. Pour charger un autre dessin, utilisez Changer le dessin DXF… à côté de la typologie. L'entrée Importer un plan DXF du menu Fichier a disparu."
             ]
           },
           {
-            "title": "Meuble d'angle à coupe diagonale",
+            "title": "Meuble d'angle à coupe diagonale, portes en onglet",
             "body": [
-              "portes en onglet: Les portes de la façade diagonale peuvent maintenant avoir des chants latéraux en onglet (option de la porte Chants latéraux › En onglet), comme sur le Meuble depuis DXF. Les retours sont coupés sur le même onglet avec la lame 5 axes et leur intérieur ne bouge pas : tablettes, tourillons et embases restent où ils étaient.",
+              "Les portes de la façade diagonale peuvent maintenant avoir des chants latéraux en onglet (option de la porte Chants latéraux › En onglet), comme sur le Meuble depuis DXF. Les retours sont coupés sur le même onglet avec la lame 5 axes et leur intérieur ne bouge pas : tablettes, tourillons et embases restent où ils étaient.",
               "La charnière doit être une charnière angulaire dont l'Angle de montage correspond à l'angle, et la porte tourne sur l'arête extérieure de l'onglet. Avec largeur et profondeur égales (et retours égaux), la charnière +45° convient ; sinon le message indique l'angle nécessaire."
             ]
           }
@@ -228,15 +228,15 @@
             ]
           },
           {
-            "title": "Schrank aus DXF",
+            "title": "Schrank aus DXF, zuerst die Zeichnung",
             "body": [
-              "zuerst die Zeichnung: Wer in Möbeltypologie Schrank aus DXF wählt, bekommt sofort das Fenster der DXF-Zeichnung; wird es abgebrochen, kehrt die Typologie zur vorherigen zurück. Eine andere Zeichnung lädt man mit DXF-Zeichnung wechseln… neben der Typologie. Der Eintrag DXF-Grundriss importieren im Menü Datei entfällt."
+              "Wer in Möbeltypologie Schrank aus DXF wählt, bekommt sofort das Fenster der DXF-Zeichnung; wird es abgebrochen, kehrt die Typologie zur vorherigen zurück. Eine andere Zeichnung lädt man mit DXF-Zeichnung wechseln… neben der Typologie. Der Eintrag DXF-Grundriss importieren im Menü Datei entfällt."
             ]
           },
           {
-            "title": "Eckschrank mit Diagonalschnitt",
+            "title": "Eckschrank mit Diagonalschnitt, Türen auf Gehrung",
             "body": [
-              "Türen auf Gehrung: Die Türen der diagonalen Front können jetzt Seitenkanten auf Gehrung haben (Türoption Seitenkanten › Auf Gehrung), wie beim Schrank aus DXF. Die Rückläufe werden mit dem 5-Achs-Sägeblatt auf derselben Gehrung geschnitten und ihre Innenseite bleibt, wo sie war: Fachböden, Dübel und Montageplatten bleiben an ihrem Platz.",
+              "Die Türen der diagonalen Front können jetzt Seitenkanten auf Gehrung haben (Türoption Seitenkanten › Auf Gehrung), wie beim Schrank aus DXF. Die Rückläufe werden mit dem 5-Achs-Sägeblatt auf derselben Gehrung geschnitten und ihre Innenseite bleibt, wo sie war: Fachböden, Dübel und Montageplatten bleiben an ihrem Platz.",
               "Das Scharnier muss ein Winkelscharnier sein, dessen Montagewinkel zur Ecke passt, und die Tür dreht sich um die Außenkante der Gehrung. Bei gleicher Breite und Tiefe (und gleichen Rückläufen) passt das +45°-Scharnier; sonst nennt die Meldung den benötigten Winkel."
             ]
           }
@@ -292,15 +292,15 @@
             ]
           },
           {
-            "title": "Mueble desde DXF",
+            "title": "Mueble desde DXF, primero el dibujo",
             "body": [
-              "primero el dibujo: Al elegir Mueble desde DXF en Tipología de mueble se abre enseguida la ventana del dibujo DXF; si la cancelas, la tipología vuelve a la anterior. Para cargar otro dibujo está Cambiar dibujo DXF… junto a la tipología. La entrada Importar planta DXF del menú Archivo ya no existe."
+              "Al elegir Mueble desde DXF en Tipología de mueble se abre enseguida la ventana del dibujo DXF; si la cancelas, la tipología vuelve a la anterior. Para cargar otro dibujo está Cambiar dibujo DXF… junto a la tipología. La entrada Importar planta DXF del menú Archivo ya no existe."
             ]
           },
           {
-            "title": "Mueble esquinero de corte diagonal",
+            "title": "Mueble esquinero de corte diagonal, puertas en inglete",
             "body": [
-              "puertas en inglete: Las puertas del frente diagonal pueden tener ahora los cantos laterales en inglete (opción de la puerta Cantos laterales › En inglete), como en el Mueble desde DXF. Los retornos se cortan en el mismo inglete con la hoja de 5 ejes y su interior no se mueve: estantes, espigas y bases se quedan donde estaban.",
+              "Las puertas del frente diagonal pueden tener ahora los cantos laterales en inglete (opción de la puerta Cantos laterales › En inglete), como en el Mueble desde DXF. Los retornos se cortan en el mismo inglete con la hoja de 5 ejes y su interior no se mueve: estantes, espigas y bases se quedan donde estaban.",
               "La bisagra debe ser angular, con el Ángulo de montaje igual al de la esquina, y la puerta gira sobre la arista exterior del inglete. Con ancho y fondo iguales (y retornos iguales) sirve la bisagra de +45°; si no, el mensaje indica el ángulo necesario."
             ]
           }
@@ -356,15 +356,15 @@
             ]
           },
           {
-            "title": "Móvel a partir de DXF",
+            "title": "Móvel a partir de DXF, primeiro o desenho",
             "body": [
-              "primeiro o desenho: Ao escolher Móvel a partir de DXF em Tipologia de móvel abre-se logo a janela do desenho DXF; se a cancelar, a tipologia volta à anterior. Para carregar outro desenho existe Mudar desenho DXF… ao lado da tipologia. A entrada Importar planta DXF do menu Ficheiro deixou de existir."
+              "Ao escolher Móvel a partir de DXF em Tipologia de móvel abre-se logo a janela do desenho DXF; se a cancelar, a tipologia volta à anterior. Para carregar outro desenho existe Mudar desenho DXF… ao lado da tipologia. A entrada Importar planta DXF do menu Ficheiro deixou de existir."
             ]
           },
           {
-            "title": "Móvel de canto com corte diagonal",
+            "title": "Móvel de canto com corte diagonal, portas em meia-esquadria",
             "body": [
-              "portas em meia-esquadria: As portas da frente diagonal podem agora ter as orlas laterais em meia-esquadria (opção da porta Orlas laterais › Em meia-esquadria), como no Móvel a partir de DXF. Os retornos são cortados na mesma meia-esquadria com a lâmina de 5 eixos e o seu interior não se move: prateleiras, cavilhas e bases ficam onde estavam.",
+              "As portas da frente diagonal podem agora ter as orlas laterais em meia-esquadria (opção da porta Orlas laterais › Em meia-esquadria), como no Móvel a partir de DXF. Os retornos são cortados na mesma meia-esquadria com a lâmina de 5 eixos e o seu interior não se move: prateleiras, cavilhas e bases ficam onde estavam.",
               "A dobradiça deve ser angular, com o Ângulo de montagem igual ao do canto, e a porta roda sobre a aresta exterior da meia-esquadria. Com largura e profundidade iguais (e retornos iguais) serve a dobradiça de +45°; caso contrário, a mensagem indica o ângulo necessário."
             ]
           }
@@ -420,15 +420,15 @@
             ]
           },
           {
-            "title": "Kast uit DXF",
+            "title": "Kast uit DXF, eerst de tekening",
             "body": [
-              "eerst de tekening: Wie in Meubeltypologie Kast uit DXF kiest, krijgt meteen het venster van de DXF-tekening; annuleert u het, dan keert de typologie terug naar de vorige. Een andere tekening laadt u met DXF-tekening wijzigen… naast de typologie. Het item DXF-plattegrond importeren in het menu Bestand is verdwenen."
+              "Wie in Meubeltypologie Kast uit DXF kiest, krijgt meteen het venster van de DXF-tekening; annuleert u het, dan keert de typologie terug naar de vorige. Een andere tekening laadt u met DXF-tekening wijzigen… naast de typologie. Het item DXF-plattegrond importeren in het menu Bestand is verdwenen."
             ]
           },
           {
-            "title": "Hoekkast met diagonale voorzijde",
+            "title": "Hoekkast met diagonale voorzijde, deuren in verstek",
             "body": [
-              "deuren in verstek: De deuren van de diagonale voorzijde kunnen nu zijkanten in verstek hebben (deuroptie Zijkanten › In verstek), zoals bij de Kast uit DXF. De retourpanelen worden met het 5-assige zaagblad op hetzelfde verstek gezaagd en hun binnenzijde verschuift niet: legplanken, deuvels en montageplaten blijven waar ze waren.",
+              "De deuren van de diagonale voorzijde kunnen nu zijkanten in verstek hebben (deuroptie Zijkanten › In verstek), zoals bij de Kast uit DXF. De retourpanelen worden met het 5-assige zaagblad op hetzelfde verstek gezaagd en hun binnenzijde verschuift niet: legplanken, deuvels en montageplaten blijven waar ze waren.",
               "Het scharnier moet een hoekscharnier zijn waarvan de Montagehoek bij de hoek past, en de deur draait om de buitenrand van het verstek. Met gelijke breedte en diepte (en gelijke retourpanelen) past het +45°-scharnier; anders noemt de melding de benodigde hoek."
             ]
           }
@@ -484,15 +484,15 @@
             ]
           },
           {
-            "title": "Szafka z DXF",
+            "title": "Szafka z DXF, najpierw rysunek",
             "body": [
-              "najpierw rysunek: Wybranie Szafka z DXF w Typologia mebla od razu otwiera okno rysunku DXF; po jego anulowaniu typologia wraca do poprzedniej. Inny rysunek wczytuje się przyciskiem Zmień rysunek DXF… obok typologii. Pozycji Importuj rzut DXF w menu Plik już nie ma."
+              "Wybranie Szafka z DXF w Typologia mebla od razu otwiera okno rysunku DXF; po jego anulowaniu typologia wraca do poprzedniej. Inny rysunek wczytuje się przyciskiem Zmień rysunek DXF… obok typologii. Pozycji Importuj rzut DXF w menu Plik już nie ma."
             ]
           },
           {
-            "title": "Szafka narożna ze ścięciem diagonalnym",
+            "title": "Szafka narożna ze ścięciem diagonalnym, drzwi na ukos",
             "body": [
-              "drzwi na ukos: Drzwi frontu diagonalnego mogą teraz mieć krawędzie boczne na ukos (opcja drzwi Krawędzie boczne › Na ukos), jak w Szafce z DXF. Boki narożne są cięte pod tym samym kątem piłą 5-osiową, a ich wnętrze się nie przesuwa: półki, kołki i prowadniki zawiasów zostają tam, gdzie były.",
+              "Drzwi frontu diagonalnego mogą teraz mieć krawędzie boczne na ukos (opcja drzwi Krawędzie boczne › Na ukos), jak w Szafce z DXF. Boki narożne są cięte pod tym samym kątem piłą 5-osiową, a ich wnętrze się nie przesuwa: półki, kołki i prowadniki zawiasów zostają tam, gdzie były.",
               "Zawias musi być kątowy, z Kątem montażu równym kątowi narożnika, a drzwi obracają się na zewnętrznej krawędzi ukosu. Przy równej szerokości i głębokości (i równych bokach narożnych) pasuje zawias +45°; w przeciwnym razie komunikat podaje potrzebny kąt."
             ]
           }
@@ -548,15 +548,15 @@
             ]
           },
           {
-            "title": "خزانة من ملف DXF",
+            "title": "خزانة من ملف DXF، الرسم أولاً",
             "body": [
-              "الرسم أولاً: اختيار خزانة من ملف DXF في نوع الخزانة يفتح الآن نافذة رسم DXF مباشرة؛ وإذا ألغيتها يعود النوع إلى ما كان عليه. لتحميل رسم آخر استخدم تغيير رسم DXF… بجانب النوع. لم يعد عنصر استيراد مخطط DXF موجوداً في قائمة الملف."
+              "اختيار خزانة من ملف DXF في نوع الخزانة يفتح الآن نافذة رسم DXF مباشرة؛ وإذا ألغيتها يعود النوع إلى ما كان عليه. لتحميل رسم آخر استخدم تغيير رسم DXF… بجانب النوع. لم يعد عنصر استيراد مخطط DXF موجوداً في قائمة الملف."
             ]
           },
           {
-            "title": "خزانة زاوية بقطع قُطري",
+            "title": "خزانة زاوية بقطع قُطري، أبواب مشطوفة",
             "body": [
-              "أبواب مشطوفة: يمكن الآن أن تكون الحواف الجانبية لأبواب الواجهة القُطرية مشطوفة بزاوية (خيار الباب الحواف الجانبية › مشطوفة بزاوية)، كما في خزانة من ملف DXF. تُقطع الجوانب الراجعة على الشطف نفسه بشفرة خماسية المحاور ولا يتحرك داخلها: تبقى الرفوف والأوتاد وقواعد المفصلات في أماكنها.",
+              "يمكن الآن أن تكون الحواف الجانبية لأبواب الواجهة القُطرية مشطوفة بزاوية (خيار الباب الحواف الجانبية › مشطوفة بزاوية)، كما في خزانة من ملف DXF. تُقطع الجوانب الراجعة على الشطف نفسه بشفرة خماسية المحاور ولا يتحرك داخلها: تبقى الرفوف والأوتاد وقواعد المفصلات في أماكنها.",
               "يجب أن تكون المفصلة زاوية، وأن تطابق زاوية التركيب فيها زاوية الركن، ويدور الباب على الحافة الخارجية للشطف. مع عرض وعمق متساويين (وجوانب راجعة متساوية) تناسب المفصلة +45°؛ وإلا تذكر الرسالة الزاوية المطلوبة."
             ]
           }
