@@ -3,11 +3,7 @@
     "version": "8.4.0",
     "date": "2026-12-27",
     "notes": [
-      "Hinges, handles and runners visible in the 3D view: Cup hinges are shown whole, with cup, links, arm and mounting plate, and move with the door as it opens and closes. The door follows the path of its hinge, in renders too.",
-      "Handles and knobs are shown on doors and drawer fronts too, and so are the drawer runners, which extend when the drawer opens. The hinges between the doors (875) and those on a fixed panel fold with the doors.",
-      "The shape and colour of handles and knobs are chosen in the Handles section of the cabinet: six bar shapes, six knob shapes and eight colours. In the Hardware Library an article can have its own.",
-      "The new View › Show hardware command (H key) shows or hides hinges, handles, runners, dowels and the 3D models of the hardware, in Cabinet Designer and in the Composer.",
-      "In the Hardware Library you can give a hinge the manufacturer's STEP file (3D model tab, Complete hinge): the parts are recognised automatically. Drilling and CNC programs do not change.",
+      "Hinges, handles and runners visible in the 3D view: Cup hinges are shown whole, with cup, links, arm and mounting plate, and move with the door as it opens and closes. The door follows the path of its hinge, in renders too. Handles and knobs are shown on doors and drawer fronts too, and so are the drawer runners, which extend when the drawer opens. The hinges between the doors (875) and those on a fixed panel fold with the doors. The shape and colour of handles and knobs are chosen in the Handles section of the cabinet: six bar shapes, six knob shapes and eight colours. In the Hardware Library an article can have its own. The new View › Show hardware command (H key) shows or hides hinges, handles, runners, dowels and the 3D models of the hardware, in Cabinet Designer and in the Composer. In the Hardware Library you can give a hinge the manufacturer's STEP file (3D model tab, Complete hinge): the parts are recognised automatically. Drilling and CNC programs do not change.",
       "Starting values of the base: A new cabinet with a raised bottom starts with an 80 mm raise and front and rear recesses of 40 × 80 mm. Saved projects do not change. If you have already saved a Technology configuration, its bottom raise stays as it was.",
       "Doors open as far as their hinge: With Z or a double click the door opens by the angle its hinge declares, a new Opening angle parameter in the Hardware Library. The standard cup hinges declare 110°. When no angle is given, the door opens between 40° and 80° as before. Bores and CNC programs do not change.",
       "Drawers open less: With A or a double click a drawer comes out by 45% to 70% of its depth, instead of up to right out of the cabinet. In the Composer and in renders too.",
@@ -24,30 +20,10 @@
           {
             "title": "Cerniere, maniglie e guide visibili nella vista 3D",
             "body": [
-              "Le cerniere a tazza si vedono complete, con tazza, leve, braccio e basetta, e si muovono con l'anta mentre si apre e si chiude. L'anta segue il percorso della cerniera, anche nei render."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Si vedono anche maniglie e pomoli su ante e frontali, e le guide dei cassetti, che si allungano quando il cassetto si apre. Le cerniere fra le ante (875) e quelle sul pannello fisso si piegano con le ante."
-            ]
-          },
-          {
-            "title": "Forma e colore di maniglie e pomoli si scelgono nella sezione Maniglie del mobile",
-            "body": [
-              "sei forme di barra, sei di pomolo e otto colori. Nella Libreria Ferramenta un articolo può avere i suoi."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Il nuovo comando Vista › Mostra hardware (tasto H) mostra o nasconde cerniere, maniglie, guide, tasselli e modelli 3D della ferramenta, in Cabinet Designer e nel Composer."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "Le cerniere a tazza si vedono complete, con tazza, leve, braccio e basetta, e si muovono con l'anta mentre si apre e si chiude. L'anta segue il percorso della cerniera, anche nei render.",
+              "Si vedono anche maniglie e pomoli su ante e frontali, e le guide dei cassetti, che si allungano quando il cassetto si apre. Le cerniere fra le ante (875) e quelle sul pannello fisso si piegano con le ante.",
+              "Forma e colore di maniglie e pomoli si scelgono nella sezione Maniglie del mobile: sei forme di barra, sei di pomolo e otto colori. Nella Libreria Ferramenta un articolo può avere i suoi.",
+              "Il nuovo comando Vista › Mostra hardware (tasto H) mostra o nasconde cerniere, maniglie, guide, tasselli e modelli 3D della ferramenta, in Cabinet Designer e nel Composer.",
               "Nella Libreria Ferramenta puoi associare a una cerniera il file STEP del produttore (scheda Modello 3D, Cerniera completa): i pezzi si riconoscono da soli. Forature e programmi CNC non cambiano."
             ]
           }
@@ -116,30 +92,10 @@
           {
             "title": "Hinges, handles and runners visible in the 3D view",
             "body": [
-              "Cup hinges are shown whole, with cup, links, arm and mounting plate, and move with the door as it opens and closes. The door follows the path of its hinge, in renders too."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Handles and knobs are shown on doors and drawer fronts too, and so are the drawer runners, which extend when the drawer opens. The hinges between the doors (875) and those on a fixed panel fold with the doors."
-            ]
-          },
-          {
-            "title": "The shape and colour of handles and knobs are chosen in the Handles section of the cabinet",
-            "body": [
-              "six bar shapes, six knob shapes and eight colours. In the Hardware Library an article can have its own."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "The new View › Show hardware command (H key) shows or hides hinges, handles, runners, dowels and the 3D models of the hardware, in Cabinet Designer and in the Composer."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "Cup hinges are shown whole, with cup, links, arm and mounting plate, and move with the door as it opens and closes. The door follows the path of its hinge, in renders too.",
+              "Handles and knobs are shown on doors and drawer fronts too, and so are the drawer runners, which extend when the drawer opens. The hinges between the doors (875) and those on a fixed panel fold with the doors.",
+              "The shape and colour of handles and knobs are chosen in the Handles section of the cabinet: six bar shapes, six knob shapes and eight colours. In the Hardware Library an article can have its own.",
+              "The new View › Show hardware command (H key) shows or hides hinges, handles, runners, dowels and the 3D models of the hardware, in Cabinet Designer and in the Composer.",
               "In the Hardware Library you can give a hinge the manufacturer's STEP file (3D model tab, Complete hinge): the parts are recognised automatically. Drilling and CNC programs do not change."
             ]
           }
@@ -208,30 +164,10 @@
           {
             "title": "Charnières, poignées et coulisses visibles dans la vue 3D",
             "body": [
-              "Les charnières à boîtier s'affichent complètes, avec boîtier, biellettes, bras et embase, et bougent avec la porte quand elle s'ouvre et se ferme. La porte suit le trajet de sa charnière, aussi dans les rendus."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "On voit aussi les poignées et les boutons sur les portes et les façades, ainsi que les coulisses des tiroirs, qui s'allongent quand le tiroir s'ouvre. Les charnières entre les portes (875) et celles sur un panneau fixe se plient avec les portes."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "La forme et la couleur des poignées et des boutons se choisissent dans la section Poignées du meuble : six formes de barre, six de bouton et huit couleurs. Dans la Bibliothèque de quincaillerie, un article peut avoir les siennes."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "La nouvelle commande Affichage › Afficher la quincaillerie (touche H) affiche ou masque charnières, poignées, coulisses, tourillons et modèles 3D de la quincaillerie, dans Cabinet Designer et dans le Composer."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "Les charnières à boîtier s'affichent complètes, avec boîtier, biellettes, bras et embase, et bougent avec la porte quand elle s'ouvre et se ferme. La porte suit le trajet de sa charnière, aussi dans les rendus.",
+              "On voit aussi les poignées et les boutons sur les portes et les façades, ainsi que les coulisses des tiroirs, qui s'allongent quand le tiroir s'ouvre. Les charnières entre les portes (875) et celles sur un panneau fixe se plient avec les portes.",
+              "La forme et la couleur des poignées et des boutons se choisissent dans la section Poignées du meuble : six formes de barre, six de bouton et huit couleurs. Dans la Bibliothèque de quincaillerie, un article peut avoir les siennes.",
+              "La nouvelle commande Affichage › Afficher la quincaillerie (touche H) affiche ou masque charnières, poignées, coulisses, tourillons et modèles 3D de la quincaillerie, dans Cabinet Designer et dans le Composer.",
               "Dans la Bibliothèque de quincaillerie, vous pouvez associer à une charnière le fichier STEP du fabricant (onglet Modèle 3D, Charnière complète) : les pièces sont reconnues automatiquement. Perçages et programmes CNC ne changent pas."
             ]
           }
@@ -300,30 +236,10 @@
           {
             "title": "Scharniere, Griffe und Auszüge in der 3D-Ansicht sichtbar",
             "body": [
-              "Topfscharniere werden vollständig gezeigt, mit Topf, Hebeln, Arm und Montageplatte, und bewegen sich beim Öffnen und Schließen mit der Tür. Die Tür folgt der Bahn ihres Scharniers, auch in den Renderings."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Auch Griffe und Knöpfe an Türen und Schubladenfronten werden gezeigt, ebenso die Schubladenauszüge, die beim Öffnen ausfahren. Die Scharniere zwischen den Türen (875) und am festen Paneel falten sich mit den Türen."
-            ]
-          },
-          {
-            "title": "Form und Farbe von Griffen und Knöpfen wählen Sie im Abschnitt Griffe des Möbels",
-            "body": [
-              "sechs Griffformen, sechs Knopfformen und acht Farben. In der Beschlagbibliothek kann ein Artikel seine eigenen haben."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Der neue Befehl Ansicht › Beschläge anzeigen (Taste H) zeigt oder verbirgt Scharniere, Griffe, Auszüge, Dübel und 3D-Modelle der Beschläge, in Cabinet Designer und im Composer."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "Topfscharniere werden vollständig gezeigt, mit Topf, Hebeln, Arm und Montageplatte, und bewegen sich beim Öffnen und Schließen mit der Tür. Die Tür folgt der Bahn ihres Scharniers, auch in den Renderings.",
+              "Auch Griffe und Knöpfe an Türen und Schubladenfronten werden gezeigt, ebenso die Schubladenauszüge, die beim Öffnen ausfahren. Die Scharniere zwischen den Türen (875) und am festen Paneel falten sich mit den Türen.",
+              "Form und Farbe von Griffen und Knöpfen wählen Sie im Abschnitt Griffe des Möbels: sechs Griffformen, sechs Knopfformen und acht Farben. In der Beschlagbibliothek kann ein Artikel seine eigenen haben.",
+              "Der neue Befehl Ansicht › Beschläge anzeigen (Taste H) zeigt oder verbirgt Scharniere, Griffe, Auszüge, Dübel und 3D-Modelle der Beschläge, in Cabinet Designer und im Composer.",
               "In der Beschlagbibliothek können Sie einem Scharnier die STEP-Datei des Herstellers zuordnen (Register 3D-Modell, Komplettes Scharnier): Die Teile werden automatisch erkannt. Bohrungen und CNC-Programme ändern sich nicht."
             ]
           }
@@ -392,30 +308,10 @@
           {
             "title": "Bisagras, tiradores y guías visibles en la vista 3D",
             "body": [
-              "Las bisagras de cazoleta se ven completas, con cazoleta, palancas, brazo y base, y se mueven con la puerta al abrirse y cerrarse. La puerta sigue el recorrido de su bisagra, también en los renderizados."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "También se ven los tiradores y pomos en puertas y frentes, y las guías de los cajones, que se extienden al abrir el cajón. Las bisagras entre las puertas (875) y las del panel fijo se pliegan con las puertas."
-            ]
-          },
-          {
-            "title": "La forma y el color de tiradores y pomos se eligen en la sección Tiradores del mueble",
-            "body": [
-              "seis formas de tirador, seis de pomo y ocho colores. En la Biblioteca de herrajes un artículo puede tener los suyos."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "El nuevo comando Vista › Mostrar herrajes (tecla H) muestra u oculta bisagras, tiradores, guías, tarugos y modelos 3D de los herrajes, en Cabinet Designer y en el Composer."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "Las bisagras de cazoleta se ven completas, con cazoleta, palancas, brazo y base, y se mueven con la puerta al abrirse y cerrarse. La puerta sigue el recorrido de su bisagra, también en los renderizados.",
+              "También se ven los tiradores y pomos en puertas y frentes, y las guías de los cajones, que se extienden al abrir el cajón. Las bisagras entre las puertas (875) y las del panel fijo se pliegan con las puertas.",
+              "La forma y el color de tiradores y pomos se eligen en la sección Tiradores del mueble: seis formas de tirador, seis de pomo y ocho colores. En la Biblioteca de herrajes un artículo puede tener los suyos.",
+              "El nuevo comando Vista › Mostrar herrajes (tecla H) muestra u oculta bisagras, tiradores, guías, tarugos y modelos 3D de los herrajes, en Cabinet Designer y en el Composer.",
               "En la Biblioteca de herrajes puedes asociar a una bisagra el archivo STEP del fabricante (pestaña Modelo 3D, Bisagra completa): las piezas se reconocen solas. Taladros y programas CNC no cambian."
             ]
           }
@@ -484,30 +380,10 @@
           {
             "title": "Dobradiças, puxadores e corrediças visíveis na vista 3D",
             "body": [
-              "As dobradiças de caneco são mostradas completas, com caneco, alavancas, braço e calço, e movem-se com a porta quando abre e fecha. A porta segue o percurso da sua dobradiça, também nas renderizações."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Também se veem os puxadores e botões nas portas e nas frentes, e as corrediças das gavetas, que se estendem quando a gaveta abre. As dobradiças entre as portas (875) e as do painel fixo dobram com as portas."
-            ]
-          },
-          {
-            "title": "A forma e a cor de puxadores e botões escolhem-se na secção Puxadores do móvel",
-            "body": [
-              "seis formas de puxador, seis de botão e oito cores. Na Biblioteca de ferragens um artigo pode ter as suas."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "O novo comando Visualização › Mostrar ferragens (tecla H) mostra ou oculta dobradiças, puxadores, corrediças, cavilhas e modelos 3D das ferragens, no Cabinet Designer e no Composer."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "As dobradiças de caneco são mostradas completas, com caneco, alavancas, braço e calço, e movem-se com a porta quando abre e fecha. A porta segue o percurso da sua dobradiça, também nas renderizações.",
+              "Também se veem os puxadores e botões nas portas e nas frentes, e as corrediças das gavetas, que se estendem quando a gaveta abre. As dobradiças entre as portas (875) e as do painel fixo dobram com as portas.",
+              "A forma e a cor de puxadores e botões escolhem-se na secção Puxadores do móvel: seis formas de puxador, seis de botão e oito cores. Na Biblioteca de ferragens um artigo pode ter as suas.",
+              "O novo comando Visualização › Mostrar ferragens (tecla H) mostra ou oculta dobradiças, puxadores, corrediças, cavilhas e modelos 3D das ferragens, no Cabinet Designer e no Composer.",
               "Na Biblioteca de ferragens pode associar a uma dobradiça o ficheiro STEP do fabricante (separador Modelo 3D, Dobradiça completa): as peças são reconhecidas automaticamente. Furações e programas CNC não mudam."
             ]
           }
@@ -576,30 +452,10 @@
           {
             "title": "Scharnieren, grepen en geleiders zichtbaar in de 3D-weergave",
             "body": [
-              "Potscharnieren worden volledig getoond, met pot, hefbomen, arm en montageplaat, en bewegen mee met de deur bij het openen en sluiten. De deur volgt de baan van haar scharnier, ook in renderings."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Ook grepen en knoppen op deuren en ladefronten zijn te zien, net als de ladegeleiders, die uitschuiven wanneer de lade opengaat. De scharnieren tussen de deuren (875) en die op een vast paneel vouwen mee met de deuren."
-            ]
-          },
-          {
-            "title": "Vorm en kleur van grepen en knoppen kies je in de sectie Grepen van het meubel",
-            "body": [
-              "zes greepvormen, zes knopvormen en acht kleuren. In de Beslagbibliotheek kan een artikel zijn eigen vorm en kleur hebben."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "De nieuwe opdracht Weergave › Beslag tonen (toets H) toont of verbergt scharnieren, grepen, geleiders, deuvels en 3D-modellen van het beslag, in Cabinet Designer en in de Composer."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "Potscharnieren worden volledig getoond, met pot, hefbomen, arm en montageplaat, en bewegen mee met de deur bij het openen en sluiten. De deur volgt de baan van haar scharnier, ook in renderings.",
+              "Ook grepen en knoppen op deuren en ladefronten zijn te zien, net als de ladegeleiders, die uitschuiven wanneer de lade opengaat. De scharnieren tussen de deuren (875) en die op een vast paneel vouwen mee met de deuren.",
+              "Vorm en kleur van grepen en knoppen kies je in de sectie Grepen van het meubel: zes greepvormen, zes knopvormen en acht kleuren. In de Beslagbibliotheek kan een artikel zijn eigen vorm en kleur hebben.",
+              "De nieuwe opdracht Weergave › Beslag tonen (toets H) toont of verbergt scharnieren, grepen, geleiders, deuvels en 3D-modellen van het beslag, in Cabinet Designer en in de Composer.",
               "In de Beslagbibliotheek kun je een scharnier koppelen aan het STEP-bestand van de fabrikant (tabblad 3D-model, Compleet scharnier): de onderdelen worden vanzelf herkend. Boringen en CNC-programma's veranderen niet."
             ]
           }
@@ -668,30 +524,10 @@
           {
             "title": "Zawiasy, uchwyty i prowadnice widoczne w widoku 3D",
             "body": [
-              "Zawiasy puszkowe są pokazywane w całości, z puszką, dźwigniami, ramieniem i prowadnikiem, i poruszają się razem z drzwiami przy otwieraniu i zamykaniu. Drzwi podążają torem swojego zawiasu, także na renderingach."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Widać też uchwyty i gałki na drzwiach i frontach szuflad oraz prowadnice szuflad, które wysuwają się przy otwieraniu. Zawiasy między drzwiami (875) i na panelu stałym składają się razem z drzwiami."
-            ]
-          },
-          {
-            "title": "Kształt i kolor uchwytów i gałek wybiera się w sekcji Uchwyty mebla",
-            "body": [
-              "sześć kształtów uchwytu, sześć gałki i osiem kolorów. W Bibliotece okuć artykuł może mieć własne."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "Nowe polecenie Widok › Pokaż okucia (klawisz H) pokazuje lub ukrywa zawiasy, uchwyty, prowadnice, kołki i modele 3D okuć, w Cabinet Designer i w Composerze."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "Zawiasy puszkowe są pokazywane w całości, z puszką, dźwigniami, ramieniem i prowadnikiem, i poruszają się razem z drzwiami przy otwieraniu i zamykaniu. Drzwi podążają torem swojego zawiasu, także na renderingach.",
+              "Widać też uchwyty i gałki na drzwiach i frontach szuflad oraz prowadnice szuflad, które wysuwają się przy otwieraniu. Zawiasy między drzwiami (875) i na panelu stałym składają się razem z drzwiami.",
+              "Kształt i kolor uchwytów i gałek wybiera się w sekcji Uchwyty mebla: sześć kształtów uchwytu, sześć gałki i osiem kolorów. W Bibliotece okuć artykuł może mieć własne.",
+              "Nowe polecenie Widok › Pokaż okucia (klawisz H) pokazuje lub ukrywa zawiasy, uchwyty, prowadnice, kołki i modele 3D okuć, w Cabinet Designer i w Composerze.",
               "W Bibliotece okuć można przypisać zawiasowi plik STEP producenta (karta Model 3D, Kompletny zawias): części są rozpoznawane automatycznie. Wiercenia i programy CNC się nie zmieniają."
             ]
           }
@@ -760,30 +596,10 @@
           {
             "title": "المفصلات والمقابض ومجاري الأدراج ظاهرة في العرض ثلاثي الأبعاد",
             "body": [
-              "تظهر مفصلات الكأس كاملة، بالكأس والروافع والذراع وقاعدة التثبيت، وتتحرك مع الباب عند فتحه وإغلاقه. يتبع الباب مسار مفصلته، وفي التصيير أيضًا."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "تظهر أيضًا المقابض على الأبواب وواجهات الأدراج، وكذلك مجاري الأدراج التي تمتد عند فتح الدرج. وتنطوي المفصلات بين الأبواب (875) والمفصلات على اللوح الثابت مع الأبواب."
-            ]
-          },
-          {
-            "title": "يُختار شكل المقابض ولونها في قسم المقابض الخاص بالخزانة",
-            "body": [
-              "ستة أشكال للمقبض القضيبي وستة للمقبض الكروي وثمانية ألوان. ويمكن أن يكون للصنف في مكتبة العتاد شكله ولونه."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
-              "الأمر الجديد المنظر › إظهار العتاد (المفتاح H) يُظهر أو يخفي المفصلات والمقابض ومجاري الأدراج والدسر والنماذج ثلاثية الأبعاد للعتاد، في Cabinet Designer وفي Composer."
-            ]
-          },
-          {
-            "title": "",
-            "body": [
+              "تظهر مفصلات الكأس كاملة، بالكأس والروافع والذراع وقاعدة التثبيت، وتتحرك مع الباب عند فتحه وإغلاقه. يتبع الباب مسار مفصلته، وفي التصيير أيضًا.",
+              "تظهر أيضًا المقابض على الأبواب وواجهات الأدراج، وكذلك مجاري الأدراج التي تمتد عند فتح الدرج. وتنطوي المفصلات بين الأبواب (875) والمفصلات على اللوح الثابت مع الأبواب.",
+              "يُختار شكل المقابض ولونها في قسم المقابض الخاص بالخزانة: ستة أشكال للمقبض القضيبي وستة للمقبض الكروي وثمانية ألوان. ويمكن أن يكون للصنف في مكتبة العتاد شكله ولونه.",
+              "الأمر الجديد المنظر › إظهار العتاد (المفتاح H) يُظهر أو يخفي المفصلات والمقابض ومجاري الأدراج والدسر والنماذج ثلاثية الأبعاد للعتاد، في Cabinet Designer وفي Composer.",
               "في مكتبة العتاد يمكنك ربط المفصلة بملف STEP الخاص بالمصنّع (علامة التبويب نموذج ثلاثي الأبعاد، مفصلة كاملة): تُتعرَّف القطع تلقائيًا. لا تتغير الثقوب ولا برامج CNC."
             ]
           }
