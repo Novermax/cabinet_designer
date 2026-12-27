@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cabinet Designer 8.3.0 — Note di rilascio</title>
+  <title>Cabinet Designer 8.4.0 — Note di rilascio</title>
   <style>
     body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
            max-width: 760px; margin: 0 auto; padding: 24px; color: #222;
@@ -32,6 +32,281 @@
   <div class="langpick"><select id="langpick" aria-label="Language"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ar">العربية</option></select></div>
   <h1>Cabinet Designer</h1>
 
+  <section class="rel" id="v8-4-0" data-version="8.4.0">
+    <h2>Cabinet Designer 8.4.0</h2>
+    <div class="date">2026-12-27</div>
+    <div class="lang" data-lang="it" lang="it">
+      <h3 class="kind">Nuove funzionalità</h3>
+      <p class="item-title">Cerniere, maniglie e guide visibili nella vista 3D</p>
+      <p class="note">Le cerniere a tazza si vedono complete, con tazza, leve, braccio e basetta, e si muovono con l'anta mentre si apre e si chiude. L'anta segue il percorso della cerniera, anche nei render.</p>
+      <p class="note">Si vedono anche maniglie e pomoli su ante e frontali, e le guide dei cassetti, che si allungano quando il cassetto si apre. Le cerniere fra le ante (875) e quelle sul pannello fisso si piegano con le ante.</p>
+      <p class="item-title">Forma e colore di maniglie e pomoli si scelgono nella sezione Maniglie del mobile</p>
+      <p class="note">sei forme di barra, sei di pomolo e otto colori. Nella Libreria Ferramenta un articolo può avere i suoi.</p>
+      <p class="note">Il nuovo comando Vista › Mostra hardware (tasto H) mostra o nasconde cerniere, maniglie, guide, tasselli e modelli 3D della ferramenta, in Cabinet Designer e nel Composer.</p>
+      <p class="note">Nella Libreria Ferramenta puoi associare a una cerniera il file STEP del produttore (scheda Modello 3D, Cerniera completa): i pezzi si riconoscono da soli. Forature e programmi CNC non cambiano.</p>
+      <h3 class="kind">Miglioramenti</h3>
+      <p class="item-title">Valori di partenza della base</p>
+      <p class="note">Un mobile nuovo con fondo rialzato parte da un rialzo di 80 mm e da scassi anteriore e posteriore di 40 × 80 mm. I progetti salvati non cambiano. Se hai già salvato una Configurazione tecnologica, il suo Rialzo fondo resta quello scelto.</p>
+      <p class="item-title">Ante aperte quanto la loro cerniera</p>
+      <p class="note">Con Z o il doppio clic l'anta si apre dell'angolo dichiarato dalla sua cerniera, nuovo parametro Angolo di apertura della Libreria Ferramenta. Le cerniere a tazza di serie dichiarano 110°. Se l'angolo non è indicato, l'anta si apre fra 40° e 80° come prima. Forature e programmi CNC non cambiano.</p>
+      <p class="item-title">Cassetti aperti di meno</p>
+      <p class="note">Con A o il doppio clic un cassetto esce fra il 45% e il 70% della sua profondità, invece che fino a uscire del tutto dal mobile. Vale anche nel Composer e nei render.</p>
+      <p class="item-title">Cerniere sui fori dei ripiani</p>
+      <p class="note">In Riposiziona cerniere una nuova opzione sposta ogni cerniera, al massimo di 32 mm, finché i fori della basetta coincidono con quelli dei reggipiano. I fori in comune si eseguono una volta sola. Una cerniera che non può coincidere resta al suo posto e viene segnalata. L'opzione è spenta finché non la scegli.</p>
+      <h3 class="kind">Correzioni</h3>
+      <p class="item-title">Bordo sugli scassi della base</p>
+      <p class="note">Su un fianco con scasso anteriore o posteriore il bordo segue lo scasso, parete verticale e cielo compresi, invece di attraversare il vuoto. La parete verticale segue il bordo frontale o posteriore, il cielo quello inferiore. Vale nella vista 3D, nel Composer, nei render, nelle tavole quotate e nei metri del preventivo. Sullo scasso per un ostacolo il bordo si ferma allo scasso.</p>
+      <p class="item-title">Scassi nel programma CNC con lavorazione prima della bordatura</p>
+      <p class="note">Con un bordo applicato e una compensazione diversa da zero, gli scassi della base restavano fuori dal programma, segnalati solo da un avviso. Lo stesso capitava agli scassi per gli ostacoli. Ora vengono fresati, alla misura giusta una volta incollato il bordo. Se hai prodotto pezzi con queste impostazioni, ricontrollali.</p>
+      <p class="item-title">Preventivo del Mobile inclinato</p>
+      <p class="note">Il bordo sopra e sotto i fianchi era contato per lo spessore del pannello invece che per la sua lunghezza, quindi metri e costo del bordo risultavano troppo bassi.</p>
+      <p class="item-title">Vani delle angoliere</p>
+      <p class="note">L'area del vano che si accende e si clicca segue la forma vera dell'interno, senza sporgere dal fronte diagonale o dalla L.</p>
+      <p class="item-title">Modello 3D della maniglia su tutti i mobili</p>
+      <p class="note">Il modello STEP associato a una maniglia non si vedeva sulle angoliere, sul mobile compensatore e sulle ante inclinate del Mobile inclinato, dove restava la maniglia semplificata. Ora si vede anche lì.</p>
+    </div>
+    <div class="lang" data-lang="en" lang="en">
+      <h3 class="kind">New features</h3>
+      <p class="item-title">Hinges, handles and runners visible in the 3D view</p>
+      <p class="note">Cup hinges are shown whole, with cup, links, arm and mounting plate, and move with the door as it opens and closes. The door follows the path of its hinge, in renders too.</p>
+      <p class="note">Handles and knobs are shown on doors and drawer fronts too, and so are the drawer runners, which extend when the drawer opens. The hinges between the doors (875) and those on a fixed panel fold with the doors.</p>
+      <p class="item-title">The shape and colour of handles and knobs are chosen in the Handles section of the cabinet</p>
+      <p class="note">six bar shapes, six knob shapes and eight colours. In the Hardware Library an article can have its own.</p>
+      <p class="note">The new View › Show hardware command (H key) shows or hides hinges, handles, runners, dowels and the 3D models of the hardware, in Cabinet Designer and in the Composer.</p>
+      <p class="note">In the Hardware Library you can give a hinge the manufacturer's STEP file (3D model tab, Complete hinge): the parts are recognised automatically. Drilling and CNC programs do not change.</p>
+      <h3 class="kind">Improvements</h3>
+      <p class="item-title">Starting values of the base</p>
+      <p class="note">A new cabinet with a raised bottom starts with an 80 mm raise and front and rear recesses of 40 × 80 mm. Saved projects do not change. If you have already saved a Technology configuration, its bottom raise stays as it was.</p>
+      <p class="item-title">Doors open as far as their hinge</p>
+      <p class="note">With Z or a double click the door opens by the angle its hinge declares, a new Opening angle parameter in the Hardware Library. The standard cup hinges declare 110°. When no angle is given, the door opens between 40° and 80° as before. Bores and CNC programs do not change.</p>
+      <p class="item-title">Drawers open less</p>
+      <p class="note">With A or a double click a drawer comes out by 45% to 70% of its depth, instead of up to right out of the cabinet. In the Composer and in renders too.</p>
+      <p class="item-title">Hinges on the shelf-pin holes</p>
+      <p class="note">A new option in Reposition hinges moves each hinge, by 32 mm at most, until its plate holes match the shelf-pin holes. Shared holes are drilled only once. A hinge that cannot match stays in place and is reported. The option is off until you choose it.</p>
+      <h3 class="kind">Fixes</h3>
+      <p class="item-title">Edge band on the base recesses</p>
+      <p class="note">On a side with a front or rear recess the band now follows the recess, upright wall and ceiling included, instead of crossing the empty space. The upright wall follows the front or rear band, the ceiling the bottom one. This applies to the 3D view, the Composer, renders, dimensioned drawings and the metres in the quote. On a cutout for an obstacle the band stops at the cutout.</p>
+      <p class="item-title">Recesses in the CNC program when machining before edge banding</p>
+      <p class="note">With a band applied and a compensation other than zero, the base recesses were left out of the program, with only a warning to say so. The same happened to the cutouts for obstacles. They are now milled, to the right size once the band is glued on. If you produced pieces with these settings, check them.</p>
+      <p class="item-title">Slanted-top cabinet quote</p>
+      <p class="note">The band on the top and bottom of the sides was counted by the panel thickness instead of its length, so the metres and cost of the band were too low.</p>
+      <p class="item-title">Corner unit compartments</p>
+      <p class="note">The area of a compartment that lights up and can be clicked now follows the real shape of the inside, without sticking out of the diagonal front or of the L.</p>
+      <p class="item-title">Handle 3D model on every cabinet</p>
+      <p class="note">The STEP model given to a handle was not shown on corner units, on the filler cabinet and on the sloping doors of the slanted-top cabinet, where the simplified handle stayed. It is now shown there too.</p>
+    </div>
+    <div class="lang" data-lang="fr" lang="fr">
+      <h3 class="kind">Nouvelles fonctionnalités</h3>
+      <p class="item-title">Charnières, poignées et coulisses visibles dans la vue 3D</p>
+      <p class="note">Les charnières à boîtier s'affichent complètes, avec boîtier, biellettes, bras et embase, et bougent avec la porte quand elle s'ouvre et se ferme. La porte suit le trajet de sa charnière, aussi dans les rendus.</p>
+      <p class="note">On voit aussi les poignées et les boutons sur les portes et les façades, ainsi que les coulisses des tiroirs, qui s'allongent quand le tiroir s'ouvre. Les charnières entre les portes (875) et celles sur un panneau fixe se plient avec les portes.</p>
+      <p class="note">La forme et la couleur des poignées et des boutons se choisissent dans la section Poignées du meuble : six formes de barre, six de bouton et huit couleurs. Dans la Bibliothèque de quincaillerie, un article peut avoir les siennes.</p>
+      <p class="note">La nouvelle commande Affichage › Afficher la quincaillerie (touche H) affiche ou masque charnières, poignées, coulisses, tourillons et modèles 3D de la quincaillerie, dans Cabinet Designer et dans le Composer.</p>
+      <p class="note">Dans la Bibliothèque de quincaillerie, vous pouvez associer à une charnière le fichier STEP du fabricant (onglet Modèle 3D, Charnière complète) : les pièces sont reconnues automatiquement. Perçages et programmes CNC ne changent pas.</p>
+      <h3 class="kind">Améliorations</h3>
+      <p class="item-title">Valeurs de départ de la base</p>
+      <p class="note">Un nouveau meuble à fond surélevé démarre avec une surélévation de 80 mm et des niches avant et arrière de 40 × 80 mm. Les projets enregistrés ne changent pas. Si vous avez déjà enregistré une configuration technologique, sa surélévation du fond reste celle choisie.</p>
+      <p class="item-title">Portes ouvertes selon leur charnière</p>
+      <p class="note">Avec Z ou un double clic, la porte s'ouvre de l'angle déclaré par sa charnière, nouveau paramètre Angle d'ouverture de la bibliothèque de quincaillerie. Les charnières à boîtier fournies déclarent 110°. Si l'angle n'est pas indiqué, la porte s'ouvre entre 40° et 80° comme avant. Les perçages et les programmes CNC ne changent pas.</p>
+      <p class="item-title">Tiroirs moins sortis</p>
+      <p class="note">Avec A ou un double clic, un tiroir sort de 45 % à 70 % de sa profondeur, au lieu d'aller jusqu'à quitter complètement le meuble. Également dans le Composer et dans les rendus.</p>
+      <p class="item-title">Charnières sur les trous des tablettes</p>
+      <p class="note">Une nouvelle option de la fenêtre Repositionner les charnières déplace chaque charnière, de 32 mm au plus, jusqu'à ce que les trous de l'embase coïncident avec ceux des taquets. Les trous communs ne sont percés qu'une fois. Une charnière qui ne peut pas coïncider reste en place et est signalée. L'option est désactivée tant que vous ne la choisissez pas.</p>
+      <h3 class="kind">Corrections</h3>
+      <p class="item-title">Chant sur les niches de la base</p>
+      <p class="note">Sur un côté avec niche avant ou arrière, le chant suit maintenant la niche, paroi verticale et plafond compris, au lieu de traverser le vide. La paroi verticale suit le chant avant ou arrière, le plafond le chant inférieur. Cela vaut pour la vue 3D, le Composer, les rendus, les plans cotés et les mètres du devis. Sur une découpe pour un obstacle, le chant s'arrête à la découpe.</p>
+      <p class="item-title">Niches dans le programme CNC avec usinage avant le plaquage de chant</p>
+      <p class="note">Avec un chant appliqué et une compensation différente de zéro, les niches de la base restaient hors du programme, signalées par un simple avertissement. Il en allait de même pour les découpes autour des obstacles. Elles sont maintenant fraisées, à la bonne mesure une fois le chant collé. Si vous avez produit des pièces avec ces réglages, vérifiez-les.</p>
+      <p class="item-title">Devis du Meuble incliné</p>
+      <p class="note">Le chant en haut et en bas des côtés était compté selon l'épaisseur du panneau au lieu de sa longueur : les mètres et le coût du chant étaient trop bas.</p>
+      <p class="item-title">Compartiments des meubles d'angle</p>
+      <p class="note">La zone du compartiment qui s'allume et sur laquelle on clique suit la vraie forme de l'intérieur, sans dépasser de la façade diagonale ni du L.</p>
+      <p class="item-title">Modèle 3D de la poignée sur tous les meubles</p>
+      <p class="note">Le modèle STEP associé à une poignée ne s'affichait pas sur les meubles d'angle, sur le meuble de compensation et sur les portes inclinées du meuble incliné, où restait la poignée simplifiée. Il s'y affiche maintenant aussi.</p>
+    </div>
+    <div class="lang" data-lang="de" lang="de">
+      <h3 class="kind">Neue Funktionen</h3>
+      <p class="item-title">Scharniere, Griffe und Auszüge in der 3D-Ansicht sichtbar</p>
+      <p class="note">Topfscharniere werden vollständig gezeigt, mit Topf, Hebeln, Arm und Montageplatte, und bewegen sich beim Öffnen und Schließen mit der Tür. Die Tür folgt der Bahn ihres Scharniers, auch in den Renderings.</p>
+      <p class="note">Auch Griffe und Knöpfe an Türen und Schubladenfronten werden gezeigt, ebenso die Schubladenauszüge, die beim Öffnen ausfahren. Die Scharniere zwischen den Türen (875) und am festen Paneel falten sich mit den Türen.</p>
+      <p class="item-title">Form und Farbe von Griffen und Knöpfen wählen Sie im Abschnitt Griffe des Möbels</p>
+      <p class="note">sechs Griffformen, sechs Knopfformen und acht Farben. In der Beschlagbibliothek kann ein Artikel seine eigenen haben.</p>
+      <p class="note">Der neue Befehl Ansicht › Beschläge anzeigen (Taste H) zeigt oder verbirgt Scharniere, Griffe, Auszüge, Dübel und 3D-Modelle der Beschläge, in Cabinet Designer und im Composer.</p>
+      <p class="note">In der Beschlagbibliothek können Sie einem Scharnier die STEP-Datei des Herstellers zuordnen (Register 3D-Modell, Komplettes Scharnier): Die Teile werden automatisch erkannt. Bohrungen und CNC-Programme ändern sich nicht.</p>
+      <h3 class="kind">Verbesserungen</h3>
+      <p class="item-title">Startwerte des Sockelbereichs</p>
+      <p class="note">Ein neuer Schrank mit erhöhtem Boden startet mit 80 mm Erhöhung und Aussparungen vorne und hinten von 40 × 80 mm. Gespeicherte Projekte ändern sich nicht. Wenn Sie bereits eine Technologiekonfiguration gespeichert haben, bleibt deren Bodenerhöhung unverändert.</p>
+      <p class="item-title">Türen öffnen so weit wie ihr Scharnier</p>
+      <p class="note">Mit Z oder einem Doppelklick öffnet sich die Tür um den Winkel, den ihr Scharnier angibt, ein neuer Parameter Öffnungswinkel in der Beschlagbibliothek. Die mitgelieferten Topfscharniere geben 110° an. Ist kein Winkel angegeben, öffnet sich die Tür wie bisher zwischen 40° und 80°. Bohrungen und CNC-Programme ändern sich nicht.</p>
+      <p class="item-title">Schubladen öffnen weniger weit</p>
+      <p class="note">Mit A oder einem Doppelklick fährt eine Schublade um 45 % bis 70 % ihrer Tiefe heraus, statt bis ganz aus dem Möbel. Das gilt auch im Composer und in den Renderings.</p>
+      <p class="item-title">Scharniere auf den Bodenträgerbohrungen</p>
+      <p class="note">Eine neue Option beim Neupositionieren der Scharniere verschiebt jedes Scharnier um höchstens 32 mm, bis die Bohrungen der Montageplatte mit denen der Bodenträger zusammenfallen. Gemeinsame Bohrungen werden nur einmal ausgeführt. Ein Scharnier, das nicht passt, bleibt an seinem Platz und wird gemeldet. Die Option ist aus, bis Sie sie wählen.</p>
+      <h3 class="kind">Fehlerbehebungen</h3>
+      <p class="item-title">Kante an den Aussparungen des Sockelbereichs</p>
+      <p class="note">An einer Seite mit vorderer oder hinterer Aussparung folgt die Kante jetzt der Aussparung, senkrechte Wand und Decke eingeschlossen, statt durch die Luft zu laufen. Die senkrechte Wand folgt der vorderen oder hinteren Kante, die Decke der unteren. Das gilt für die 3D-Ansicht, den Composer, Renderings, bemaßte Zeichnungen und die Meter im Angebot. An einem Ausschnitt für ein Hindernis endet die Kante am Ausschnitt.</p>
+      <p class="item-title">Aussparungen im CNC-Programm bei Bearbeitung vor dem Bekanten</p>
+      <p class="note">Mit einer Kante und einer Kompensation ungleich null fehlten die Aussparungen des Sockelbereichs im Programm, nur eine Warnung wies darauf hin. Dasselbe galt für die Ausschnitte für Hindernisse. Jetzt werden sie gefräst und haben nach dem Anleimen der Kante das richtige Maß. Wenn Sie Teile mit diesen Einstellungen gefertigt haben, prüfen Sie sie.</p>
+      <p class="item-title">Angebot für den Schrägschrank</p>
+      <p class="note">Die Kante oben und unten an den Seiten wurde mit der Plattenstärke statt mit ihrer Länge gezählt, Meter und Kosten der Kante waren daher zu niedrig.</p>
+      <p class="item-title">Fächer der Eckschränke</p>
+      <p class="note">Der Bereich des Fachs, der aufleuchtet und angeklickt wird, folgt der wirklichen Form des Innenraums und ragt nicht mehr über die diagonale Front oder das L hinaus.</p>
+      <p class="item-title">3D-Modell des Griffs an allen Möbeln</p>
+      <p class="note">Das einem Griff zugeordnete STEP-Modell war an Eckschränken, am Ausgleichsschrank und an den schrägen Türen des Schrägschranks nicht zu sehen, dort blieb der vereinfachte Griff. Jetzt erscheint es auch dort.</p>
+    </div>
+    <div class="lang" data-lang="es" lang="es">
+      <h3 class="kind">Nuevas funciones</h3>
+      <p class="item-title">Bisagras, tiradores y guías visibles en la vista 3D</p>
+      <p class="note">Las bisagras de cazoleta se ven completas, con cazoleta, palancas, brazo y base, y se mueven con la puerta al abrirse y cerrarse. La puerta sigue el recorrido de su bisagra, también en los renderizados.</p>
+      <p class="note">También se ven los tiradores y pomos en puertas y frentes, y las guías de los cajones, que se extienden al abrir el cajón. Las bisagras entre las puertas (875) y las del panel fijo se pliegan con las puertas.</p>
+      <p class="item-title">La forma y el color de tiradores y pomos se eligen en la sección Tiradores del mueble</p>
+      <p class="note">seis formas de tirador, seis de pomo y ocho colores. En la Biblioteca de herrajes un artículo puede tener los suyos.</p>
+      <p class="note">El nuevo comando Vista › Mostrar herrajes (tecla H) muestra u oculta bisagras, tiradores, guías, tarugos y modelos 3D de los herrajes, en Cabinet Designer y en el Composer.</p>
+      <p class="note">En la Biblioteca de herrajes puedes asociar a una bisagra el archivo STEP del fabricante (pestaña Modelo 3D, Bisagra completa): las piezas se reconocen solas. Taladros y programas CNC no cambian.</p>
+      <h3 class="kind">Mejoras</h3>
+      <p class="item-title">Valores iniciales de la base</p>
+      <p class="note">Un mueble nuevo con fondo elevado empieza con una elevación de 80 mm y rebajes frontal y trasero de 40 × 80 mm. Los proyectos guardados no cambian. Si ya has guardado una configuración tecnológica, su elevación del fondo sigue siendo la elegida.</p>
+      <p class="item-title">Puertas abiertas según su bisagra</p>
+      <p class="note">Con Z o doble clic la puerta se abre el ángulo que declara su bisagra, nuevo parámetro Ángulo de apertura de la biblioteca de herrajes. Las bisagras de cazoleta incluidas declaran 110°. Si no se indica el ángulo, la puerta se abre entre 40° y 80° como antes. Los taladros y los programas CNC no cambian.</p>
+      <p class="item-title">Cajones menos abiertos</p>
+      <p class="note">Con A o con doble clic un cajón sale entre el 45 % y el 70 % de su profundidad, en lugar de llegar a salir del todo del mueble. También en el Composer y en los renders.</p>
+      <p class="item-title">Bisagras sobre los taladros de los estantes</p>
+      <p class="note">Una nueva opción al reposicionar las bisagras desplaza cada una, 32 mm como máximo, hasta que los taladros de la base coinciden con los de los soportes de estante. Los taladros comunes se hacen una sola vez. Una bisagra que no puede coincidir se queda en su sitio y se indica. La opción está desactivada hasta que la elijas.</p>
+      <h3 class="kind">Correcciones</h3>
+      <p class="item-title">Canto en los rebajes de la base</p>
+      <p class="note">En un lateral con rebaje frontal o trasero, el canto sigue ahora el rebaje, pared vertical y techo incluidos, en lugar de cruzar el vacío. La pared vertical sigue el canto frontal o trasero, el techo el inferior. Vale para la vista 3D, el Composer, los renders, los planos acotados y los metros del presupuesto. En un recorte para un obstáculo, el canto se detiene en el recorte.</p>
+      <p class="item-title">Rebajes en el programa CNC con mecanizado antes del canteado</p>
+      <p class="note">Con un canto aplicado y una compensación distinta de cero, los rebajes de la base quedaban fuera del programa, señalados solo con un aviso. Lo mismo ocurría con los recortes para los obstáculos. Ahora se fresan, con la medida correcta una vez pegado el canto. Si has fabricado piezas con estos ajustes, compruébalas.</p>
+      <p class="item-title">Presupuesto del Mueble inclinado</p>
+      <p class="note">El canto superior e inferior de los laterales se contaba por el espesor del panel en lugar de por su longitud, así que los metros y el coste del canto resultaban demasiado bajos.</p>
+      <p class="item-title">Compartimentos de los muebles esquineros</p>
+      <p class="note">La zona del compartimento que se ilumina y en la que se hace clic sigue la forma real del interior, sin sobresalir del frente diagonal ni de la L.</p>
+      <p class="item-title">Modelo 3D del tirador en todos los muebles</p>
+      <p class="note">El modelo STEP asociado a un tirador no se veía en los muebles esquineros, en el mueble compensador ni en las puertas inclinadas del mueble inclinado, donde quedaba el tirador simplificado. Ahora también se ve ahí.</p>
+    </div>
+    <div class="lang" data-lang="pt" lang="pt">
+      <h3 class="kind">Novas funcionalidades</h3>
+      <p class="item-title">Dobradiças, puxadores e corrediças visíveis na vista 3D</p>
+      <p class="note">As dobradiças de caneco são mostradas completas, com caneco, alavancas, braço e calço, e movem-se com a porta quando abre e fecha. A porta segue o percurso da sua dobradiça, também nas renderizações.</p>
+      <p class="note">Também se veem os puxadores e botões nas portas e nas frentes, e as corrediças das gavetas, que se estendem quando a gaveta abre. As dobradiças entre as portas (875) e as do painel fixo dobram com as portas.</p>
+      <p class="item-title">A forma e a cor de puxadores e botões escolhem-se na secção Puxadores do móvel</p>
+      <p class="note">seis formas de puxador, seis de botão e oito cores. Na Biblioteca de ferragens um artigo pode ter as suas.</p>
+      <p class="note">O novo comando Visualização › Mostrar ferragens (tecla H) mostra ou oculta dobradiças, puxadores, corrediças, cavilhas e modelos 3D das ferragens, no Cabinet Designer e no Composer.</p>
+      <p class="note">Na Biblioteca de ferragens pode associar a uma dobradiça o ficheiro STEP do fabricante (separador Modelo 3D, Dobradiça completa): as peças são reconhecidas automaticamente. Furações e programas CNC não mudam.</p>
+      <h3 class="kind">Melhorias</h3>
+      <p class="item-title">Valores iniciais da base</p>
+      <p class="note">Um móvel novo com fundo elevado começa com uma elevação de 80 mm e recessos frontal e traseiro de 40 × 80 mm. Os projetos guardados não mudam. Se já guardou uma configuração tecnológica, a elevação do fundo mantém-se a escolhida.</p>
+      <p class="item-title">Portas abertas conforme a dobradiça</p>
+      <p class="note">Com Z ou duplo clique, a porta abre no ângulo declarado pela sua dobradiça, novo parâmetro Ângulo de abertura da biblioteca de ferragens. As dobradiças de caneco incluídas declaram 110°. Se o ângulo não for indicado, a porta abre entre 40° e 80° como antes. As furações e os programas CNC não mudam.</p>
+      <p class="item-title">Gavetas menos abertas</p>
+      <p class="note">Com A ou com duplo clique, uma gaveta sai entre 45 % e 70 % da sua profundidade, em vez de chegar a sair por completo do móvel. Também no Composer e nos renders.</p>
+      <p class="item-title">Dobradiças nos furos das prateleiras</p>
+      <p class="note">Uma nova opção ao reposicionar as dobradiças desloca cada uma, no máximo 32 mm, até os furos da base coincidirem com os dos suportes de prateleira. Os furos comuns são feitos uma só vez. Uma dobradiça que não possa coincidir fica no seu lugar e é assinalada. A opção está desligada até a escolher.</p>
+      <h3 class="kind">Correções</h3>
+      <p class="item-title">Orla nos recessos da base</p>
+      <p class="note">Numa lateral com recesso frontal ou traseiro, a orla segue agora o recesso, parede vertical e teto incluídos, em vez de atravessar o vazio. A parede vertical segue a orla frontal ou traseira, o teto a inferior. Vale para a vista 3D, o Composer, os renders, os desenhos cotados e os metros do orçamento. Num recorte para um obstáculo, a orla para no recorte.</p>
+      <p class="item-title">Recessos no programa CNC com maquinação antes da orlagem</p>
+      <p class="note">Com uma orla aplicada e uma compensação diferente de zero, os recessos da base ficavam fora do programa, assinalados apenas por um aviso. O mesmo acontecia com os recortes para os obstáculos. Agora são fresados, com a medida certa depois de colada a orla. Se produziu peças com estas definições, verifique-as.</p>
+      <p class="item-title">Orçamento do Móvel inclinado</p>
+      <p class="note">A orla em cima e em baixo das laterais era contada pela espessura do painel em vez do comprimento, por isso os metros e o custo da orla ficavam demasiado baixos.</p>
+      <p class="item-title">Compartimentos dos móveis de canto</p>
+      <p class="note">A área do compartimento que se ilumina e onde se clica segue a forma real do interior, sem sair da frente diagonal nem do L.</p>
+      <p class="item-title">Modelo 3D do puxador em todos os móveis</p>
+      <p class="note">O modelo STEP associado a um puxador não se via nos móveis de canto, no móvel compensador e nas portas inclinadas do móvel inclinado, onde ficava o puxador simplificado. Agora também se vê aí.</p>
+    </div>
+    <div class="lang" data-lang="nl" lang="nl">
+      <h3 class="kind">Nieuwe functies</h3>
+      <p class="item-title">Scharnieren, grepen en geleiders zichtbaar in de 3D-weergave</p>
+      <p class="note">Potscharnieren worden volledig getoond, met pot, hefbomen, arm en montageplaat, en bewegen mee met de deur bij het openen en sluiten. De deur volgt de baan van haar scharnier, ook in renderings.</p>
+      <p class="note">Ook grepen en knoppen op deuren en ladefronten zijn te zien, net als de ladegeleiders, die uitschuiven wanneer de lade opengaat. De scharnieren tussen de deuren (875) en die op een vast paneel vouwen mee met de deuren.</p>
+      <p class="item-title">Vorm en kleur van grepen en knoppen kies je in de sectie Grepen van het meubel</p>
+      <p class="note">zes greepvormen, zes knopvormen en acht kleuren. In de Beslagbibliotheek kan een artikel zijn eigen vorm en kleur hebben.</p>
+      <p class="note">De nieuwe opdracht Weergave › Beslag tonen (toets H) toont of verbergt scharnieren, grepen, geleiders, deuvels en 3D-modellen van het beslag, in Cabinet Designer en in de Composer.</p>
+      <p class="note">In de Beslagbibliotheek kun je een scharnier koppelen aan het STEP-bestand van de fabrikant (tabblad 3D-model, Compleet scharnier): de onderdelen worden vanzelf herkend. Boringen en CNC-programma's veranderen niet.</p>
+      <h3 class="kind">Verbeteringen</h3>
+      <p class="item-title">Beginwaarden van de basis</p>
+      <p class="note">Een nieuwe kast met verhoogde bodem begint met een verhoging van 80 mm en uitsparingen voor en achter van 40 × 80 mm. Opgeslagen projecten veranderen niet. Hebt u al een technologieconfiguratie opgeslagen, dan blijft de bodemverhoging daarvan ongewijzigd.</p>
+      <p class="item-title">Deuren openen zo ver als hun scharnier</p>
+      <p class="note">Met Z of een dubbelklik opent de deur onder de hoek die het scharnier opgeeft, een nieuwe parameter Openingshoek in de beslagbibliotheek. De meegeleverde potscharnieren geven 110° op. Is er geen hoek opgegeven, dan opent de deur zoals voorheen tussen 40° en 80°. Boringen en CNC-programma's veranderen niet.</p>
+      <p class="item-title">Laden gaan minder ver open</p>
+      <p class="note">Met A of een dubbelklik komt een lade 45 % tot 70 % van haar diepte naar buiten, in plaats van tot helemaal uit de kast. Ook in de Composer en in renders.</p>
+      <p class="item-title">Scharnieren op de plankdragergaten</p>
+      <p class="note">Een nieuwe optie bij het herpositioneren van scharnieren verschuift elk scharnier, hoogstens 32 mm, tot de gaten van de montageplaat samenvallen met die van de plankdragers. Gedeelde gaten worden maar één keer geboord. Een scharnier dat niet kan samenvallen blijft staan en wordt gemeld. De optie staat uit tot u haar kiest.</p>
+      <h3 class="kind">Oplossingen</h3>
+      <p class="item-title">Kantenband op de uitsparingen van de basis</p>
+      <p class="note">Op een zijwand met een uitsparing voor of achter volgt de kantenband nu de uitsparing, inclusief de verticale wand en de bovenkant, in plaats van door de lucht te lopen. De verticale wand volgt de band van de voor- of achterkant, de bovenkant die van de onderkant. Dit geldt voor de 3D-weergave, de Composer, renders, maattekeningen en de meters in de offerte. Bij een uitsparing voor een obstakel stopt de band bij de uitsparing.</p>
+      <p class="item-title">Uitsparingen in het CNC-programma bij bewerking voor het kantenlijmen</p>
+      <p class="note">Met een kantenband en een compensatie anders dan nul ontbraken de uitsparingen van de basis in het programma, alleen gemeld met een waarschuwing. Hetzelfde gold voor de uitsparingen voor obstakels. Nu worden ze gefreesd, op de juiste maat zodra de band is gelijmd. Hebt u onderdelen met deze instellingen gemaakt, controleer ze dan.</p>
+      <p class="item-title">Offerte van de Schuine kast</p>
+      <p class="note">De kantenband boven en onder aan de zijwanden werd geteld naar de dikte van het paneel in plaats van de lengte, waardoor de meters en kosten van de band te laag waren.</p>
+      <p class="item-title">Vakken van de hoekkasten</p>
+      <p class="note">Het gebied van het vak dat oplicht en waarop u klikt volgt de echte vorm van de binnenkant, zonder uit te steken buiten het diagonale front of de L.</p>
+      <p class="item-title">3D-model van de greep op alle kasten</p>
+      <p class="note">Het STEP-model van een greep was niet te zien op hoekkasten, op de opvulkast en op de schuine deuren van de schuine kast, waar de vereenvoudigde greep bleef staan. Nu is het daar ook te zien.</p>
+    </div>
+    <div class="lang" data-lang="pl" lang="pl">
+      <h3 class="kind">Nowe funkcje</h3>
+      <p class="item-title">Zawiasy, uchwyty i prowadnice widoczne w widoku 3D</p>
+      <p class="note">Zawiasy puszkowe są pokazywane w całości, z puszką, dźwigniami, ramieniem i prowadnikiem, i poruszają się razem z drzwiami przy otwieraniu i zamykaniu. Drzwi podążają torem swojego zawiasu, także na renderingach.</p>
+      <p class="note">Widać też uchwyty i gałki na drzwiach i frontach szuflad oraz prowadnice szuflad, które wysuwają się przy otwieraniu. Zawiasy między drzwiami (875) i na panelu stałym składają się razem z drzwiami.</p>
+      <p class="item-title">Kształt i kolor uchwytów i gałek wybiera się w sekcji Uchwyty mebla</p>
+      <p class="note">sześć kształtów uchwytu, sześć gałki i osiem kolorów. W Bibliotece okuć artykuł może mieć własne.</p>
+      <p class="note">Nowe polecenie Widok › Pokaż okucia (klawisz H) pokazuje lub ukrywa zawiasy, uchwyty, prowadnice, kołki i modele 3D okuć, w Cabinet Designer i w Composerze.</p>
+      <p class="note">W Bibliotece okuć można przypisać zawiasowi plik STEP producenta (karta Model 3D, Kompletny zawias): części są rozpoznawane automatycznie. Wiercenia i programy CNC się nie zmieniają.</p>
+      <h3 class="kind">Ulepszenia</h3>
+      <p class="item-title">Wartości początkowe podstawy</p>
+      <p class="note">Nowa szafka z podniesionym dnem ma na początku podniesienie 80 mm oraz wnęki przednią i tylną 40 × 80 mm. Zapisane projekty się nie zmieniają. Jeśli konfiguracja technologiczna została już zapisana, jej podniesienie dna pozostaje bez zmian.</p>
+      <p class="item-title">Fronty otwarte tak daleko, jak pozwala zawias</p>
+      <p class="note">Klawiszem Z lub dwukrotnym kliknięciem front otwiera się o kąt podany w zawiasie, nowy parametr Kąt otwarcia w bibliotece okuć. Dostarczane zawiasy puszkowe mają 110°. Jeśli kąta nie podano, front otwiera się od 40° do 80°, jak dotąd. Otwory i programy CNC się nie zmieniają.</p>
+      <p class="item-title">Szuflady wysuwają się mniej</p>
+      <p class="note">Po naciśnięciu A lub dwukrotnym kliknięciu szuflada wysuwa się na 45–70 % swojej głębokości, zamiast nawet całkiem poza mebel. Także w Composerze i na renderach.</p>
+      <p class="item-title">Zawiasy na otworach półek</p>
+      <p class="note">Nowa opcja przy zmianie położenia zawiasów przesuwa każdy zawias, najwyżej o 32 mm, aż otwory prowadnika pokryją się z otworami na podpórki półek. Wspólne otwory wierci się tylko raz. Zawias, który nie może się pokryć, zostaje na miejscu i jest zgłaszany. Opcja jest wyłączona, dopóki jej nie wybierzesz.</p>
+      <h3 class="kind">Poprawki</h3>
+      <p class="item-title">Obrzeże na wnękach podstawy</p>
+      <p class="note">Na boku z wnęką z przodu lub z tyłu obrzeże biegnie teraz wzdłuż wnęki, łącznie z jej pionową ścianą i sufitem, zamiast przecinać pustą przestrzeń. Pionowa ściana ma obrzeże przednie lub tylne, sufit dolne. Dotyczy to widoku 3D, Composera, renderów, rysunków wymiarowanych i metrów w wycenie. Przy wycięciu na przeszkodę obrzeże kończy się na wycięciu.</p>
+      <p class="item-title">Wnęki w programie CNC przy obróbce przed oklejaniem obrzeży</p>
+      <p class="note">Przy zastosowanym obrzeżu i kompensacji różnej od zera wnęki podstawy nie trafiały do programu, o czym mówiło tylko ostrzeżenie. To samo dotyczyło wycięć na przeszkody. Teraz są frezowane i po przyklejeniu obrzeża mają właściwy wymiar. Jeśli elementy zostały wykonane z tymi ustawieniami, należy je sprawdzić.</p>
+      <p class="item-title">Wycena szafki skośnej</p>
+      <p class="note">Obrzeże na górze i na dole boków liczono według grubości płyty zamiast jej długości, więc metry i koszt obrzeża były zaniżone.</p>
+      <p class="item-title">Komory szafek narożnych</p>
+      <p class="note">Obszar komory, który się podświetla i w który się klika, odpowiada rzeczywistemu kształtowi wnętrza i nie wystaje poza front diagonalny ani poza kształt litery L.</p>
+      <p class="item-title">Model 3D uchwytu na wszystkich szafkach</p>
+      <p class="note">Model STEP przypisany do uchwytu nie był widoczny na szafkach narożnych, na szafce kompensacyjnej i na skośnych drzwiach szafki skośnej, gdzie pozostawał uchwyt uproszczony. Teraz widać go także tam.</p>
+    </div>
+    <div class="lang" data-lang="ar" lang="ar" dir="rtl">
+      <h3 class="kind">ميزات جديدة</h3>
+      <p class="item-title">المفصلات والمقابض ومجاري الأدراج ظاهرة في العرض ثلاثي الأبعاد</p>
+      <p class="note">تظهر مفصلات الكأس كاملة، بالكأس والروافع والذراع وقاعدة التثبيت، وتتحرك مع الباب عند فتحه وإغلاقه. يتبع الباب مسار مفصلته، وفي التصيير أيضًا.</p>
+      <p class="note">تظهر أيضًا المقابض على الأبواب وواجهات الأدراج، وكذلك مجاري الأدراج التي تمتد عند فتح الدرج. وتنطوي المفصلات بين الأبواب (875) والمفصلات على اللوح الثابت مع الأبواب.</p>
+      <p class="item-title">يُختار شكل المقابض ولونها في قسم المقابض الخاص بالخزانة</p>
+      <p class="note">ستة أشكال للمقبض القضيبي وستة للمقبض الكروي وثمانية ألوان. ويمكن أن يكون للصنف في مكتبة العتاد شكله ولونه.</p>
+      <p class="note">الأمر الجديد المنظر › إظهار العتاد (المفتاح H) يُظهر أو يخفي المفصلات والمقابض ومجاري الأدراج والدسر والنماذج ثلاثية الأبعاد للعتاد، في Cabinet Designer وفي Composer.</p>
+      <p class="note">في مكتبة العتاد يمكنك ربط المفصلة بملف STEP الخاص بالمصنّع (علامة التبويب نموذج ثلاثي الأبعاد، مفصلة كاملة): تُتعرَّف القطع تلقائيًا. لا تتغير الثقوب ولا برامج CNC.</p>
+      <h3 class="kind">تحسينات</h3>
+      <p class="item-title">القيم الابتدائية للقاعدة</p>
+      <p class="note">تبدأ الخزانة الجديدة ذات القاعدة المرتفعة بارتفاع 80 مم وبتجويفين أمامي وخلفي بمقاس 40 × 80 مم. لا تتغير المشاريع المحفوظة. إذا سبق أن حفظت إعدادات التقنية فإن ارتفاع القاعدة فيها يبقى كما اخترته.</p>
+      <p class="item-title">الأبواب تُفتح بقدر مفصلتها</p>
+      <p class="note">بالأمر Z أو بالنقر المزدوج يُفتح الباب بالزاوية التي تعلنها مفصلته، وهو معامل جديد باسم زاوية الفتح في مكتبة الإكسسوارات. المفصلات الكأسية المرفقة تعلن 110°. إذا لم تُذكر الزاوية يُفتح الباب بين 40° و80° كما كان. لا تتغير الثقوب ولا برامج CNC.</p>
+      <p class="item-title">الأدراج تُفتح أقل</p>
+      <p class="note">بالأمر A أو بالنقر المزدوج يخرج الدرج بمسافة بين 45% و70% من عمقه، بدلًا من أن يصل إلى الخروج كليًا من الخزانة. وكذلك في Composer وفي صور الريندر.</p>
+      <p class="item-title">المفصلات على ثقوب الرفوف</p>
+      <p class="note">خيار جديد في نافذة تغيير موضع المفصلات يحرّك كل مفصلة، بمقدار 32 mm كحد أقصى، حتى تتطابق ثقوب القاعدة مع ثقوب حوامل الرفوف. تُنفَّذ الثقوب المشتركة مرة واحدة فقط. والمفصلة التي لا يمكن أن تتطابق تبقى في مكانها ويُنبَّه إليها. يبقى الخيار معطّلًا إلى أن تختاره.</p>
+      <h3 class="kind">إصلاحات</h3>
+      <p class="item-title">شريط الحافة على تجاويف القاعدة</p>
+      <p class="note">في الجانب الذي فيه تجويف أمامي أو خلفي يتبع شريط الحافة الآن شكل التجويف، بما في ذلك جداره الرأسي وسقفه، بدلاً من عبور الفراغ. يتبع الجدار الرأسي شريط الحافة الأمامية أو الخلفية، ويتبع السقف شريط الحافة السفلية. ينطبق ذلك على العرض ثلاثي الأبعاد وComposer والصور المُصيَّرة والرسومات ذات الأبعاد والأمتار في عرض السعر. عند قَطع مخصص لعائق يتوقف شريط الحافة عند القَطع.</p>
+      <p class="item-title">التجاويف في برنامج CNC عند التشغيل قبل تشريط الحواف</p>
+      <p class="note">عند وجود شريط حافة وتعويض لا يساوي صفراً كانت تجاويف القاعدة تبقى خارج البرنامج، مع تحذير فقط. وكان الأمر نفسه يحدث للقَطعات المخصصة للعوائق. أصبحت الآن تُفرَز بالمقاس الصحيح بعد لصق الشريط. إذا أنتجت قطعًا بهذه الإعدادات فتحقق منها.</p>
+      <p class="item-title">عرض سعر الخزانة بسقف مائل</p>
+      <p class="note">كان شريط الحافة أعلى الجوانب وأسفلها يُحسب بسماكة اللوح بدلاً من طوله، فكانت أمتار الشريط وتكلفته أقل من الواقع.</p>
+      <p class="item-title">حجيرات خزائن الزاوية</p>
+      <p class="note">منطقة الحجيرة التي تضيء ويُنقر عليها تتبع الشكل الحقيقي للداخل، دون أن تبرز عن الواجهة القُطرية أو عن شكل حرف L.</p>
+      <p class="item-title">النموذج ثلاثي الأبعاد للمقبض على كل الخزائن</p>
+      <p class="note">لم يكن نموذج STEP المرتبط بالمقبض يظهر على خزائن الزاوية وخزانة التعويض والأبواب المائلة في الخزانة ذات السقف المائل، حيث كان يبقى المقبض المبسّط. أصبح الآن يظهر هناك أيضًا.</p>
+    </div>
+  <figure class="media"><img src="https://cabinetdesigner.uk/assets/images/releases/8.4.0/cerniera.png" alt="Hinge, handle and runner hardware in renders" loading="lazy"><figcaption>Hinge, handle and runner hardware in renders</figcaption></figure>
+  <figure class="media"><img src="https://cabinetdesigner.uk/assets/images/releases/8.4.0/cerniera_3d.png" alt="The same hinge in the 3D view" loading="lazy"><figcaption>The same hinge in the 3D view</figcaption></figure>
+  </section>
   <section class="rel" id="v8-3-0" data-version="8.3.0">
     <h2>Cabinet Designer 8.3.0</h2>
     <div class="date">2026-12-13</div>
