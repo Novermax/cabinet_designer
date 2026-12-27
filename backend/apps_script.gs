@@ -1069,12 +1069,17 @@ function textOut_(s) { return ContentService.createTextOutput(s); }
  *
  *   - Publish ticked -> on the public board https://cabinetdesigner.uk/news.html
  *     (served by doGet ?news=1; any edit of the sheet refreshes it).
- *   - Email ticked -> sent to the confirmed subscribers, but ONLY when you
- *     choose Newsletter -> "Invia ora le novità spuntate" in the sheet's menu
- *     and answer Yes: a ticked box alone sends nothing. Gmail allows about
- *     100 emails a day; what does not fit goes out by itself the next
- *     morning. "Invia una prova a me" first, always.
- *   - G and H are written by the script: leave them alone.
+ *   - Publish ticked, with the automatic sending on (Newsletter -> "Invio
+ *     automatico: attiva / disattiva") -> also emailed to every confirmed
+ *     subscriber, about 15 minutes after the last change to the row. Until
+ *     then column H reads "In partenza alle HH:mm": untick Publish to stop
+ *     it, or write "no" in H to publish without emailing. Each row is sent
+ *     once: later corrections only change the website.
+ *   - Email ticked -> by hand: sent when you choose Newsletter -> "Invia ora
+ *     le novità spuntate" in the sheet's menu and answer Yes.
+ *   - Gmail allows about 100 emails a day; what does not fit goes out by
+ *     itself the next morning.
+ *   - G and H are written by the script.
  *
  * Text (column C): a blank line starts a new paragraph, a line starting with
  * "- " is a bullet, **bold**, [text](https://link), and bare https:// links
@@ -1109,6 +1114,9 @@ var CONFIRMS_PER_DAY = 30;    // confirmation emails a day (a bot cannot eat the
 var PENDING_DAYS = 30;        // unconfirmed addresses are deleted after this
 var NEWS_CACHE_KEY = 'news_json_v1';
 var NEWS_CACHE_SECONDS = 600;
+var AUTO_DELAY_MIN = 15;      // minutes without changes before a published row is emailed
+var AUTO_SKIP_KEY = 'NL_AUTO_SKIP';   // ids already published when the automatic sending
+                                      // was turned on; the property missing = off
 
 /* -- the spreadsheet's menu ------------------------------------------------ */
 
@@ -1117,6 +1125,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('Newsletter')
     .addItem('Invia una prova a me (riga selezionata)', 'newsletterSendTest')
     .addItem('Invia ora le novità spuntate', 'newsletterSendNow')
+    .addItem('Invio automatico: attiva / disattiva', 'newsletterAutoToggle')
     .addSeparator()
     .addItem('Aggiorna subito la bacheca del sito', 'newsRefresh')
     .addItem('Stato iscritti e invii', 'newsletterStatus')
@@ -1210,8 +1219,8 @@ function newsRefresh() {
  * One row per release, found by its title: publishing the same version again
  * rewrites Text, Image and Video and leaves everything else alone (Date,
  * Publish, Email, Id, Emailed). A new row is written in the first row without
- * a title, with Publish ticked and Email NOT ticked: sending it stays the
- * Newsletter menu's job.
+ * a title, with Publish ticked and Email NOT ticked: the automatic sending
+ * emails it if it is on, otherwise that stays the Newsletter menu's job.
  */
 function handleNewsRelease_(p) {
   var secret = PropertiesService.getScriptProperties().getProperty('NEWS_POST_SECRET');
@@ -1481,7 +1490,9 @@ function newsletterSendTest() {
 
 function newsletterSendNow() {
   var ui = SpreadsheetApp.getUi();
-  var todo = newsRows_().filter(function (n) { return n.email && !n.emailed; });
+  var todo = newsRows_().filter(function (n) {
+    return (n.email && !n.emailed) || /^In partenza/.test(n.emailed);
+  });
   if (!todo.length) {
     ui.alert('Nessuna novità da inviare: spunta Email su una riga non ancora inviata ' +
              '(colonna Emailed vuota).');
@@ -1498,13 +1509,106 @@ function newsletterSendNow() {
   if (answer !== ui.Button.YES) return;
   var news = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NEWS_SHEET);
   var props = PropertiesService.getScriptProperties();
-  todo.forEach(function (t) {
-    props.setProperty('NL_START_' + t.id, String(Date.now()));
-    news.getRange(t.row, 8).setValue('In corso');
-  });
+  todo.forEach(function (t) { startIssue_(news, props, t); });
   var left = sendPending_();
   ui.alert(left ? 'Invio avviato: ne restano ' + left + ', partono da soli domattina.'
                 : 'Newsletter inviata.');
+}
+
+/** Puts a row "In corso": sendPending_ does the sending. */
+function startIssue_(news, props, issue) {
+  props.setProperty('NL_START_' + issue.id, String(Date.now()));
+  props.deleteProperty('NL_DUE_' + issue.id);
+  news.getRange(issue.row, 8).setValue('In corso');
+}
+
+/* -- automatic sending ------------------------------------------------------ */
+
+/** Menu: turns the automatic sending on or off. Turning it on never emails
+ *  what is already on the board. */
+function newsletterAutoToggle() {
+  var ui = SpreadsheetApp.getUi();
+  var props = PropertiesService.getScriptProperties();
+  var on = props.getProperty(AUTO_SKIP_KEY) !== null;
+  var old = newsRows_().filter(function (n) { return n.publish && !n.emailed; });
+  var answer = on
+    ? ui.alert('Invio automatico: ATTIVO', 'Vuoi disattivarlo? Gli invii «In partenza» ' +
+               'vengono annullati.', ui.ButtonSet.YES_NO)
+    : ui.alert('Invio automatico: spento',
+               'Vuoi attivarlo? Da ora ogni riga con Publish spuntato parte via email a tutti ' +
+               'gli iscritti confermati, circa ' + AUTO_DELAY_MIN + ' minuti dopo l\'ultima ' +
+               'modifica.' + (old.length ? '\n\nQueste righe già pubblicate NON verranno inviate: ' +
+               old.map(function (n) { return '«' + n.title + '»'; }).join(', ') + '.' : ''),
+               ui.ButtonSet.YES_NO);
+  if (answer !== ui.Button.YES) return;
+
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'newsletterAuto') ScriptApp.deleteTrigger(t);
+  });
+  if (on) {
+    props.deleteProperty(AUTO_SKIP_KEY);
+    var news = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NEWS_SHEET);
+    newsRows_().forEach(function (n) {
+      if (/^In partenza/.test(n.emailed)) unschedule_(news, props, n);
+    });
+    ui.alert('Invio automatico disattivato.');
+    return;
+  }
+  props.setProperty(AUTO_SKIP_KEY, JSON.stringify(old.map(function (n) { return n.id; })));
+  ScriptApp.newTrigger('newsletterAuto').timeBased().everyMinutes(5).create();
+  ui.alert('Invio automatico attivato.');
+}
+
+/** Every 5 minutes: a row newly published is scheduled, a change to it moves
+ *  the time forward, Publish unticked cancels it, and when its time comes it
+ *  is sent. A timer and not onEdit, because the rows written by the release
+ *  script never fire onEdit. */
+function newsletterAuto() {
+  var props = PropertiesService.getScriptProperties();
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return;   // busy: next time
+  var start = false;
+  try {
+    var skip = props.getProperty(AUTO_SKIP_KEY);
+    if (skip === null) return;
+    skip = JSON.parse(skip);
+    var news = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NEWS_SHEET);
+    var now = Date.now();
+    newsRows_().forEach(function (n) {
+      var scheduled = /^In partenza/.test(n.emailed);
+      if (!n.publish) {
+        if (scheduled) unschedule_(news, props, n);
+        return;
+      }
+      if (skip.indexOf(n.id) >= 0 || (n.emailed && !scheduled) || !n.text.trim()) return;
+      var sign = Utilities.base64Encode(Utilities.computeDigest(
+        Utilities.DigestAlgorithm.MD5, [n.title, n.text, n.image, n.video].join('\n'),
+        Utilities.Charset.UTF_8));
+      var saved = JSON.parse(props.getProperty('NL_DUE_' + n.id) || '{}');
+      if (!scheduled || saved.sign !== sign) {
+        var due = now + AUTO_DELAY_MIN * 60 * 1000;
+        var at = Utilities.formatDate(new Date(due), Session.getScriptTimeZone(), 'HH:mm');
+        props.setProperty('NL_DUE_' + n.id, JSON.stringify({ due: due, sign: sign }));
+        news.getRange(n.row, 8).setValue('In partenza alle ' + at);
+        if (!scheduled) {
+          notifyTelegram_('⏳ Newsletter «' + n.title + '» in partenza alle ' + at +
+                          '. Per fermarla togli la spunta Publish.');
+        }
+      } else if (now >= saved.due) {
+        startIssue_(news, props, n);
+        start = true;
+      }
+    });
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  if (start) sendPending_();   // takes the lock itself
+}
+
+function unschedule_(news, props, issue) {
+  props.deleteProperty('NL_DUE_' + issue.id);
+  news.getRange(issue.row, 8).setValue('');
 }
 
 /** Sends what is "In corso" to every subscriber confirmed before it started
@@ -1631,8 +1735,12 @@ function newsletterStatus() {
   var subs = sheet_(SUBS_SHEET, SUBS_HEADER);
   var confirmed = confirmedCount_(subs);
   var pending = Math.max(0, subs.getLastRow() - 1) - confirmed;
-  var sending = newsRows_().filter(function (n) { return /^In corso/.test(n.emailed); });
-  SpreadsheetApp.getUi().alert('Iscritti confermati: ' + confirmed +
+  var sending = newsRows_().filter(function (n) {
+    return /^In (corso|partenza)/.test(n.emailed);
+  });
+  var auto = PropertiesService.getScriptProperties().getProperty(AUTO_SKIP_KEY) !== null;
+  SpreadsheetApp.getUi().alert('Invio automatico: ' + (auto ? 'attivo' : 'spento') +
+    '\nIscritti confermati: ' + confirmed +
     '\nIn attesa di conferma: ' + pending +
     '\nEmail ancora disponibili oggi: ' + MailApp.getRemainingDailyQuota() +
     ' (' + MAIL_RESERVE + ' tenute per licenze e contatti)' +
