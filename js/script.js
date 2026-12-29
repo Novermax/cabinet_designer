@@ -15,8 +15,11 @@ document.addEventListener('DOMContentLoaded', () => {
   (() => {
     const hero = document.getElementById('hero');
     if (!hero) return;
-    const HERO_SRC = 'assets/images/hero.png';
-    const REVEAL_DELAY = 1000;   // pause after load before the reveal
+    // The technical view and the photograph it turns into (css/v9.css): both
+    // must be here before the first one shows.
+    const HERO_SRC = ['hero_before', 'hero_after']
+      .map((n) => `assets/images/releases/9.0.0/${n}.webp`);
+    const REVEAL_DELAY = 200;    // pause after load before the reveal
     const MAX_WAIT = 8000;       // never keep the hero hidden longer than this
     let done = false;
     const reveal = () => {
@@ -24,16 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
       done = true;
       hero.classList.add('hero-ready');
     };
-    const img = new Image();
-    const start = () => setTimeout(reveal, REVEAL_DELAY);
-    img.onload = () => {
-      // decode() ensures the bitmap is fully ready (no progressive paint).
-      if (img.decode) img.decode().then(start).catch(start);
-      else start();
-    };
-    img.onerror = reveal;        // broken image → show the rest anyway
-    img.src = HERO_SRC;
-    if (img.complete) img.onload();   // already cached
+    // decode() ensures the bitmaps are fully ready (no progressive paint); a
+    // broken one still lets the rest show.
+    Promise.all(HERO_SRC.map((src) => {
+      const img = new Image();
+      img.src = src;
+      return img.decode().catch(() => {});
+    })).then(() => setTimeout(reveal, REVEAL_DELAY));
     setTimeout(reveal, MAX_WAIT);     // hard fallback
   })();
 

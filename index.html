@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cabinet Designer — professional parametric cabinet design software, now with floor-plan cabinets from a DXF drawing, an AI assistant (MCP) and quotes. 2D/3D design, photorealistic rendering, corner &amp; slanted typologies, cut lists and native SCM Maestro CNC export.">
+  <meta name="description" content="Cabinet Designer — professional parametric cabinet design software, now with furnished photorealistic rooms, twelve cabinet typologies, a shoe cabinet and an AI assistant (MCP). 2D/3D design, photorealistic rendering, twelve cabinet typologies, cut lists and native SCM Maestro CNC export.">
   <meta name="keywords" content="cabinet design software, parametric furniture, CNC export, SCM Maestro, cut list, cabinet maker, woodworking software, photorealistic rendering">
   <meta name="author" content="Cabinet Designer">
   <title>Cabinet Designer — Professional Cabinet Design Software</title>
@@ -14,17 +14,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cabinet Designer">
   <meta property="og:title" content="Cabinet Designer — Professional Cabinet Design Software">
-  <meta property="og:description" content="Parametric 2D/3D cabinet design, photorealistic rendering, corner &amp; slanted units, cut lists and native SCM Maestro CNC export.">
+  <meta property="og:description" content="Parametric 2D/3D cabinet design, photorealistic rendering, twelve cabinet typologies, cut lists and native SCM Maestro CNC export.">
   <meta property="og:url" content="https://cabinetdesigner.uk/">
-  <meta property="og:image" content="https://cabinetdesigner.uk/assets/images/hero.png">
-  <meta property="og:image:alt" content="Photorealistic room rendering made with Cabinet Designer">
+  <meta property="og:image" content="https://cabinetdesigner.uk/assets/images/releases/9.0.0/kitchen_corner.jpg">
+  <meta property="og:image:alt" content="Photorealistic kitchen rendering made with Cabinet Designer">
   <meta property="og:locale" content="en_GB">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cabinet Designer — Professional Cabinet Design Software">
   <meta name="twitter:description" content="Parametric 2D/3D cabinet design, photorealistic rendering, cut lists and native SCM Maestro CNC export.">
-  <meta name="twitter:image" content="https://cabinetdesigner.uk/assets/images/hero.png">
+  <meta name="twitter:image" content="https://cabinetdesigner.uk/assets/images/releases/9.0.0/kitchen_corner.jpg">
 
   <meta name="theme-color" content="#1a120b">
 
@@ -36,6 +36,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v9.css">
 
   <!-- Structured data: SoftwareApplication -->
   <script type="application/ld+json">
@@ -45,7 +46,7 @@
     "name": "Cabinet Designer",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Windows 10, Windows 11",
-    "description": "Professional parametric cabinet design software with 2D/3D design, photorealistic rendering, corner and slanted typologies, cut lists and native SCM Maestro CNC export.",
+    "description": "Professional parametric cabinet design software with 2D/3D design, photorealistic rendering, twelve cabinet typologies, cut lists and native SCM Maestro CNC export.",
     "url": "https://cabinetdesigner.uk/"
   }
   </script>
@@ -57,11 +58,10 @@
     "@type": "Organization",
     "name": "Cabinet Designer",
     "url": "https://cabinetdesigner.uk/",
-    "logo": "https://cabinetdesigner.uk/assets/images/hero.png",
+    "logo": "https://cabinetdesigner.uk/assets/images/releases/9.0.0/kitchen_corner.jpg",
     "email": "cabinetdesigner.global@gmail.com",
     "sameAs": [
-      "https://www.youtube.com/@CabinetDesignerGlobal",
-      "https://www.youtube.com/@CabinetDesignerItalia"
+      "https://www.youtube.com/@CabinetDesignerGlobal"
     ]
   }
   </script>
@@ -75,10 +75,26 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Can I render a kitchen with hob, sink and oven?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in the Composer, which is part of the program. Prepare environment gives you sixteen settings, the time of day, floors and walls, and more than sixty objects: sinks, hobs, hoods, ovens, pots, books, shoes. They take their measures from your cabinets and only exist in the picture: cut list, quote and CNC programs do not change."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I design a shoe cabinet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Add a tilting shoe rack to a compartment and choose how many flaps you want: the basket can be cut from your own boards, on one or two tiers, or be a ready-made plastic frame from the Hardware Library. The room it needs while turning is checked against the real boards. Fixed sloping shelves are available too."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Can I design cabinets that are not rectangular?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Draw the outline of the cabinet seen from above in any CAD program as one closed polyline in millimetres, straight segments only, with no inward corner, and import it with File › Import DXF plan…. Every edge becomes a side, a back or a door: sides are mitred at half the angle with dowels across the cut, bottom and top bore straight along X or Y, and doors can be hinged, flap, double, with a fixed panel or sliding. Inclined cuts and holes need a 5-axis machine, as with corner units."
+          "text": "Yes. Twelve typologies cover corners, slanted tops, curved sides and fronts, islands, stepped cabinets and polygons seen from the front. For any other shape, draw the outline seen from above in your CAD program as one closed line in millimetres and choose DXF cabinet: the program asks for the drawing and every edge becomes a side, a back or a door. Inward corners are allowed and curves become short straight sides. Inclined cuts and holes need a 5-axis machine, as with corner units."
         }
       },
       {
@@ -118,7 +134,7 @@
         "name": "What does Cabinet Designer include?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A complete design-to-machine chain, not a drawing tool: parametric carcasses, corner and slanted-top typologies, the hardware and material libraries, edge-banding technology with blank compensation, cut lists, quoted PDF drawings, Excel quotes, photorealistic rendering and native SCM Maestro programs (XCS/PGMX) — including 5-axis operations and the F6 bottom-face split. It covers both Cabinet Designer and the room Composer, in nine languages."
+          "text": "A complete design-to-machine chain, not a drawing tool: parametric carcasses in twelve typologies, a shoe cabinet, the hardware and material libraries, edge-banding technology with blank compensation, cut lists, quoted PDF drawings, Excel quotes, photorealistic rendering and native SCM Maestro programs (XCS/PGMX) — including 5-axis operations and the F6 bottom-face split. It covers both Cabinet Designer and the room Composer, in nine languages."
         }
       },
       {
@@ -134,7 +150,7 @@
         "name": "In which languages is the software available?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Nine, switchable live inside the app: Italian, English, French, German, Spanish, Portuguese, Dutch, Polish and Arabic — with Arabic both apps are laid out from right to left, user manual included. Every language except Arabic also has its own dedicated YouTube channel; the Arabic one is coming."
+          "text": "Nine, switchable live inside the app: Italian, English, French, German, Spanish, Portuguese, Dutch, Polish and Arabic — with Arabic both apps are laid out from right to left, user manual included."
         }
       }
     ]
@@ -159,14 +175,14 @@
         <i class="fas fa-bars"></i>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#floor-plan" class="nav-link">DXF Plans<span class="nav-new">NEW</span></a></li>
+        <li><a href="#rendering" class="nav-link">Rendering<span class="nav-new">NEW</span></a></li>
+        <li><a href="#typologies" class="nav-link">Typologies<span class="nav-new">NEW</span></a></li>
+        <li><a href="#workflow" class="nav-link">Workflow</a></li>
         <li><a href="#ai-assistant" class="nav-link">AI Assistant</a></li>
         <li><a href="#features" class="nav-link">Features</a></li>
         <li><a href="#gallery" class="nav-link">Gallery</a></li>
         <li><a href="#whats-new" class="nav-link">What's New</a></li>
-        <li><a href="#videos" class="nav-link">Channels</a></li>
         <li><a href="#editions" class="nav-link">Editions</a></li>
-        <li><a href="#comparison" class="nav-link">Compare</a></li>
         <li><a href="#download" class="nav-link">Download</a></li>
         <li><a href="news.html" class="nav-link">News</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -184,7 +200,7 @@
       <span class="orb orb-3"></span>
     </div>
     <div class="container hero-content">
-      <a href="#floor-plan" class="hero-ai-pill"><span class="pill-tag">NEW 8.0</span> Any shape: draw the plan in CAD, import the DXF and it becomes a cabinet <i class="fas fa-arrow-right"></i></a><br>
+      <a href="#rendering" class="hero-ai-pill"><span class="pill-tag">NEW 9.0</span> Furnished rooms, six new typologies and the shoe cabinet <i class="fas fa-arrow-right"></i></a><br>
       <a href="#ai-assistant" class="hero-ai-pill"><span class="pill-tag">6.0</span> Talk to your cabinets: Cabinet Designer now works with your AI <i class="fas fa-arrow-right"></i></a><br>
       <span class="hero-eyebrow"><i class="fas fa-bolt"></i> From concept to CNC — one workflow</span>
       <h1 class="hero-title">Design Custom Cabinets<br><span class="hero-accent">in Minutes</span></h1>
@@ -214,7 +230,7 @@
             <span class="showcase-title"><i class="fas fa-cube"></i> Cabinet Designer</span>
             <span class="win-controls" aria-hidden="true"><span class="wc-min"></span><span class="wc-max"></span><span class="wc-close"></span></span>
           </div>
-          <img src="assets/images/hero.png" alt="Photorealistic room rendering made with Cabinet Designer" width="1407" height="1000" fetchpriority="high" decoding="async">
+          <picture><source srcset="assets/images/releases/9.0.0/hero_after.webp" type="image/webp"><img src="assets/images/releases/9.0.0/hero_after.jpg" alt="Two wall units with curved sides and a round table on a terrace, rendered in Cabinet Designer" width="2282" height="1561" fetchpriority="high" decoding="async"></picture>
         </div>
         <div class="showcase-chip chip-1"><i class="fas fa-image"></i> Photorealistic render</div>
         <div class="showcase-chip chip-2"><i class="fas fa-list-alt"></i> Auto cut list</div>
@@ -232,8 +248,8 @@
         <span class="stat-label">Endless projects &amp; designs</span>
       </div>
       <div class="stat-item fade-section">
-        <span class="stat-number" data-count="9" data-suffix="">0</span>
-        <span class="stat-label">UI languages</span>
+        <span class="stat-number" data-count="12" data-suffix="">0</span>
+        <span class="stat-label">Cabinet typologies</span>
       </div>
       <div class="stat-item fade-section">
         <span class="stat-number stat-static">5-axis</span>
@@ -246,39 +262,111 @@
     </div>
   </section>
 
-  <!-- ===== FLOOR-PLAN CABINET (new in 8.0) ===== -->
-  <section class="section floor-plan" id="floor-plan">
+  <!-- ===== RENDERING (9.0) ===== -->
+  <section class="section render9" id="rendering">
     <div class="container">
       <div class="section-header fade-section">
-        <span class="section-label"><i class="fas fa-draw-polygon"></i> New in 8.0 &middot; Floor-plan cabinet</span>
-        <h2>Any Shape You Can Draw,<br><span class="ai-accent">Built as a Cabinet</span></h2>
-        <p>An odd-shaped recess, a corner that is not 90&deg;, a hexagonal unit: draw the outline in your CAD program, import the <strong>DXF</strong> and Cabinet Designer turns every edge into a real panel &mdash; mitres, joints, doors and CNC programs included.</p>
+        <span class="section-label"><i class="fas fa-image"></i> New in 9.0 &middot; Rendering</span>
+        <h2>Your Kitchen,<br><span class="ai-accent">Before It Exists</span></h2>
+        <p>Every picture on this page was made with Cabinet Designer: your real cabinets, board by board, in a room you furnish in a few clicks. No other program, no retouching.</p>
       </div>
-      <div class="plan-grid">
-        <div class="showcase-window plan-shot fade-section">
-          <div class="showcase-bar">
-            <span class="showcase-title"><i class="fas fa-cube"></i> Cabinet Designer 8 &middot; Floor-plan cabinet</span>
-            <span class="win-controls" aria-hidden="true"><span class="wc-min"></span><span class="wc-max"></span><span class="wc-close"></span></span>
-          </div>
-          <picture>
-            <source srcset="assets/images/releases/8.0.0/floorplan_dxf.webp" type="image/webp">
-            <img src="assets/images/releases/8.0.0/floorplan_dxf.png" alt="Cabinet Designer — floor-plan cabinet with a many-sided outline imported from a DXF drawing" width="1920" height="1152" loading="lazy" decoding="async">
-          </picture>
+      <figure class="compare-shot fade-section">
+        <picture><source srcset="assets/images/releases/9.0.0/kitchen_corner.webp" type="image/webp"><img src="assets/images/releases/9.0.0/kitchen_corner.jpg" alt="Photorealistic render of a kitchen in dark green gloss lacquer, with marble splashback, gas hob, double sink and oven" width="1920" height="1080" loading="lazy" decoding="async"></picture>
+        <div class="compare-top"><picture><source srcset="assets/images/releases/9.0.0/kitchen_red_corner.webp" type="image/webp"><img src="assets/images/releases/9.0.0/kitchen_red_corner.jpg" alt="The same kitchen in dark red gloss lacquer with light oak carcasses" width="1920" height="1080" loading="lazy" decoding="async"></picture></div>
+        <span class="compare-tag compare-tag-l">Dark red gloss &amp; light oak</span>
+        <span class="compare-tag compare-tag-r">Green gloss</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the two finishes">
+        <span class="compare-line" aria-hidden="true"><i class="fas fa-arrows-left-right"></i></span>
+      </figure>
+      <p class="render9-note fade-section"><strong>Same kitchen, another finish.</strong> <em>Change material</em> tries a colour on the whole kitchen or on a single board; when the client says yes, <em>Regenerate models</em> turns it into cabinets ready to cut.</p>
+      <div class="render9-pair">
+        <figure class="fade-section"><picture><source srcset="assets/images/releases/9.0.0/kitchen_detail.webp" type="image/webp"><img src="assets/images/releases/9.0.0/kitchen_detail.jpg" alt="Close-up of the gas hob with a pot of soup, marble splashback and pot holders" width="1920" height="1080" loading="lazy" decoding="async"></picture><figcaption>Gas hob, sink, splashback: they take their measures from your cabinets</figcaption></figure>
+        <figure class="fade-section"><picture><source srcset="assets/images/releases/9.0.0/kitchen_sage_evening.webp" type="image/webp"><img src="assets/images/releases/9.0.0/kitchen_sage_evening.jpg" alt="The kitchen in the evening, with the lights under the wall units switched on" width="1920" height="1080" loading="lazy" decoding="async"></picture><figcaption>The same kitchen at dusk, with the lights under the wall units on</figcaption></figure>
+      </div>
+      <ul class="render9-facts fade-section">
+        <li><strong>16</strong> settings, from an attic to a terrace</li>
+        <li><strong>5</strong> times of day, from morning to night</li>
+        <li><strong>60+</strong> objects: hobs, sinks, hoods, ovens, books, shoes</li>
+        <li><strong>LED</strong> strips and spotlights fixed to the boards</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== TYPOLOGIES (9.0) ===== -->
+  <section class="section typo9" id="typologies">
+    <div class="container">
+      <div class="section-header fade-section">
+        <span class="section-label"><i class="fas fa-shapes"></i> New in 9.0 &middot; Six new typologies</span>
+        <h2>Twelve Kinds of Cabinet,<br><span class="ai-accent">One Way of Working</span></h2>
+        <p>Curves, steps, polygons, slopes. Whatever the shape, you get the same cut list, the same quoted drawings and the same CNC programs. Pick one: the picture and the 3D model below are the same cabinet.</p>
+      </div>
+      <div class="typo-view fade-section">
+        <figure class="typo-photo">
+          <img id="typoPhoto" src="assets/images/releases/9.0.0/t_waves.webp" alt="Shaped sides — rendered in the Composer" width="2560" height="1440" loading="lazy" decoding="async">
+          <figcaption><h3 id="typoTitle">Shaped sides</h3><p id="typoText">Sides cut to a curve seen from the side — bow, wave or your own DXF. Shelves, bottom and top follow the outline by themselves.</p></figcaption>
+        </figure>
+        <div class="cab3d" id="typo3d" role="img" aria-label="3D model of the chosen cabinet, turning"><span class="cab3d-hint"><i class="fas fa-hand-pointer"></i> Live 3D &mdash; drag to turn</span></div>
+      </div>
+      <div class="typo-grid fade-section" id="typoPick" role="group" aria-label="Choose a typology">
+          <button type="button" class="typo-pick" aria-pressed="true" data-model="shaped-sides" data-photo="assets/images/releases/9.0.0/t_waves.webp" data-title="Shaped sides" data-text="Sides cut to a curve seen from the side — bow, wave or your own DXF. Shelves, bottom and top follow the outline by themselves."><img src="assets/images/releases/9.0.0/t_waves_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Shaped sides</span><em>New</em></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="end-unit" data-photo="assets/images/releases/9.0.0/t_end.webp" data-title="Curved end unit" data-text="Rounds off the end of a run, on the left or on the right, with shelves cut to the same curve."><img src="assets/images/releases/9.0.0/t_end_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Curved end unit</span><em>New</em></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="curved-front" data-photo="assets/images/releases/9.0.0/t_bow.webp" data-title="Curved front" data-text="Bow, hollow or wave: top, bottom, shelves and dividers run up to the curve you choose, or to a front drawn in DXF."><img src="assets/images/releases/9.0.0/t_bow_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Curved front</span><em>New</em></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="island" data-photo="assets/images/releases/9.0.0/t_island.webp" data-title="Island with shaped tops" data-text="Free-standing, open on every side: ellipse, rounded corners or a DXF outline, on a spine and cross panels."><img src="assets/images/releases/9.0.0/t_island_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Island with shaped tops</span><em>New</em></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="stepped" data-photo="assets/images/releases/9.0.0/stepped.webp" data-title="Stepped cabinet" data-text="Up to six columns of different heights in one carcass — for stairs, attics and media walls. Each column takes doors, drawers and shelves."><img src="assets/images/releases/9.0.0/stepped_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Stepped cabinet</span><em>New</em></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="polygon" data-photo="assets/images/releases/9.0.0/t_honeycomb.webp" data-title="Front-view polygon" data-text="Triangle, hexagon, trapezium: the shape is drawn on the front. Line them up on the wall like a honeycomb."><img src="assets/images/releases/9.0.0/t_honeycomb_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Front-view polygon</span><em>New</em></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="cycle" data-photo="assets/images/releases/9.0.0/kitchen_drawers.webp" data-title="Standard cabinet" data-text="Base, wall and tall units, sink and hob bases: openings you split freely into doors, drawers and shelves."><img src="assets/images/releases/9.0.0/kitchen_drawers_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Standard cabinet</span></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="corner-diagonal" data-photo="assets/images/releases/9.0.0/t_diagonal.webp" data-title="Diagonal-cut corner unit" data-text="The corner closed by a diagonal door, with returns of the depth you need so that it lines up with its neighbours."><img src="assets/images/releases/9.0.0/t_diagonal_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Diagonal-cut corner unit</span></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="corner-90" data-photo="assets/images/releases/9.0.0/t_corner90.webp" data-title="90-degree corner unit" data-text="The L-shaped corner: shelves run round it in one piece and both returns have their own depth."><img src="assets/images/releases/9.0.0/t_corner90_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>90-degree corner unit</span></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="slanted-top" data-photo="assets/images/releases/9.0.0/t_slanted.webp" data-title="Slanted-top cabinet" data-text="Follows the roof. The door takes the slope too, and the bevels are true 5-axis cuts."><img src="assets/images/releases/9.0.0/t_slanted_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Slanted-top cabinet</span></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="compensator" data-photo="assets/images/releases/9.0.0/t_compensator.webp" data-title="Filler cabinet" data-text="Goes from one depth to another: an oblique front between a deep cabinet and a shallow one."><img src="assets/images/releases/9.0.0/t_compensator_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Filler cabinet</span></button>
+          <button type="button" class="typo-pick" aria-pressed="false" data-model="floor-plan" data-photo="assets/images/releases/9.0.0/t_plan.webp" data-title="DXF cabinet" data-text="Draw it from above in your CAD program: every edge becomes a side, a back or a door."><img src="assets/images/releases/9.0.0/t_plan_s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>DXF cabinet</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHOE CABINET (9.0) ===== -->
+  <section class="section shoe9" id="shoe-cabinet">
+    <div class="container">
+      <div class="section-header fade-section">
+        <span class="section-label"><i class="fas fa-shoe-prints"></i> New in 9.0 &middot; Shoe cabinet</span>
+        <h2>The Shoe Cabinet,<br><span class="ai-accent">Flaps and All</span></h2>
+        <p>Right-click a compartment, choose <em>Add tilting shoe rack</em>, say how many flaps. The basket behind each flap, its pivots and its stops are worked out and drilled for you.</p>
+      </div>
+      <div class="shoe-view">
+        <figure class="shoe-photo fade-section"><picture><source srcset="assets/images/releases/9.0.0/shoes.webp" type="image/webp"><img src="assets/images/releases/9.0.0/shoes.jpg" alt="Render of a dark blue shoe cabinet with two flaps open, red pumps and trainers inside, in a green hallway" width="1920" height="1080" loading="lazy" decoding="async"></picture></figure>
+        <div class="cab3d fade-section" id="shoe3d" role="img" aria-label="3D model of the shoe cabinet with its flaps opening">
+          <span class="cab3d-hint"><i class="fas fa-hand-pointer"></i> Live 3D &mdash; drag to turn</span>
+          <button type="button" class="btn btn-secondary cab3d-btn" id="shoeToggle" hidden>Open all the flaps</button>
         </div>
-        <div class="plan-side fade-section">
-          <ol class="plan-steps">
-            <li><span class="plan-num">1</span><div><strong>Draw the plan</strong><span>One closed polyline in millimetres, straight segments, no inward corner &mdash; the outside of the cabinet seen from above.</span></div></li>
-            <li><span class="plan-num">2</span><div><strong>Import the DXF</strong><span>File &rsaquo; Import DXF plan&hellip; &mdash; width and depth come from the drawing, you set the height.</span></div></li>
-            <li><span class="plan-num">3</span><div><strong>Right-click each edge</strong><span>Make it a side, a back or a door, and align the main edge to the X axis.</span></div></li>
-          </ol>
-          <ul class="feature-list plan-list">
-            <li><i class="fas fa-check"></i> Sides mitred at half the angle, dowels across the cut</li>
-            <li><i class="fas fa-check"></i> Bottom and top bored straight along X or Y; inclined holes on the 5-axis</li>
-            <li><i class="fas fa-check"></i> Every door of the standard cabinet: hinged, flap, double, 875 hinge, fixed panel, sliding</li>
-            <li><i class="fas fa-check"></i> Backs meet on a corner post</li>
-            <li><i class="fas fa-check"></i> Cut list, quoted drawings and native SCM Maestro programs as usual</li>
-          </ul>
+      </div>
+      <div class="shoe-facts fade-section">
+        <div><i class="fas fa-tree"></i><h3>In wood, or with a kit</h3><p>Cut the basket from your own boards, on one or two tiers, or use a ready-made plastic frame from the Hardware Library.</p></div>
+        <div><i class="fas fa-bars-staggered"></i><h3>As many flaps as fit</h3><p>Equal, or each with its own height, one above the other with no divider. What does not fit is refused, with the reason.</p></div>
+        <div><i class="fas fa-rotate"></i><h3>Checked while it turns</h3><p>The room the basket needs as it swings is compared with the real boards before a single hole is drilled.</p></div>
+        <div><i class="fas fa-stairs"></i><h3>Sloping shelves too</h3><p>Prefer it open? Fixed shelves tilt at the angle you type, with a lip that stops the heels.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FROM DESIGN TO MACHINE (9.0) ===== -->
+  <section class="section cycle9" id="workflow">
+    <div class="container">
+      <div class="section-header fade-section">
+        <span class="section-label"><i class="fas fa-route"></i> The whole job</span>
+        <h2>From Design to Machine,<br><span class="ai-accent">One Cabinet, One File</span></h2>
+        <p>Scroll: it is the same cabinet all the way down.</p>
+      </div>
+      <div class="cycle-view">
+        <div class="cab3d cycle-stage" id="cycle3d" role="img" aria-label="The cabinet opens, comes apart into boards, lies flat, and its side is machined">
+          <picture><source srcset="assets/images/releases/9.0.0/kitchen_drawers.webp" type="image/webp"><img src="assets/images/releases/9.0.0/kitchen_drawers.jpg" alt="The hob base of the kitchen with its three drawers open" width="1920" height="1080" loading="lazy" class="cab3d-still" decoding="async"></picture>
         </div>
+        <ol class="cycle-steps">
+          <li class="cycle-step"><span class="cycle-num">1</span><h3>Design it</h3><p>Three drawers on the left, a door on the right. This is the hob base of the kitchen above: type a width, right-click an opening, and the whole cabinet follows.</p></li>
+          <li class="cycle-step"><span class="cycle-num">2</span><h3>Hardware that really moves</h3><p>Cup hinges swing on their own linkage, drawer runners extend in three members, handles sit on their bores. You see how a door opens before you order it &mdash; and every hole is where the hardware needs it.</p></li>
+          <li class="cycle-step"><span class="cycle-num">3</span><h3>Drawings that explain themselves</h3><p>One plate per board, all in one PDF: views, dimensions, edge bands and a table with every machining operation.</p><a class="cycle-shot" href="assets/samples/hob-base-1200-drawings.pdf" target="_blank" rel="noopener"><picture><source srcset="assets/images/releases/9.0.0/drawing.webp" type="image/webp"><img src="assets/images/releases/9.0.0/drawing.jpg" alt="First page of the quoted drawings of this cabinet: axonometric views, hardware list and index of the plates" width="1920" height="1357" loading="lazy" decoding="async"></picture></a><a class="cycle-file" href="assets/samples/hob-base-1200-drawings.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Open the PDF of this cabinet <small>363 KB</small></a></li>
+          <li class="cycle-step"><span class="cycle-num">4</span><h3>A quote you can defend</h3><p>Whole panels per material, edge bands in metres, hardware in pieces, machining and assembly time, margins and VAT. An Excel file with real formulas.</p><a class="cycle-shot" href="assets/samples/hob-base-1200-quote.xlsx" target="_blank" rel="noopener"><picture><source srcset="assets/images/releases/9.0.0/quote.webp" type="image/webp"><img src="assets/images/releases/9.0.0/quote.jpg" alt="Excel quote of the same cabinet, with panels, edges, hardware and labour" width="1920" height="1273" loading="lazy" decoding="async"></picture></a><a class="cycle-file" href="assets/samples/hob-base-1200-quote.xlsx" target="_blank" rel="noopener"><i class="fas fa-file-excel"></i> Download the Excel file <small>20 KB</small></a></li>
+          <li class="cycle-step"><span class="cycle-num">5</span><h3>Straight to SCM Maestro</h3><p>The perimeter, the bores, the groove for the back: what you see the spindle do is the program of this side. It opens in Maestro as native operations, not as a drawing to be redone.</p><a class="cycle-shot" href="assets/images/releases/9.0.0/maestro_simulation.webp" target="_blank" rel="noopener"><picture><source srcset="assets/images/releases/9.0.0/maestro_simulation.webp" type="image/webp"><img src="assets/images/releases/9.0.0/maestro_simulation.jpg" alt="The same side in the CAM simulation of SCM Maestro: fifteen bores and the groove for the back" width="1920" height="1152" loading="lazy" decoding="async"></picture></a></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -395,6 +483,35 @@
     </div>
   </section>
 
+  <!-- ===== FLOOR-PLAN CABINET ===== -->
+  <section class="section floor-plan" id="floor-plan">
+    <div class="container">
+      <div class="section-header fade-section">
+        <span class="section-label"><i class="fas fa-draw-polygon"></i> DXF cabinet</span>
+        <h2>Any Shape You Can Draw,<br><span class="ai-accent">Built as a Cabinet</span></h2>
+        <p>An odd recess, a corner that is not 90&deg;, a hexagon, a peanut: draw the outline in your CAD program and Cabinet Designer turns every edge into a real panel.</p>
+      </div>
+      <div class="plan-grid">
+        <div class="showcase-window plan-shot fade-section">
+          <div class="showcase-bar"><span class="showcase-title"><i class="fas fa-cube"></i> Cabinet Designer 9 &middot; DXF cabinet</span><span class="win-controls" aria-hidden="true"><span class="wc-min"></span><span class="wc-max"></span><span class="wc-close"></span></span></div>
+          <picture><source srcset="assets/images/releases/9.0.0/dxf_app.webp" type="image/webp"><img src="assets/images/releases/9.0.0/dxf_app.jpg" alt="Cabinet Designer with a curved, peanut-shaped cabinet built from a DXF outline" width="1920" height="1080" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="plan-side fade-section">
+          <ol class="plan-steps">
+            <li><span class="plan-num">1</span><div><strong>Draw the plan</strong><span>One closed outline in millimetres, seen from above. Inward corners are welcome; curves are turned into short straight sides.</span></div></li>
+            <li><span class="plan-num">2</span><div><strong>Choose the typology</strong><span>Pick <em>DXF cabinet</em> and the program asks for the drawing. Width and depth come from it, you set the height.</span></div></li>
+            <li><span class="plan-num">3</span><div><strong>Right-click each edge</strong><span>Make it a side, a back or a door.</span></div></li>
+          </ol>
+          <ul class="feature-list plan-list">
+            <li><i class="fas fa-check"></i> Sides mitred at half the angle, dowels across the cut</li>
+            <li><i class="fas fa-check"></i> Hinged, flap, double and sliding doors, mitred ones too</li>
+            <li><i class="fas fa-check"></i> Cut list, quoted drawings and native SCM Maestro programs as usual</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== FEATURES ===== -->
   <section class="section features" id="features">
     <div class="container">
@@ -434,13 +551,13 @@
           <div class="feature-icon">
             <i class="fas fa-shapes"></i>
           </div>
-          <h3>Cabinet Typologies <span class="feature-tag">New</span></h3>
+          <h3>Cabinet Typologies</h3>
           <p>Not just boxes. Design standard carcasses, diagonal corner units, slanted-top cabinets and now any convex shape drawn in CAD — each with its own parametric geometry.</p>
           <ul class="feature-list">
             <li><i class="fas fa-check"></i> Standard carcass</li>
             <li><i class="fas fa-check"></i> Diagonal &amp; 90° corner units (angoliera)</li>
             <li><i class="fas fa-check"></i> Slanted-top unit — 5-axis machining</li>
-            <li><i class="fas fa-check"></i> <a href="#floor-plan">Floor-plan cabinet</a> — any convex shape from a DXF</li>
+            <li><i class="fas fa-check"></i> <a href="#typologies">Curved, stepped, polygonal</a> — or <a href="#floor-plan">any plan from a DXF</a></li>
           </ul>
           <p class="feature-ask"><i class="fas fa-wand-magic-sparkles"></i> &ldquo;Turn this into a diagonal corner unit.&rdquo;</p>
         </div>
@@ -487,7 +604,7 @@
           <div class="feature-icon">
             <i class="fas fa-drafting-compass"></i>
           </div>
-          <h3>Quoted Technical Drawings <span class="feature-tag">New</span></h3>
+          <h3>Quoted Technical Drawings</h3>
           <p>One PDF plate per piece, built from the same cut list your saw uses. Main view plus the four edges unfolded around it, contour, thickness and angular dimensions, and every operation listed in a machining table.</p>
           <ul class="feature-list">
             <li><i class="fas fa-check"></i> One plate per piece — views, quotas, machining table</li>
@@ -500,7 +617,7 @@
           <div class="feature-icon">
             <i class="fas fa-cut"></i>
           </div>
-          <h3>Inclined Cuts — On or Off the Machine <span class="feature-tag">New</span></h3>
+          <h3>Inclined Cuts — On or Off the Machine</h3>
           <p>Bevels and tilted holes are real 5-axis operations, never a rotated approximation. With a 5-axis head they go straight to Maestro. Without one, declare no 5-axis tool and the same cuts stay in the model, the cut list and the drawings, flagged as off-machine work.</p>
           <ul class="feature-list">
             <li><i class="fas fa-check"></i> Tilted blade cuts &amp; inclined drilling</li>
@@ -513,7 +630,7 @@
           <div class="feature-icon">
             <i class="fas fa-file-excel"></i>
           </div>
-          <h3>Quotes in Excel <span class="feature-tag">New</span></h3>
+          <h3>Quotes in Excel</h3>
           <p>Price the cabinet or the whole room in one click. Panels in m² per material, edge bands in metres, hardware in pieces, at the prices and supplier links of your libraries, waste included. A real Excel file with formulas: change a price and the totals follow.</p>
           <ul class="feature-list">
             <li><i class="fas fa-check"></i> Panels, edges &amp; hardware from the same cut list</li>
@@ -530,219 +647,50 @@
   <section class="gallery" id="gallery">
     <div class="gallery-slideshow" id="galleryCarousel"
          role="region" aria-roledescription="carousel" aria-label="Cabinet Designer screenshots">
-      <div class="gallery-slide is-active" data-title="NEW 8.0 — Floor-plan cabinet: any convex shape from a DXF drawing">
-        <picture>
-          <source srcset="assets/images/releases/8.0.0/floorplan_dxf.webp" type="image/webp">
-          <img src="assets/images/releases/8.0.0/floorplan_dxf.png" alt="Cabinet Designer — floor-plan cabinet imported from a DXF drawing" width="1920" height="1152" decoding="async">
-        </picture>
+      <div class="gallery-slide is-active" data-title="A kitchen designed, furnished and rendered in Cabinet Designer">
+        <picture><source srcset="assets/images/releases/9.0.0/kitchen_corner.webp" type="image/webp"><img src="assets/images/releases/9.0.0/kitchen_corner.jpg" alt="Cabinet Designer — A kitchen designed, furnished and rendered in Cabinet Designer" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Multi-module room composition">
-        <picture>
-          <source srcset="assets/images/gallery-1.webp" type="image/webp">
-          <img src="assets/images/gallery-1.png" alt="Cabinet Designer — multi-module room composition" width="1920" height="1152" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide" data-title="Down to the pot on the hob: marble, steel and lacquer in one render">
+        <picture><source srcset="assets/images/releases/9.0.0/kitchen_detail.webp" type="image/webp"><img src="assets/images/releases/9.0.0/kitchen_detail.jpg" alt="Cabinet Designer — Down to the pot on the hob: marble, steel and lacquer in one render" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Photorealistic room rendering">
-        <picture>
-          <source srcset="assets/images/gallery-2.webp" type="image/webp">
-          <img src="assets/images/gallery-2.png" alt="Cabinet Designer — photorealistic room rendering" width="1406" height="1000" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide" data-title="The same kitchen in another finish, at dusk, with its lights on">
+        <picture><source srcset="assets/images/releases/9.0.0/kitchen_sage_evening.webp" type="image/webp"><img src="assets/images/releases/9.0.0/kitchen_sage_evening.jpg" alt="Cabinet Designer — The same kitchen in another finish, at dusk, with its lights on" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Rendering with the hardware: hinges, handles and drawer runners">
-        <picture>
-          <source srcset="assets/images/gallery-12.webp" type="image/webp">
-          <img src="assets/images/gallery-12.png" alt="Cabinet Designer — photorealistic rendering of a cabinet with open doors and drawer: hinges, handles and drawer runners in view" width="1438" height="1000" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide is-app" data-title="Prepare environment: light, floor, walls and objects around your cabinets">
+        <picture><source srcset="assets/images/releases/9.0.0/composer.webp" type="image/webp"><img src="assets/images/releases/9.0.0/composer.jpg" alt="Cabinet Designer — Prepare environment: light, floor, walls and objects around your cabinets" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Diagonal corner unit (angoliera)">
-        <picture>
-          <source srcset="assets/images/gallery-3.webp" type="image/webp">
-          <img src="assets/images/gallery-3.png" alt="Cabinet Designer — diagonal corner cabinet (angoliera)" width="1920" height="1152" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide" data-title="The six new typologies of 9.0 in one room">
+        <picture><source srcset="assets/images/releases/9.0.0/typologies.webp" type="image/webp"><img src="assets/images/releases/9.0.0/typologies.jpg" alt="Cabinet Designer — The six new typologies of 9.0 in one room" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Slanted-top unit — inclined 5-axis cuts">
-        <picture>
-          <source srcset="assets/images/gallery-4.webp" type="image/webp">
-          <img src="assets/images/gallery-4.png" alt="Cabinet Designer — slanted-top cabinet typology with inclined blade cuts" width="1920" height="1152" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide" data-title="Stepped cabinet: columns of different heights, one carcass">
+        <picture><source srcset="assets/images/releases/9.0.0/stepped.webp" type="image/webp"><img src="assets/images/releases/9.0.0/stepped.jpg" alt="Cabinet Designer — Stepped cabinet: columns of different heights, one carcass" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Edge banding &amp; adjustable base">
-        <picture>
-          <source srcset="assets/images/gallery-5.webp" type="image/webp">
-          <img src="assets/images/gallery-5.png" alt="Cabinet Designer — panel edges and adjustable base detail view" width="1920" height="1152" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide" data-title="The new shoe cabinet, flaps open">
+        <picture><source srcset="assets/images/releases/9.0.0/shoes.webp" type="image/webp"><img src="assets/images/releases/9.0.0/shoes.jpg" alt="Cabinet Designer — The new shoe cabinet, flaps open" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Hardware library — joints, hinges, guides">
-        <picture>
-          <source srcset="assets/images/gallery-6.webp" type="image/webp">
-          <img src="assets/images/gallery-6.png" alt="Cabinet Designer — hardware catalog (joints, hinges, guides)" width="1182" height="672" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide is-app" data-title="The shoe cabinet on the drawing board: every flap with its basket">
+        <picture><source srcset="assets/images/releases/9.0.0/shoe_app.webp" type="image/webp"><img src="assets/images/releases/9.0.0/shoe_app.jpg" alt="Cabinet Designer — The shoe cabinet on the drawing board: every flap with its basket" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Cut list &amp; panel optimization">
-        <img src="assets/images/gallery-7.png" alt="Cabinet Designer — cut list and panel optimization" width="1920" height="1152" loading="lazy" decoding="async">
+      <div class="gallery-slide" data-title="Slanted-top cabinets: a whole wall under the roof">
+        <picture><source srcset="assets/images/releases/9.0.0/t_slanted.webp" type="image/webp"><img src="assets/images/releases/9.0.0/t_slanted.jpg" alt="Cabinet Designer — Slanted-top cabinets: a whole wall under the roof" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="Native SCM Maestro CNC export">
-        <picture>
-          <source srcset="assets/images/gallery-8.webp" type="image/webp">
-          <img src="assets/images/gallery-8.png" alt="Cabinet Designer — SCM Maestro CNC export" width="1920" height="1159" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide" data-title="A bookcase with its own light, ready to show the client">
+        <picture><source srcset="assets/images/releases/9.0.0/living.webp" type="image/webp"><img src="assets/images/releases/9.0.0/living.jpg" alt="Cabinet Designer — A bookcase with its own light, ready to show the client" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide is-doc" data-title="Quoted technical drawings: one plate per piece">
-        <picture>
-          <source srcset="assets/images/gallery-9.webp" type="image/webp">
-          <img src="assets/images/gallery-9.png" alt="Cabinet Designer — quoted technical drawing plate: dimensions, edge-banding legend and machining table" width="1920" height="1345" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide is-app" data-title="A peanut-shaped cabinet, straight from a DXF outline">
+        <picture><source srcset="assets/images/releases/9.0.0/dxf_app.webp" type="image/webp"><img src="assets/images/releases/9.0.0/dxf_app.jpg" alt="Cabinet Designer — A peanut-shaped cabinet, straight from a DXF outline" width="1920" height="1080" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide is-doc" data-title="NEW — Excel quote: panels, edges, hardware and labour">
-        <picture>
-          <source srcset="assets/images/gallery-11.webp" type="image/webp">
-          <img src="assets/images/gallery-11.png" alt="Cabinet Designer — Excel quote: the cabinet in 3/4, panels in m² per material, hardware in pieces with supplier links, labour line and total excluding VAT" width="1479" height="883" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide is-doc" data-title="Quoted drawings: one plate per board, with its machining table">
+        <picture><source srcset="assets/images/releases/9.0.0/drawing_side.webp" type="image/webp"><img src="assets/images/releases/9.0.0/drawing_side.jpg" alt="Cabinet Designer — Quoted drawings: one plate per board, with its machining table" width="1920" height="1357" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="NEW — Element numbering: every piece named on the 3D view">
-        <picture>
-          <source srcset="assets/images/gallery-10.webp" type="image/webp">
-          <img src="assets/images/gallery-10.png" alt="Cabinet Designer — element numbering: number and name of every panel drawn on the 3D view" width="1916" height="1135" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide is-doc" data-title="The quote in Excel, with real formulas">
+        <picture><source srcset="assets/images/releases/9.0.0/quote.webp" type="image/webp"><img src="assets/images/releases/9.0.0/quote.jpg" alt="Cabinet Designer — The quote in Excel, with real formulas" width="1920" height="1273" loading="lazy" decoding="async"></picture>
       </div>
-      <!-- Release images (assets/images/releases), newest first -->
-      <div class="gallery-slide" data-title="NEW — Maestro Lab theme: the colours of SCM Maestro Lab">
-        <picture>
-          <source srcset="assets/images/releases/7.5.0/Maestrolabtheme.webp" type="image/webp">
-          <img src="assets/images/releases/7.5.0/Maestrolabtheme.png" alt="Cabinet Designer — Maestro Lab theme: the colours of SCM Maestro Lab" width="1919" height="1150" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide is-app" data-title="SCM Maestro: the program of a side, as native operations">
+        <picture><source srcset="assets/images/releases/9.0.0/maestro_piece.webp" type="image/webp"><img src="assets/images/releases/9.0.0/maestro_piece.jpg" alt="Cabinet Designer — SCM Maestro: the program of a side, as native operations" width="1920" height="1152" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="gallery-slide" data-title="NEW — Dark theme">
-        <picture>
-          <source srcset="assets/images/releases/7.5.0/dark.webp" type="image/webp">
-          <img src="assets/images/releases/7.5.0/dark.png" alt="Cabinet Designer — Dark theme" width="1920" height="1152" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide" data-title="NEW — Cabinet Designer light theme">
-        <picture>
-          <source srcset="assets/images/releases/7.5.0/light.webp" type="image/webp">
-          <img src="assets/images/releases/7.5.0/light.png" alt="Cabinet Designer — Cabinet Designer light theme" width="1920" height="1152" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="NEW — Right-click menus in coloured sections">
-        <picture>
-          <source srcset="assets/images/releases/7.5.0/new_menus.webp" type="image/webp">
-          <img src="assets/images/releases/7.5.0/new_menus.png" alt="Cabinet Designer — Right-click menus in coloured sections" width="728" height="840" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="NEW — Drawers beside beams, pillars and pipes">
-        <picture>
-          <source srcset="assets/images/releases/7.5.0/drawers.webp" type="image/webp">
-          <img src="assets/images/releases/7.5.0/drawers.png" alt="Cabinet Designer — Drawers beside beams, pillars and pipes" width="1068" height="930" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="NEW — Tool too wide for the groove: pick another from the .tlgx">
-        <picture>
-          <source srcset="assets/images/releases/7.5.0/direct_control.webp" type="image/webp">
-          <img src="assets/images/releases/7.5.0/direct_control.png" alt="Cabinet Designer — Tool too wide for the groove: pick another from the .tlgx" width="470" height="578" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide" data-title="Free machining on any panel">
-        <picture>
-          <source srcset="assets/images/releases/7.0.0/free.webp" type="image/webp">
-          <img src="assets/images/releases/7.0.0/free.png" alt="Cabinet Designer — Free machining on any panel" width="1916" height="1150" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Sink unit: vertical dividers fixed to the rails">
-        <picture>
-          <source srcset="assets/images/releases/5.5.3/02_sink_vertical_dividers.webp" type="image/webp">
-          <img src="assets/images/releases/5.5.3/02_sink_vertical_dividers.png" alt="Cabinet Designer — Sink unit: vertical dividers fixed to the rails" width="827" height="877" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Dividers in contact with each other">
-        <picture>
-          <source srcset="assets/images/releases/5.5.3/03_dividers_in_contact.webp" type="image/webp">
-          <img src="assets/images/releases/5.5.3/03_dividers_in_contact.png" alt="Cabinet Designer — Dividers in contact with each other" width="852" height="958" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="3-sided handle notch">
-        <picture>
-          <source srcset="assets/images/releases/5.2.0/maniglia_3lati.webp" type="image/webp">
-          <img src="assets/images/releases/5.2.0/maniglia_3lati.png" alt="Cabinet Designer — 3-sided handle notch" width="845" height="901" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Fillers between drawers">
-        <picture>
-          <source srcset="assets/images/releases/5.2.0/traversini.webp" type="image/webp">
-          <img src="assets/images/releases/5.2.0/traversini.png" alt="Cabinet Designer — Fillers between drawers" width="583" height="768" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Beams and pillars right inside the cabinet">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/01_obstacles.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/01_obstacles.png" alt="Cabinet Designer — Beams and pillars right inside the cabinet" width="1300" height="1030" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Closing walls built around the obstacle">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/02_gap_closure.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/02_gap_closure.png" alt="Cabinet Designer — Closing walls built around the obstacle" width="1300" height="1030" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Obstacle notch milled in one go, before any drilling">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/03_cnc_notch.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/03_cnc_notch.png" alt="Cabinet Designer — Obstacle notch milled in one go, before any drilling" width="1300" height="1030" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Two fixings or none, never just one">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/04_two_fixings.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/04_two_fixings.png" alt="Cabinet Designer — Two fixings or none, never just one" width="1406" height="992" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Drawings open with 3/4 views and the hardware list">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/05_drawing_summary.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/05_drawing_summary.png" alt="Cabinet Designer — Drawings open with 3/4 views and the hardware list" width="1404" height="992" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Room drawings with the same summary page">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/06_composer_drawings.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/06_composer_drawings.png" alt="Cabinet Designer — Room drawings with the same summary page" width="1404" height="992" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Composer: CNC programs, cut list and drawings for the whole room">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/07_composer_file_menu.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/07_composer_file_menu.png" alt="Cabinet Designer — Composer: CNC programs, cut list and drawings for the whole room" width="1300" height="1030" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Filler cabinet: oblique front with its door">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/08_filler_doors.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/08_filler_doors.png" alt="Cabinet Designer — Filler cabinet: oblique front with its door" width="1300" height="1030" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Filler cabinet in a composed room">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/09_filler_composer.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/09_filler_composer.png" alt="Cabinet Designer — Filler cabinet in a composed room" width="1300" height="1030" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Composer view and photorealistic rendering, same camera">
-        <picture>
-          <source srcset="assets/images/releases/5.0.0/10_render_camera.webp" type="image/webp">
-          <img src="assets/images/releases/5.0.0/10_render_camera.png" alt="Cabinet Designer — Composer view and photorealistic rendering, same camera" width="1697" height="976" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="Corner units with backs and post">
-        <picture>
-          <source srcset="assets/images/releases/4.10.0/backs.webp" type="image/webp">
-          <img src="assets/images/releases/4.10.0/backs.png" alt="Cabinet Designer — Corner units with backs and post" width="782" height="937" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="gallery-slide is-fit" data-title="New typology: filler cabinet">
-        <picture>
-          <source srcset="assets/images/releases/4.10.0/filler.webp" type="image/webp">
-          <img src="assets/images/releases/4.10.0/filler.png" alt="Cabinet Designer — New typology: filler cabinet" width="1301" height="1031" loading="lazy" decoding="async">
-        </picture>
+      <div class="gallery-slide is-app" data-title="SCM Maestro: the boards of the peanut-shaped cabinet nested on the sheet">
+        <picture><source srcset="assets/images/releases/9.0.0/maestro_nesting.webp" type="image/webp"><img src="assets/images/releases/9.0.0/maestro_nesting.jpg" alt="Cabinet Designer — SCM Maestro: the boards of the peanut-shaped cabinet nested on the sheet" width="1920" height="1082" loading="lazy" decoding="async"></picture>
       </div>
     </div>
 
@@ -768,14 +716,38 @@
       <div class="section-header fade-section">
         <span class="section-label">What's New</span>
         <h2>The Latest Release,<br>Packed with New Tools</h2>
-        <p>Version 8.0 builds a cabinet from any convex plan you draw in CAD. Version 6.0 brought artificial intelligence into the workshop &mdash; and a price on every panel, edge and hinge.</p>
+        <p>Version 9.0 furnishes the room around your cabinets, adds six typologies and a shoe cabinet. Version 6.0 brought the AI assistant and a price on every panel, edge and hinge.</p>
       </div>
       <div class="new-grid">
-        <a href="#floor-plan" class="new-card new-card-hero fade-section">
-          <span class="new-badge">New in 8.0</span>
-          <i class="fas fa-draw-polygon new-icon"></i>
-          <h3>Cabinets from a DXF Plan</h3>
-          <p>Draw the outline seen from above, import the DXF and make each edge a side, a back or a door. Mitred sides with dowels, bores straight along the machine axes, every door type &mdash; flap, 875, fixed panel and sliding included &mdash; and native Maestro programs.</p>
+        <a href="#rendering" class="new-card new-card-hero fade-section">
+          <span class="new-badge">New in 9.0</span>
+          <i class="fas fa-image new-icon"></i>
+          <h3>Furnished Rooms</h3>
+          <p>Sixteen settings, the time of day, lights inside the cabinets and more than sixty objects around them. From the render you go straight back to the same cabinets.</p>
+        </a>
+        <a href="#typologies" class="new-card new-card-hero fade-section">
+          <span class="new-badge">New in 9.0</span>
+          <i class="fas fa-shapes new-icon"></i>
+          <h3>Six New Typologies</h3>
+          <p>Shaped sides, curved end unit, curved front, island, stepped cabinet and front-view polygon, each with cut list, drawings and CNC programs.</p>
+        </a>
+        <a href="#shoe-cabinet" class="new-card new-card-hero fade-section">
+          <span class="new-badge">New in 9.0</span>
+          <i class="fas fa-shoe-prints new-icon"></i>
+          <h3>Shoe Cabinet</h3>
+          <p>Tilting flaps with a basket in wood or a ready-made kit, more flaps in one compartment, sloping shelves.</p>
+        </a>
+        <a href="#rendering" class="new-card new-card-hero fade-section">
+          <span class="new-badge">New in 9.0</span>
+          <i class="fas fa-swatchbook new-icon"></i>
+          <h3>Change Material</h3>
+          <p>Try a finish on the whole room or on one board, compare, then regenerate the models with the one you chose.</p>
+        </a>
+        <a href="#features" class="new-card new-card-hero fade-section">
+          <span class="new-badge">New in 9.0</span>
+          <i class="fas fa-grip-lines new-icon"></i>
+          <h3>35 Handle Shapes</h3>
+          <p>Bars and knobs with your own measures and finishes, drawn in the 3D view and in the render.</p>
         </a>
         <a href="#ai-assistant" class="new-card new-card-hero new-card-ai fade-section">
           <span class="new-badge">New in 6.0</span>
@@ -789,168 +761,7 @@
           <h3>Hardware Prices &amp; Quotes</h3>
           <p>Supplier link and price on every hardware article, material (per m²) and edge band (per metre). File &gt; Export quote writes an Excel file with real formulas: panels, edges, hardware, waste and a labour line you fill in.</p>
         </div>
-        <div class="new-card new-card-hero fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-drafting-compass new-icon"></i>
-          <h3>Quoted Technical Drawings</h3>
-          <p>A PDF of technical plates, one page per piece: views, contour and angular quotas, edge-band legend and a table of every machining operation. Straight from the cut list, so the shop drawing and the saw never disagree.</p>
-        </div>
-        <div class="new-card new-card-hero fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-cut new-icon"></i>
-          <h3>Inclined Cuts, On and Off the Machine</h3>
-          <p>Bevels and tilted holes exported as native 5-axis Maestro operations — or, with no 5-axis tool declared, kept in the model, the cut list and the drawings as off-machine work.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-image new-icon"></i>
-          <h3>Photorealistic Rendering</h3>
-          <p>Produce studio-quality renders of full room compositions to present to your clients.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-shapes new-icon"></i>
-          <h3>Corner &amp; Slanted Units</h3>
-          <p>New typologies: diagonal corner cabinets and slanted-top units with real 5-axis machining.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-layer-group new-icon"></i>
-          <h3>Drawers &amp; Shelves</h3>
-          <p>Parametric drawers on Blum Tandem / Movento guides and adjustable shelves on system-32 pins.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-shoe-prints new-icon"></i>
-          <h3>Configurable Base</h3>
-          <p>Plinths, toe-kick recesses and adjustable feet from an external library, exported as native pockets.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-toolbox new-icon"></i>
-          <h3>Hardware Libraries</h3>
-          <p>A dedicated, customisable library for every kind of hardware — hinges, drawer slides, handles, joints, shelf pins, feet, sliding-door systems. Each article has its drilling pattern, preview, supplier link and price, and you can edit it by hand or through the AI assistant.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-border-style new-icon"></i>
-          <h3>Edge Banding</h3>
-          <p>Topological edge-band inference with per-edge overrides and cut-list size compensation.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-th-large new-icon"></i>
-          <h3>Cabinet Composer (Room)</h3>
-          <p>Compose whole rooms from your designed modules, with a unified cut list and per-piece CNC output.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-language new-icon"></i>
-          <h3>9 Languages, Live Switch</h3>
-          <p>Full UI in IT, EN, FR, DE, ES, PT, NL, PL and now Arabic (AR, right to left) — switch language on the fly.</p>
-        </div>
-        <div class="new-card fade-section">
-          <span class="new-badge">New</span>
-          <i class="fas fa-graduation-cap new-icon"></i>
-          <h3>Interactive Tutorial</h3>
-          <p>Guided in-app tours walk you through your first cabinet, drawers, edge banding and CNC export.</p>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== VIDEOS ===== -->
-  <section class="section videos" id="videos">
-    <div class="container">
-      <div class="section-header fade-section">
-        <span class="section-label">YouTube Channel</span>
-        <h2>Select Your Language</h2>
-        <p>Each language has its own dedicated YouTube channel — tutorials, demos, and updates. The Arabic channel is on its way.</p>
-      </div>
-      <div class="videos-grid">
-        <a href="https://www.youtube.com/@CabinetDesignerGlobal" target="_blank" class="channel-card fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">English</span>
-          <h3 class="channel-name">Cabinet Designer Global</h3>
-          <p class="channel-desc">Tutorials, demos, and updates in English</p>
-          <span class="channel-btn">Visit the channel <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://www.youtube.com/channel/UCin2xAw4--qJV4dnzofrWnQ" target="_blank" class="channel-card fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">Français</span>
-          <h3 class="channel-name">Cabinet Designer FR</h3>
-          <p class="channel-desc">Tutoriels, démos et actualités en français</p>
-          <span class="channel-btn">Visiter la chaîne <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://www.youtube.com/channel/UChARyVUMgZH-sVFc0WIAN-A" target="_blank" class="channel-card fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">Deutsch</span>
-          <h3 class="channel-name">Cabinet Designer DE</h3>
-          <p class="channel-desc">Tutorials, Demos und Neuigkeiten auf Deutsch</p>
-          <span class="channel-btn">Kanal besuchen <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://www.youtube.com/@CabinetDesignerItalia" target="_blank" class="channel-card fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">Italiano</span>
-          <h3 class="channel-name">Cabinet Designer Italia</h3>
-          <p class="channel-desc">Official Italian channel</p>
-          <span class="channel-btn">Visita il canale <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://www.youtube.com/channel/UCs_x0CgiKAz58jH5S18_CAg" target="_blank" class="channel-card fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">Español</span>
-          <h3 class="channel-name">Cabinet Designer ES</h3>
-          <p class="channel-desc">Tutoriales, demostraciones y novedades en español</p>
-          <span class="channel-btn">Visitar el canal <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://www.youtube.com/channel/UCt6jRcU0adZghj4YMSMSaYg" target="_blank" class="channel-card fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">Português</span>
-          <h3 class="channel-name">Cabinet Designer PT</h3>
-          <p class="channel-desc">Tutoriais, demonstrações e novidades em português</p>
-          <span class="channel-btn">Visitar o canal <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://www.youtube.com/channel/UCF939Mr58tz22EE8pewm6pg" target="_blank" class="channel-card fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">Nederlands</span>
-          <h3 class="channel-name">Cabinet Designer NL</h3>
-          <p class="channel-desc">Tutorials, demo's en nieuws in het Nederlands</p>
-          <span class="channel-btn">Kanaal bezoeken <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://www.youtube.com/channel/UCjhZtbmSi3B63v4cT_9r4_A" target="_blank" class="channel-card fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">Polski</span>
-          <h3 class="channel-name">Cabinet Designer PL</h3>
-          <p class="channel-desc">Poradniki, pokazy i nowości po polsku</p>
-          <span class="channel-btn">Odwiedź kanał <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <div class="channel-card channel-soon fade-section">
-          <div class="channel-icon">
-            <i class="fab fa-youtube"></i>
-          </div>
-          <span class="channel-lang">العربية</span>
-          <h3 class="channel-name">Cabinet Designer AR</h3>
-          <p class="channel-desc" dir="rtl" lang="ar">الواجهة ودليل المستخدم متاحان الآن بالعربية — القناة قريبًا</p>
-          <span class="channel-btn">Coming soon</span>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -976,7 +787,7 @@
             <li><i class="fas fa-exclamation-triangle"></i> Quoted technical drawings (limited to 5 PDFs)</li>
             <li><i class="fas fa-exclamation-triangle"></i> Excel quotes (limited to 5)</li>
             <li><i class="fas fa-exclamation-triangle"></i> Photorealistic Rendering (DEMO watermark)</li>
-            <li><i class="fas fa-check"></i> Cabinet Typologies (corner &amp; slanted)</li>
+            <li><i class="fas fa-check"></i> All 12 cabinet typologies &amp; the shoe cabinet</li>
             <li><i class="fas fa-check"></i> Complete Library &amp; Hardware</li>
             <li><i class="fas fa-check"></i> Drawers &amp; Adjustable Shelves</li>
             <li><i class="fas fa-check"></i> Configurable Base &amp; Door Handles</li>
@@ -997,7 +808,7 @@
             <li><i class="fas fa-check"></i> Excel quotes (unlimited)</li>
             <li><i class="fas fa-check"></i> SCM Maestro Export (unlimited)</li>
             <li><i class="fas fa-check"></i> Photorealistic Rendering</li>
-            <li><i class="fas fa-check"></i> Cabinet Typologies (corner &amp; slanted)</li>
+            <li><i class="fas fa-check"></i> All 12 cabinet typologies &amp; the shoe cabinet</li>
             <li><i class="fas fa-check"></i> Complete Library &amp; Hardware</li>
             <li><i class="fas fa-check"></i> Drawers &amp; Adjustable Shelves</li>
             <li><i class="fas fa-check"></i> Configurable Base &amp; Door Handles</li>
@@ -1019,8 +830,16 @@
       </div>
       <div class="faq-list">
         <details class="faq-item fade-section">
+          <summary>Can I render a kitchen with hob, sink and oven?<i class="fas fa-plus"></i></summary>
+          <p>Yes, in the Composer, which is part of the program. Prepare environment gives you sixteen settings, the time of day, floors and walls, and more than sixty objects: sinks, hobs, hoods, ovens, pots, books, shoes. They take their measures from your cabinets and only exist in the picture: cut list, quote and CNC programs do not change.</p>
+        </details>
+        <details class="faq-item fade-section">
+          <summary>Can I design a shoe cabinet?<i class="fas fa-plus"></i></summary>
+          <p>Yes. Add a tilting shoe rack to a compartment and choose how many flaps you want: the basket can be cut from your own boards, on one or two tiers, or be a ready-made plastic frame from the Hardware Library. The room it needs while turning is checked against the real boards. Fixed sloping shelves are available too.</p>
+        </details>
+        <details class="faq-item fade-section">
           <summary>Can I design cabinets that are not rectangular?<i class="fas fa-plus"></i></summary>
-          <p>Yes. Draw the outline of the cabinet seen from above in any CAD program as one closed polyline in millimetres, straight segments only, with no inward corner, and import it with File › Import DXF plan…. Every edge becomes a side, a back or a door: sides are mitred at half the angle with dowels across the cut, bottom and top bore straight along X or Y, and doors can be hinged, flap, double, with a fixed panel or sliding. Inclined cuts and holes need a 5-axis machine, as with corner units.</p>
+          <p>Yes. Twelve typologies cover corners, slanted tops, curved sides and fronts, islands, stepped cabinets and polygons seen from the front. For any other shape, draw the outline seen from above in your CAD program as one closed line in millimetres and choose DXF cabinet: the program asks for the drawing and every edge becomes a side, a back or a door. Inward corners are allowed and curves become short straight sides. Inclined cuts and holes need a 5-axis machine, as with corner units.</p>
         </details>
         <details class="faq-item fade-section">
           <summary>Which AI can I use with Cabinet Designer?<i class="fas fa-plus"></i></summary>
@@ -1040,7 +859,7 @@
         </details>
         <details class="faq-item fade-section">
           <summary>What does Cabinet Designer include?<i class="fas fa-plus"></i></summary>
-          <p>A complete design-to-machine chain, not a drawing tool: parametric carcasses, corner and slanted-top typologies, the hardware and material libraries, edge-banding technology with blank compensation, cut lists, quoted PDF drawings, Excel quotes, photorealistic rendering and native SCM Maestro programs (XCS/PGMX) — including 5-axis operations and the F6 bottom-face split. It covers both Cabinet Designer and the room Composer, in nine languages.</p>
+          <p>A complete design-to-machine chain, not a drawing tool: parametric carcasses in twelve typologies, a shoe cabinet, the hardware and material libraries, edge-banding technology with blank compensation, cut lists, quoted PDF drawings, Excel quotes, photorealistic rendering and native SCM Maestro programs (XCS/PGMX) — including 5-axis operations and the F6 bottom-face split. It covers both Cabinet Designer and the room Composer, in nine languages.</p>
         </details>
         <details class="faq-item fade-section">
           <summary>What are the system requirements?<i class="fas fa-plus"></i></summary>
@@ -1048,7 +867,7 @@
         </details>
         <details class="faq-item fade-section">
           <summary>In which languages is the software available?<i class="fas fa-plus"></i></summary>
-          <p>Nine, switchable live inside the app: Italian, English, French, German, Spanish, Portuguese, Dutch, Polish and Arabic — with Arabic both apps are laid out from right to left, user manual included. Every language except Arabic also has its own dedicated YouTube channel; the Arabic one is coming.</p>
+          <p>Nine, switchable live inside the app: Italian, English, French, German, Spanish, Portuguese, Dutch, Polish and Arabic — with Arabic both apps are laid out from right to left, user manual included.</p>
         </details>
       </div>
     </div>
@@ -1071,7 +890,7 @@
         <div class="value-item">
           <i class="fas fa-drafting-compass"></i>
           <h4>Geometry other tools decline</h4>
-          <p>Diagonal and 90° corner units, slanted tops with true 5-axis operations, non-orthogonal rooms, per-element materials and thicknesses — parametric, not hand-drawn exceptions.</p>
+          <p>Curved fronts and sides, stepped and polygonal cabinets, corner units, slanted tops with true 5-axis operations, non-orthogonal rooms, per-element materials and thicknesses — parametric, not hand-drawn exceptions.</p>
         </div>
         <div class="value-item">
           <i class="fas fa-project-diagram"></i>
@@ -1313,7 +1132,6 @@
           <!-- TODO: point Documentation & FAQ to real pages once they exist (currently fall back to Contact) -->
           <li><a href="#contact">Documentation</a></li>
           <li><a href="#contact">FAQ</a></li>
-          <li><a href="https://www.youtube.com/@CabinetDesignerGlobal" target="_blank" rel="noopener">Video Tutorials</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -1333,6 +1151,7 @@
   </footer>
 
   <script src="js/script.js"></script>
+  <script type="module" src="js/three/boot.js"></script>
   <script src="js/newsletter.js"></script>
 </body>
 </html>

@@ -1,0 +1,184 @@
+/* Sections of the 9.0 page: rendering, typologies, shoe cabinet, workflow. */
+.render9 .container, .typo9 .container, .shoe9 .container, .cycle9 .container { max-width: 1440px; }
+.render9 img, .typo9 img, .shoe9 img, .cycle9 img { display: block; width: 100%; height: auto; }
+.render9 figure, .typo9 figure, .shoe9 figure { margin: 0; }
+
+/* the menu on one line */
+.nav-container { max-width: 1440px; }
+.nav-logo, .nav-link { white-space: nowrap; }
+.nav-logo { margin-right: 28px; }
+@media (min-width: 1181px) { .nav-links { gap: clamp(12px, 1.5vw, 26px); } }
+@media (min-width: 769px) and (max-width: 1180px) {
+  .nav-links { gap: 14px; } .nav-link { font-size: .82rem; } .nav-new { display: none; }
+  .nav-links li:nth-child(3), .nav-links li:nth-child(5), .nav-links li:nth-child(10), .nav-links li:nth-child(11) { display: none; }
+}
+
+@media (min-width: 769px) and (max-width: 920px) { .nav-links li:nth-child(6), .nav-links li:nth-child(7) { display: none; } }
+@media (min-width: 1181px) and (max-width: 1480px) {
+  .nav-links { gap: clamp(10px, 1.15vw, 17px); } .nav-link { font-size: .84rem; } .nav-new { display: none; } .nav-logo { margin-right: 18px; }
+}
+
+/* before / after */
+.compare-shot { --cut: 50%; position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 16 / 9; }
+.compare-shot img { width: 100%; height: 100%; object-fit: cover; }
+.compare-shot picture { position: absolute; inset: 0; display: block; }
+.compare-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+.compare-shot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; z-index: 3; }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: #fff; z-index: 2; pointer-events: none; }
+.compare-line i { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--text-dark); display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+.compare-shot input:focus-visible ~ .compare-line i { outline: 3px solid var(--accent); outline-offset: 3px; }
+.compare-tag { position: absolute; bottom: 18px; z-index: 2; padding: 7px 14px; border-radius: 999px; background: rgba(26, 20, 16, .78); color: var(--text-light); font-size: .85rem; font-weight: 600; pointer-events: none; }
+.compare-tag-l { left: 18px; } .compare-tag-r { right: 18px; }
+.render9-note { max-width: 820px; margin: 26px auto 44px; text-align: center; color: var(--text-muted); }
+.render9-note strong { color: var(--text-light); }
+.render9-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.render9-pair img { border-radius: 14px; }
+.render9-pair figcaption { margin-top: 12px; color: var(--text-muted); font-size: .95rem; }
+.render9-facts { list-style: none; margin: 48px 0 0; padding: 28px 0 0; border-top: 1px solid var(--bg-surface); display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; color: var(--text-muted); }
+.render9-facts strong { display: block; font-size: 1.9rem; line-height: 1.2; color: var(--accent); }
+
+/* 3D boxes */
+.cab3d { position: relative; overflow: hidden; border-radius: 18px; background: radial-gradient(circle at 50% 38%, #a08a76 0%, #5d4d40 50%, #2f251e 100%); }
+.cab3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; opacity: 0; transition: opacity .5s; }
+.cab3d-canvas:active { cursor: grabbing; }
+.cab3d.is-live .cab3d-canvas { opacity: 1; }
+.cab3d-hint { position: absolute; left: 16px; bottom: 14px; z-index: 2; font-size: .82rem; color: var(--wood-pale); pointer-events: none; }
+.cab3d-btn { position: absolute; right: 14px; bottom: 12px; z-index: 2; padding: 9px 16px; font-size: .88rem; }
+.cab3d-btn[hidden] { display: none; }
+.cab3d .cab3d-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+.cab3d.is-live .cab3d-still { opacity: 0; }
+
+/* typologies */
+.typo-view { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; }
+.typo-photo { position: relative; border-radius: 18px; overflow: hidden; }
+.typo9 .typo-photo img { height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
+.typo-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 28px 24px; background: linear-gradient(transparent, rgba(20, 14, 10, .88)); }
+.typo-photo h3 { margin: 0 0 6px; font-size: 1.6rem; color: #fff; }
+.typo-photo p { margin: 0; max-width: 60ch; color: #eadfd2; min-height: 3.2em; }
+.typo-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 20px; }
+.typo-pick { position: relative; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: var(--bg-card); color: var(--text-muted); font: 600 .86rem/1.25 inherit; font-family: inherit; text-align: left; cursor: pointer; transition: border-color var(--transition), color var(--transition); }
+.typo9 .typo-pick img { aspect-ratio: 16 / 9; object-fit: cover; }
+.typo-pick span { display: block; padding: 10px 12px 12px; }
+.typo-pick em { position: absolute; top: 8px; right: 8px; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: #fff; font-style: normal; font-size: .7rem; font-weight: 700; }
+.typo-pick:hover, .typo-pick[aria-pressed="true"] { border-color: var(--accent); color: var(--text-light); }
+.typo-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.no-3d .typo-view { grid-template-columns: 1fr; }
+.no-3d #typo3d, .no-3d #shoe3d, #typo3d.is-still, #shoe3d.is-still { display: none; }
+
+/* shoe cabinet */
+.shoe-view { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; }
+.shoe-photo { border-radius: 18px; overflow: hidden; }
+.shoe9 .shoe-photo img { height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
+.no-3d .shoe-view { grid-template-columns: 1fr; }
+.shoe-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
+.shoe-facts i { color: var(--accent); font-size: 1.3rem; }
+.shoe-facts h3 { margin: 12px 0 6px; font-size: 1.08rem; }
+.shoe-facts p { margin: 0; color: var(--text-muted); font-size: .95rem; }
+
+/* workflow */
+.cycle-view { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
+.cycle-stage { position: sticky; top: 92px; height: calc(100vh - 120px); min-height: 420px; }
+.cycle-steps { list-style: none; margin: 0; padding: 0; }
+.cycle-step { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; opacity: .4; transition: opacity .4s; }
+.cycle-step.is-now, .no-3d .cycle-step { opacity: 1; }
+.cycle-num { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 14px; }
+.cycle-step h3 { margin: 0 0 8px; font-size: 1.7rem; }
+.cycle-step p { margin: 0; color: var(--text-muted); }
+.cycle-shot { display: block; margin-top: 20px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.cycle-file { align-self: flex-start; margin-top: 14px; font-weight: 600; }
+.cycle-file i { margin-right: 6px; } .cycle-file small { color: var(--text-muted); font-weight: 400; }
+.no-3d .cycle-step { min-height: 0; padding: 28px 0; }
+
+/* carousel: pictures of the program are shown whole */
+.gallery-slide.is-app img { object-fit: contain; background: #14100d; }
+
+@media (max-width: 1000px) {
+  .typo-view, .shoe-view, .render9-pair { grid-template-columns: 1fr; }
+  #typo3d, #shoe3d { height: 420px; }
+  .typo-grid { grid-template-columns: repeat(3, 1fr); }
+  .render9-facts, .shoe-facts { grid-template-columns: 1fr 1fr; }
+  .cycle-view { grid-template-columns: 1fr; gap: 0; }
+  .cycle-stage { top: 64px; height: 44vh; min-height: 260px; z-index: 2; }
+  .cycle-step { min-height: 78vh; justify-content: flex-start; padding-top: 28px; }
+}
+@media (max-width: 560px) {
+  .typo-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .typo-photo figcaption { position: static; background: var(--bg-card); padding: 18px; }
+  .compare-tag { bottom: 10px; font-size: .72rem; padding: 5px 10px; }
+  .compare-tag-l { left: 10px; } .compare-tag-r { right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cycle-step, .cab3d-canvas { transition: none; }
+}
+
+/* carousel on a phone: the picture whole, the words under it */
+@media (max-width: 768px) {
+  .gallery { min-height: 0; padding: 78px 0 0; }
+  .gallery .gallery-slideshow { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .gallery .gallery-slide img, .gallery .gallery-slide.is-doc img { object-fit: contain; object-position: center; padding: 0; }
+  .gallery .gallery-arrow { top: calc(78px + 28.1vw); }
+  .gallery .gallery-caption, .gallery.is-doc-active .gallery-caption { position: static; background: none; padding: 26px 24px 52px; }
+}
+
+/* the DXF window shows a full 16:9 capture */
+.plan-shot img { aspect-ratio: 16 / 9; }
+
+/* a capture of a program stands between the menu and the caption, whole */
+@media (min-width: 769px) {
+  .gallery .gallery-slide.is-app img { box-sizing: border-box; padding: 58px 0 178px; }
+}
+
+/* =============================================================
+   HERO: the technical view turns into the photograph, which stays.
+   ::before is the photograph, ::after the drawing wiped off it.
+   Seconds from .hero-ready: drawing 0, wipe 1.6 to 4.2, words 7.2
+   (three seconds after the photograph is complete).
+   ============================================================= */
+.hero { background: #1a1410; }
+.hero::before, .hero::after {
+  background-size: cover; background-repeat: no-repeat; background-position: 50% 0;
+}
+.hero::before { background-image: url('../assets/images/releases/9.0.0/hero_after.webp'); }
+.hero::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url('../assets/images/releases/9.0.0/hero_before.webp');
+  opacity: 0; transition: opacity 0.9s ease;
+  -webkit-mask: linear-gradient(100deg, transparent 45%, #000 55%) 100% 0 / 300% 100% no-repeat;
+  mask: linear-gradient(100deg, transparent 45%, #000 55%) 100% 0 / 300% 100% no-repeat;
+}
+.hero.hero-ready::after { opacity: 1; animation: heroWipe 2.6s 1.6s ease-in-out both; }
+@keyframes heroWipe {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+.hero.hero-ready .hero-content { animation-delay: 7.2s; }
+.hero.hero-ready .hero-scroll { animation: heroScrollIn 0.8s 7.2s both, scrollBob 2s 8s ease-in-out infinite; }
+@keyframes heroScrollIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* light pictures: the menu keeps a dark ground and the words a darker glass */
+.hero-overlay {
+  background: linear-gradient(rgba(26, 20, 16, 0.86), rgba(26, 20, 16, 0.6) 56px, transparent 128px);
+}
+.navbar:not(.scrolled) .nav-link { color: rgba(255, 255, 255, 0.86); }
+.hero-content { background: rgba(26, 20, 16, 0.66); }
+
+/* the words stand on the sky, the cabinets stay in view */
+@media (min-width: 1181px) {
+  .hero-content {
+    box-sizing: border-box; width: clamp(470px, 38vw, 620px); max-width: none;
+    margin: 0 clamp(28px, 4vw, 90px) 0 auto; padding: 30px 34px;
+  }
+  .hero .hero-title { font-size: clamp(2.5rem, 3.3vw, 3.6rem); margin-bottom: 14px; }
+  .hero .hero-subtitle { font-size: 1.05rem; line-height: 1.65; margin-bottom: 24px; }
+}
+@media (max-width: 768px) {
+  .hero::before, .hero::after { background-position: 6% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::after { display: none; }
+}
+/* on a white drawing the soft lights read as stains */
+.hero-orbs { display: none; }
+@media (min-width: 1181px) {
+  .hero { min-height: max(100vh, 58vw); }   /* down to the bowl on the table */
+}

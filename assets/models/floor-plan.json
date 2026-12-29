@@ -1,0 +1,1 @@
+{"size":[1.1856,0.72,0.7049],"hosts":{"Door_d2_handle":"Door_d2","d2_hinge0_cup0":"Door_d2","d2_hinge0_plate":"Side_28","d2_hinge1_cup0":"Door_d2","d2_hinge1_plate":"Side_28"},"motions":[{"panel":"Door_d2","group":"d2","kind":"turn","axis":[0,1,0],"pivot":[0.03658,0.36,-0.27254],"sign":-1.0,"deg":88}]}

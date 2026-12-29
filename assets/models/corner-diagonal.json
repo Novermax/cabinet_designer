@@ -1,0 +1,1 @@
+{"size":[0.95,2.05,0.95],"hosts":{"d4_hinge0_cup0":"Door_d4","d4_hinge0_plate":"ReturnFront","d4_hinge1_cup0":"Door_d4","d4_hinge1_plate":"ReturnFront","d4_hinge2_cup0":"Door_d4","d4_hinge2_plate":"ReturnFront"},"motions":[{"panel":"Door_d4","group":"d4","kind":"turn","axis":[0,1,0],"pivot":[0.39485,0.517,-0.00739],"sign":-1.0,"deg":88}]}
