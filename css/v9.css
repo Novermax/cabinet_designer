@@ -171,8 +171,20 @@
   .hero .hero-title { font-size: clamp(2.5rem, 3.3vw, 3.6rem); margin-bottom: 14px; }
   .hero .hero-subtitle { font-size: 1.05rem; line-height: 1.65; margin-bottom: 24px; }
 }
+/* on a phone the picture is a band under the menu, both cabinets in it, and
+   the words stand below: they cover nothing, so they do not wait for it */
 @media (max-width: 768px) {
-  .hero::before, .hero::after { background-position: 6% 0; }
+  .hero { --band: 80vw; padding-top: calc(66px + var(--band)); align-items: flex-start; }
+  .hero::before, .hero::after {
+    inset: 66px 0 auto; height: var(--band); background-position: 0 0;
+  }
+  .hero-overlay { background: none; }
+  .hero-content {
+    background: none; border: 0; border-radius: 0; box-shadow: none; padding: 28px 24px 56px;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .hero.hero-ready .hero-content { animation-delay: 0.4s; }
+  .hero.hero-ready .hero-scroll { animation-delay: 0.4s, 1.2s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero::after { display: none; }
