@@ -1588,7 +1588,7 @@ function addColleagues_(sh, emails, issue) {
     try {
       sendIssue_(f.email, issue, SITE_URL + '/news.html#n-' + issue.id, '',
                  WEBAPP_URL + '?nl=unsubscribe&t=' + encodeURIComponent(f.token), COLLEAGUE);
-      sh.getRange(findRow_(sh, 3, f.token), 6).setValue(' ' + issue.id + ' ');
+      sh.getRange(findRow_(sh, 3, f.token), 6).setValue(receivedText_([issue.id]));
       report.sent++;
     } catch (err) {
       report.unsent.push(f.email);
@@ -1753,7 +1753,6 @@ function sendPending_() {
     issues.sort(function (a, b) { return a.id - b.id; });
     issues.forEach(function (issue) {
       var since = parseInt(props.getProperty('NL_START_' + issue.id), 10) || Date.now();
-      var tag = ' ' + issue.id + ' ';
       var link = issue.publish ? SITE_URL + '/news.html#n-' + issue.id : '';
       var rows = subs.getLastRow() < 2 ? [] :
         subs.getRange(2, 1, subs.getLastRow() - 1, SUBS_HEADER.length).getValues();
@@ -1762,13 +1761,13 @@ function sendPending_() {
         var confirmed = r[4] instanceof Date ? r[4].getTime() : 0;
         if (r[1] !== 'confirmed' || confirmed > since) return;
         var received = received_(r[5]);
-        if (received.indexOf(tag) >= 0) return;
+        if (received.indexOf(issue.id) >= 0) return;
         todo++;
         if (MailApp.getRemainingDailyQuota() <= MAIL_RESERVE ||
             Date.now() - started > 5 * 60 * 1000) return;
         var unsub = WEBAPP_URL + '?nl=unsubscribe&t=' + encodeURIComponent(r[2]);
         sendIssue_(String(r[0]), issue, link, '', unsub, r[7]);
-        subs.getRange(i + 2, 6).setValue(received + issue.id + ' ');
+        subs.getRange(i + 2, 6).setValue(receivedText_(received.concat(issue.id)));
         sent++;
       });
       var remaining = todo - sent;
@@ -1788,10 +1787,16 @@ function sendPending_() {
   }
 }
 
-/** Column Received as " 3 7 ": the sheet reads a lone " 7 " as the number 7. */
+/** Column Received, "#2 #6 #7", as the list of the news Ids. Without the "#"
+ *  the sheet glued them into one number (2, 6 and 7 read 267): in the cells
+ *  written that way every digit is an Id, there were fewer than ten. */
 function received_(v) {
-  v = String(v == null ? '' : v).trim();
-  return v ? ' ' + v + ' ' : ' ';
+  v = String(v == null ? '' : v);
+  return (v.match(v.indexOf('#') >= 0 ? /\d+/g : /\d/g) || []).map(Number);
+}
+
+function receivedText_(ids) {
+  return ids.map(function (id) { return '#' + id; }).join(' ');
 }
 
 function sendIssue_(to, issue, link, prefix, unsubscribe, source) {
