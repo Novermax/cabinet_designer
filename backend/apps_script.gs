@@ -1095,6 +1095,10 @@ function textOut_(s) { return ContentService.createTextOutput(s); }
  * addresses receive the news. Every email carries an unsubscribe link, and
  * unsubscribing DELETES the row. Pending addresses never confirmed are
  * deleted after 30 days. Nothing else about a subscriber is stored.
+ * Colleagues can be added by hand: paste their addresses in column A, under
+ * the last row, and choose Newsletter -> "Aggiungi i colleghi incollati".
+ * Their emails say that a colleague added them; whoever leaves is never added
+ * again this way (only a short hash of the address is kept to know it).
  *
  * SETUP (once): paste this file, run newsSetup() from the editor (authorise
  * when asked), then Deploy -> Manage deployments -> edit the EXISTING one ->
@@ -1114,6 +1118,8 @@ var CONFIRMS_PER_DAY = 30;    // confirmation emails a day (a bot cannot eat the
 var PENDING_DAYS = 30;        // unconfirmed addresses are deleted after this
 var NEWS_CACHE_KEY = 'news_json_v1';
 var NEWS_CACHE_SECONDS = 600;
+var COLLEAGUE = 'colleague';  // Source of the addresses added by hand
+var ADDED_KEY = 'NL_ADDED';   // short hashes of every address ever added by hand
 var AUTO_DELAY_MIN = 15;      // minutes without changes before a published row is emailed
 var AUTO_SKIP_KEY = 'NL_AUTO_SKIP';   // ids already published when the automatic sending
                                       // was turned on; the property missing = off
@@ -1126,6 +1132,7 @@ function onOpen() {
     .addItem('Invia una prova a me (riga selezionata)', 'newsletterSendTest')
     .addItem('Invia ora le novità spuntate', 'newsletterSendNow')
     .addItem('Invio automatico: attiva / disattiva', 'newsletterAutoToggle')
+    .addItem('Aggiungi i colleghi incollati (scheda Subscribers)', 'newsletterAddColleagues')
     .addSeparator()
     .addItem('Aggiorna subito la bacheca del sito', 'newsRefresh')
     .addItem('Stato iscritti e invii', 'newsletterStatus')
@@ -1471,6 +1478,125 @@ function confirmedCount_(sh) {
            .filter(function (r) { return r[0] === 'confirmed'; }).length;
 }
 
+/* -- colleagues added by hand ----------------------------------------------- */
+
+/** Menu: the addresses pasted in column A of Subscribers (rows with no Status;
+ *  one per row, or many in a cell as copied from Outlook) become confirmed
+ *  subscribers and, if asked, get the latest news already sent. Someone added
+ *  before and no longer in the sheet has left: skipped and named. */
+function newsletterAddColleagues() {
+  var ui = SpreadsheetApp.getUi();
+  var sh = sheet_(SUBS_SHEET, SUBS_HEADER);
+  var pasted = pastedAddresses_(sh);
+  if (pasted.bad.length) {
+    ui.alert('Non ho aggiunto nessuno. Correggi prima questi indirizzi nella colonna A:\n\n' +
+             pasted.bad.join('\n'));
+    return;
+  }
+  if (!pasted.emails.length) {
+    ui.alert('Incolla gli indirizzi nella colonna A della scheda Subscribers, sotto ' +
+             'l\'ultima riga, lasciando vuote le altre colonne. Poi scegli di nuovo questa voce.');
+    return;
+  }
+  var latest = newsRows_().filter(function (n) {
+    return n.publish && /^Inviata/.test(n.emailed);
+  }).sort(function (a, b) { return b.id - a.id; })[0];
+  var ask = 'Aggiungere ' + pasted.emails.length + ' colleghi alla newsletter?\n\n' +
+            pasted.emails.join('\n') + '\n\n';
+  var answer = latest
+    ? ui.alert('Aggiungi colleghi', ask + 'SÌ = aggiungi e manda subito anche l\'ultima novità ' +
+               'già inviata, «' + latest.title + '»\nNO = aggiungi soltanto: riceveranno le ' +
+               'prossime\nANNULLA = non fare niente', ui.ButtonSet.YES_NO_CANCEL)
+    : ui.alert('Aggiungi colleghi', ask + 'Riceveranno le prossime novità.',
+               ui.ButtonSet.OK_CANCEL);
+  var send = !!latest && answer === ui.Button.YES;
+  if (!send && answer !== ui.Button.NO && answer !== ui.Button.OK) return;
+
+  var report;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    report = addColleagues_(sh, pasted.emails, send ? latest : null);
+  } finally {
+    lock.releaseLock();
+  }
+  ui.alert('Aggiunti: ' + report.added.length +
+    (send ? '\n«' + latest.title + '» inviata a: ' + report.sent : '') +
+    (report.already.length ? '\n\nGià iscritti:\n' + report.already.join('\n') : '') +
+    (report.gone.length ? '\n\nNon riaggiunti perché si sono disiscritti (possono iscriversi ' +
+                          'da soli dal sito):\n' + report.gone.join('\n') : '') +
+    (report.unsent.length ? '\n\nAggiunti, ma l\'ultima novità non è partita (limite ' +
+       'giornaliero di Gmail o errore); riceveranno le prossime:\n' +
+       report.unsent.join('\n') : ''));
+}
+
+/** The rows of column A without a Status: {rows, emails, bad}. */
+function pastedAddresses_(sh) {
+  var out = { rows: [], emails: [], bad: [] };
+  if (sh.getLastRow() < 2) return out;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(function (r, i) {
+    var text = String(r[0]).trim();
+    if (!text || String(r[1]).trim()) return;
+    out.rows.push(i + 2);
+    // "Mario Rossi <mario@x.com>; ..." -> only the words with an @
+    var words = text.split(/[\s,;<>"']+/).filter(function (w) { return w.indexOf('@') >= 0; });
+    if (!words.length) out.bad.push(text);
+    words.forEach(function (w) {
+      var email = normalEmail_(w);
+      if (!email) out.bad.push(w);
+      else if (out.emails.indexOf(email) < 0) out.emails.push(email);
+    });
+  });
+  return out;
+}
+
+function addColleagues_(sh, emails, issue) {
+  var props = PropertiesService.getScriptProperties();
+  var known = JSON.parse(props.getProperty(ADDED_KEY) || '[]');
+  var report = { added: [], already: [], gone: [], unsent: [], sent: 0 };
+  var raw = pastedAddresses_(sh).rows;   // read again: the sheet may have moved meanwhile
+  var status = {};
+  sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(function (r, i) {
+    if (String(r[1]).trim()) status[String(r[0]).trim().toLowerCase()] = { row: i + 2, is: r[1] };
+  });
+  var now = new Date();
+  var fresh = [];
+  emails.forEach(function (email) {
+    var old = status[email];
+    var hash = Utilities.base64Encode(Utilities.computeDigest(
+      Utilities.DigestAlgorithm.SHA_256, email, Utilities.Charset.UTF_8)).slice(0, 12);
+    if (old && old.is === 'confirmed') { report.already.push(email); return; }
+    if (!old && known.indexOf(hash) >= 0) { report.gone.push(email); return; }
+    if (known.indexOf(hash) < 0) known.push(hash);
+    var token = Utilities.getUuid();
+    if (old) {          // asked from the site and never confirmed
+      sh.getRange(old.row, 2, 1, 2).setValues([['confirmed', token]]);
+      sh.getRange(old.row, 5).setValue(now);
+      sh.getRange(old.row, 8).setValue(COLLEAGUE);
+    } else {
+      sh.appendRow([cell_(email), 'confirmed', token, now, now, ' ', '', COLLEAGUE]);
+    }
+    report.added.push(email);
+    fresh.push({ email: email, token: token });
+  });
+  props.setProperty(ADDED_KEY, JSON.stringify(known));
+  for (var i = raw.length - 1; i >= 0; i--) sh.deleteRow(raw[i]);
+  SpreadsheetApp.flush();
+
+  if (issue) fresh.forEach(function (f) {
+    if (MailApp.getRemainingDailyQuota() <= MAIL_RESERVE) { report.unsent.push(f.email); return; }
+    try {
+      sendIssue_(f.email, issue, SITE_URL + '/news.html#n-' + issue.id, '',
+                 WEBAPP_URL + '?nl=unsubscribe&t=' + encodeURIComponent(f.token), COLLEAGUE);
+      sh.getRange(findRow_(sh, 3, f.token), 6).setValue(' ' + issue.id + ' ');
+      report.sent++;
+    } catch (err) {
+      report.unsent.push(f.email);
+    }
+  });
+  return report;
+}
+
 /* -- sending ---------------------------------------------------------------- */
 
 function newsletterSendTest() {
@@ -1635,13 +1761,13 @@ function sendPending_() {
       rows.forEach(function (r, i) {
         var confirmed = r[4] instanceof Date ? r[4].getTime() : 0;
         if (r[1] !== 'confirmed' || confirmed > since) return;
-        var received = String(r[5] || ' ');
+        var received = received_(r[5]);
         if (received.indexOf(tag) >= 0) return;
         todo++;
         if (MailApp.getRemainingDailyQuota() <= MAIL_RESERVE ||
             Date.now() - started > 5 * 60 * 1000) return;
         var unsub = WEBAPP_URL + '?nl=unsubscribe&t=' + encodeURIComponent(r[2]);
-        sendIssue_(String(r[0]), issue, link, '', unsub);
+        sendIssue_(String(r[0]), issue, link, '', unsub, r[7]);
         subs.getRange(i + 2, 6).setValue(received + issue.id + ' ');
         sent++;
       });
@@ -1662,7 +1788,13 @@ function sendPending_() {
   }
 }
 
-function sendIssue_(to, issue, link, prefix, unsubscribe) {
+/** Column Received as " 3 7 ": the sheet reads a lone " 7 " as the number 7. */
+function received_(v) {
+  v = String(v == null ? '' : v).trim();
+  return v ? ' ' + v + ' ' : ' ';
+}
+
+function sendIssue_(to, issue, link, prefix, unsubscribe, source) {
   var inner = '<h1 style="font-size:22px;margin:0 0 6px">' + esc_(issue.title) + '</h1>' +
     (issue.date ? '<div style="color:#7a6a5c;font-size:13px;margin-bottom:16px">' +
                   issue.date + '</div>' : '') +
@@ -1672,7 +1804,11 @@ function sendIssue_(to, issue, link, prefix, unsubscribe) {
     renderText_(issue.text).replace(/<a /g, '<a style="color:#D4763A" ') +
     (link ? '<p style="margin-top:24px"><a href="' + link + '" style="color:#D4763A">' +
             'Read it on the website &rarr;</a></p>' : '');
-  var footer = 'You receive this email because you subscribed to Cabinet Designer news on ' +
+  var why = source === COLLEAGUE
+    ? 'You receive this email because a colleague who develops Cabinet Designer added your ' +
+      'address to the news of '
+    : 'You receive this email because you subscribed to Cabinet Designer news on ';
+  var footer = why +
     '<a href="' + SITE_URL + '" style="color:#7a6a5c">cabinetdesigner.uk</a>.' +
     (unsubscribe ? ' <a href="' + unsubscribe + '" style="color:#7a6a5c">Unsubscribe</a>' : '');
   MailApp.sendEmail({
@@ -1680,6 +1816,7 @@ function sendIssue_(to, issue, link, prefix, unsubscribe) {
     subject: (prefix || '') + issue.title,
     body: issue.title + '\n\n' + issue.text +
           (issue.video ? '\n\nWatch the video: ' + issue.video : '') + (link ? '\n\nRead it on the website: ' + link : '') +
+          (source === COLLEAGUE ? '\n\n' + why + 'cabinetdesigner.uk.' : '') +
           (unsubscribe ? '\n\nUnsubscribe: ' + unsubscribe : ''),
     htmlBody: mailHtml_(inner, footer)
   });
@@ -1724,7 +1861,7 @@ function newsletterDaily() {
   var limit = Date.now() - PENDING_DAYS * 24 * 3600 * 1000;
   for (var i = rows.length - 1; i >= 0; i--) {
     var r = rows[i];
-    if (r[1] === 'confirmed') continue;
+    if (r[1] !== 'pending') continue;   // confirmed, or pasted and not added yet
     var since = r[3] instanceof Date ? r[3].getTime() : 0;
     if (since < limit) { sh.deleteRow(i + 2); continue; }
     if (!(r[6] instanceof Date)) sendConfirm_(sh, i + 2, String(r[0]), String(r[2]));

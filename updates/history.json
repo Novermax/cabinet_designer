@@ -1,5 +1,1745 @@
 [
   {
+    "version": "9.0.0",
+    "date": "2026-12-29",
+    "notes": [
+      "Sixteen environments for rendering: In the Composer, Prepare environment, in the menu bar, opens a four-step guide: environment, furnishing, lights, shot. The 3D view shows every choice at once and every step can be undone. The cabinet column now has the same look, in two pages: Cabinets and Room. The environments are Middle Eastern, Scandinavian, Modern minimal, Industrial loft, Elegant classic, Mediterranean, Japandi, Mountain rustic and Neutral showroom. Each has three colour schemes and adapts to the size and the angles of your room; floor, walls and window can be changed. There are also three attics, a kitchen and a bathroom with real tiles, a garden with a gazebo and a terrace. In the attics choose Roof and Low side height: Automatic keeps the roof above your cabinets. In the open air Daytime view changes what is seen all around. Three bathtubs and two showers are among the furnishings, in the Bathroom category: add and move them like the other objects.",
+      "Time of day: Morning, day, afternoon, evening or night: the sun, the sky and the weight of the lamps change. In the morning the sun comes in low, by day at 45 degrees, with sharp shadows: its strength can be set. The lights turn on and off all together, separately for day and evening. Light shafts › Visible in the air shows the beams in the air too, from the window to the floor: it is off by default.",
+      "Night views and the frame of the shot: At night choose View, what is seen out of the windows (nine views of city, village, sea, countryside and snow, or just the sky), and Balcony, with a railing and a lamp. At the other hours the sky stays outside. With a Format other than the view's, a frame over the 3D view shows exactly what goes into the picture; the rest is dimmed.",
+      "Furnishing, lamps and plants: Sixty objects: plants, ceiling lamps, floor lamps, decorative lights, rugs, vases, mirror, armchair, shoes. Drag them into the room and they rest by themselves on the floor, on the walls, on the ceiling or on top of a cabinet. Suggested furnishing fills the room in one click. Rugs have a knotted pattern and a real wool pile, not a smooth surface. Books, vases and lamps also stand on shelves, horizontal dividers and coffee tables, with six sets of books. A mirror also reflects the part of the room behind the viewer, completed in the style of the chosen environment. There are two round coffee tables, one with a slatted base and one on a column: what you put on them follows them when you move or turn them. The armchair has seams, fabric and a soft cushion; the wood and marble of the tables have grain and veins at true scale. For a kitchen, the Kitchen category has a single and a double sink, with tap. They go on a sink base unit and take its measures. They bring the worktop with them, which also covers the adjoining cabinets of the same height; with On this cabinet only you limit it to the sink base unit alone. Thickness and finish of worktop, basin and tap can be chosen. There are four taps: swan neck, square, professional with spring and classic with two handles. The basin starts as large as the cabinet allows: write its measures with Basin width, Basin, front to back and Basin depth. The worktop is seen only in the scene and in the rendering: it is not in the cut list, CNC or quote. The same category has an induction hob and a gas hob, with four or five burners. They go on a base cabinet at least 60 cm wide, with or without a top, and move only along the cabinet. Next to a sink they lie on its worktop, otherwise they bring one. Width is 60, 75 or 90 cm: Automatic takes the largest that fits. Burners shows them on, off, or on only under the pans. There are also six pots and pans: one click puts them on a free burner, dragged they centre on the nearest burner (Ctrl turns this off) and they follow the hob when you move it. For each one choose finishes, Lid and Contents. For tiles behind the kitchen add Tiled splashback: it places itself behind the row of base cabinets, from the worktop up to the wall units, or 60 cm high if there are none. It works in every environment. Pattern offers eight: white metro, green zellige, sea blue, pink squares, coloured majolica, cement tiles in two colourings and a marble slab. You can write Width and Height, and drag the object along the wall; windows stay clear. If you move the cabinets afterwards, Fit to the cabinets measures it again. In the kitchen environment the other walls are left without tiles: put them back with Wall tiles, in 1 Environment. Above the hob goes the hood: Pyramid hood and Bell hood have a chimney, which reaches the ceiling by itself, sloping ones too; the Under-cabinet hood goes under the wall units. It centres itself on the hob, 65 cm above the worktop (75 over gas), 60, 75 or 90 cm wide. Choose its finish and light. If a wall unit is where the chimney should go, the program says so. If you move the cabinets, Fit to the cabinets takes it back over the hob. The oven is built into a cabinet with an opening made for it: free, with no door in front, 56 to 59 cm wide, at least 58 high and 45 deep. A real oven needs about 55 cm: under 53 the program still puts it in, and warns you. A 60 cm wide base or tall cabinet with a 60 cm opening will do, with a drawer below. It finds the opening by itself, and you can drag it from one cabinet to another. There are five models: steel, also with a clock, white and two black ones. Oven door leaves it closed, ajar or open; Baking puts bread or pizza in it; the light inside can be switched and adjusted. If the cabinet has a plinth, Plinth grille adds the air grille. Pot holders always come in pairs, one over the other and slightly offset, in six designs: poppies, lavender, blue checks, lemons, red gingham and stripes. Take them to a wall and they hang on a hook; take them to a cabinet or a coffee table and they lie flat. You can also choose this in Placed. Cloth, edging, design and hook change colour.",
+      "Frames, and your own image in the pictures: For mirrors and pictures choose Frame model (eight, from thin to baroque), Shape and, for pictures, Passe-partout. Choose image puts a photo of yours in the picture: a copy stays in the room file, and Like the image gives the frame its proportions.",
+      "Renderings saved with the room: When a rendering is finished press Keep in the room and give it a name: image, framing and staging stay with the room. Rendering › Saved renderings shows it at once, with nothing to compute again, and puts the 3D view on the same framing; the ← and → arrows go to the others, Esc closes. Restore this staging puts back the environment and objects of that moment: the cabinets and what stands on them stay as they are. Save the room to keep the renderings in the file.",
+      "Lights inside the cabinet: Spotlights, LED strips and LED tubes at the points you choose: under the top or a shelf, on the sides, at the front, in the middle or at the back. The light stops at the dividers and follows the cabinet when you move it, turn it or change its size, in the render editor too. Furnishing and lights only serve the image: CNC programs, cut list, hardware list and quote do not change.",
+      "Change the material in the Composer: Change material, in the left column or in the Library menu, tries another finish on the cabinets of the room: the 3D view and the rendering change at once. Choose the whole room, one cabinet or a single piece: press Choose a piece in the view and click a door, for example, and only that one changes. You can also limit it to doors and fronts, carcass, back panels or shelves, and change the edge band. Regenerate models then makes a new project for every changed cabinet, with the material in its name, and puts it in the room: CNC programs, cut list and quote use the material of the rendering. The original projects are not touched. If you export while a material is only on trial, the program tells you first.",
+      "Six new cabinet typologies: The Cabinet typology grid now has Shaped sides, Curved end unit, Curved front, Island with shaped tops, Stepped cabinet and Front-view polygon. Chapter 20 of the user manual explains them all. Curves come from ready-made shapes or from a DXF drawing. A curve is always the edge of a flat board, never a bent board: the CNC program cuts it with true arcs, it takes a single edge band whose metres are the length of the curve, and the dimensioned drawings give its radii. If an inward curve is tighter than the cutter, CNC generation reports it.",
+      "Curved shapes: Shaped sides: sides and vertical dividers follow a curve seen from the side, convex, concave, wave or from DXF. Curved end unit: closes a run of cabinets, on the right or on the left. Curved front: doors and drawers stay flat, flush behind the curve. Island with shaped tops: elliptical tops, with rounded corners or from DXF, carried by inner partitions.",
+      "Stepped cabinet: Up to six columns of different heights in a single body, for example for the space under a staircase. Number of columns adds and removes them on the right without touching the others. Each column has its own height and width, and can stay without top. Doors, drawers and shelves work as in the standard cabinet. A horizontal divider dragged in the 3D view snaps flush with the tops of the other columns.",
+      "Front-view polygon: Triangle, hexagon, house, trapezium or a convex DXF drawing with straight sides, seen from the front, with a shaped back. The boards are mitred or butted; the inclined cuts need the 5-axis blade. Shelves are fixed and added by splitting the compartment horizontally. A compartment with a horizontal board below and one above can also be split vertically: the divider rests fully on both, and its compartments can be split again. Where two rows of holes enter the same board from its two faces, they are staggered so they do not meet.",
+      "Doors and drawers in shaped cabinets: Every rectangular compartment of constant depth takes doors and drawers, inside a shaped cabinet too: in Shaped sides where the front is straight and vertical, in the Front-view polygon between two vertical boards and two horizontal ones. The filler cabinet takes drawers when its two depths are equal, the DXF cabinet on a rectangular plan with its only door side at the front. Where a compartment is not suitable, the menu entry stays grey and says why. Hinges, runners and holes are those of the standard cabinet.",
+      "Shoe cabinet, tilting or with sloping shelves: In the Standard cabinet, right-click an empty compartment › Add tilting shoe rack: the door opens downwards and takes the basket with its shelves along, on one or two tiers. The basket is an item of the Hardware Library: in wood, with two pivots and two stop pins, or the Riex VS13 kit with plastic frames. The Riex VS13 comes with two shelves or with one (boards of 68 and 140 mm). The boards are 12 mm thick and slide into the seats of the frames; the door is screwed from inside, with three screws per side: frames, seats and screws are shown in the 3D view. The maker does not state the screw or the pilot hole in the door: if you know them, write them in the item, under Bores on the door. The same compartment can take as many tilting doors as fit, without dividers: equal, or with a height formula such as */*/* or 400/*/*. The window says at once how many fit and, for wooden baskets, lets you choose the opening angle. Add sloping shoe shelves… puts in fixed shelves with a shoe stop instead, behind an ordinary door or open. The rack sits inside the compartment: if the doors are overlaid, the program offers to change to Inset (flush). If the basket hits a panel when opening, the change is rejected and a message says why. In the Composer, under Prepare environment, the Shoes category has six pairs: pump, ballerina, loafer, lace-up, sneaker and ankle boot. One click puts them in the shoe rack and opens the door; when the door moves the shoes follow it, in the rendering too. A pair that does not fit in that tier is refused. The measures of the wooden items are a starting point: try them on a real piece before production. A module or a room with a tilting rack does not open in an earlier version.",
+      "Handles, 35 shapes, sizes and colours: Bars and knobs have many new shapes (oval, rhombic, bridge, wave, with end blocks, disc, leather…): 19 for bars and 16 for knobs in all. There are new metal, wood and leather finishes, and a custom colour. In the Hardware Library each handle can have its own sizes and a second colour for the feet. 52 handles of the Manufacturers' catalogue have a 3D model that resembles them, with the maker's centre distances and finishes. Apply model from the catalogue… also dresses an article you already have. Holes and CNC programs do not change.",
+      "Composer, moving cabinets and furnishing: While you move a cabinet the view stays in perspective and the cabinet follows the mouse. Point at a wall and the cabinet stands against it, without going through. Snapping is equally strong from near and from far: walls, corners, slanted walls, neighbouring cabinets, turned ones too. It also lines up sides and centres, and an orange line shows what holds the cabinet. The same goes for furnishing, lamps and pictures, which are moved with the right button like the cabinets. To put an object in a cabinet or on a coffee table, point anywhere at it: the object finds the height by itself and the chosen shelf lights up. Ctrl moves without snapping; with a cabinet, R turns it by 90° and Esc cancels.",
+      "Left column easy to reopen: When the left column is dragged shut, the handle at the window edge widens and shows a grip. Drag it, or click it to get back the previous width. In Cabinet Designer and in the Composer.",
+      "The Arabic room model is gone: The Middle Eastern environment, drawn by us, takes its place. The update removes the Arabic folder from the program: if you had customised that model, copy it elsewhere before updating. A room set up with 9.0.0 also opens in an earlier version, which loses the set-up if it saves the room.",
+      "Composer, finished render: After moving the left column, the view cube could cover the Save and Close buttons of a finished render. The buttons now stay clickable.",
+      "Composer, updated hardware: Refresh changed modules used the Hardware Library as read at startup: a handle changed in Cabinet Designer stayed as it was until the Composer was reopened. The library is now read again, and if a module cannot be updated the Composer says so.",
+      "Composer, framing of the render: With a Format wider than the 3D view the render also took in parts at the sides that were not on screen, and with a view taller than wide it cut off the top and the bottom. It now takes only what the view shows.",
+      "Photos of the Manufacturers' catalogue: On some PCs the manufacturers' photos were not downloaded, with no message. They now arrive.",
+      "Inset door over several compartments: An inset door laid over one compartment and the two halves of the one beside it ended up inside the divider between them. The divider now sits back behind the door, in every typology.",
+      "Default handle or hinge deleted: If the handle or hinge set as default in the Technology configuration was deleted from the Hardware Library, Cabinet Designer no longer started. It now opens: the row shows the missing item, and the program names it when a door uses it.",
+      "Shelf pin deleted from the library: If a project's shelf pin was no longer in the Hardware Library, the sides were bored for the standard one (Ø 5 × 10) with no warning. The program now names it and does not build the shelves until you choose another item. If the project file carries a copy, you are asked on opening whether to restore it."
+    ],
+    "i18n": {
+      "it": {
+        "new": [
+          {
+            "title": "Sedici ambienti per il rendering",
+            "body": [
+              "Nel Composer, Prepara ambiente, nella barra dei menu, apre una guida in quattro passi: ambiente, arredi, luci, scatto. La vista 3D mostra subito ogni scelta e ogni passo si può annullare. La colonna dei mobili ha ora la stessa grafica, in due pagine: Mobili e Stanza.",
+              "Gli ambienti sono Mediorientale, Scandinavo, Moderno minimal, Industriale loft, Classico elegante, Mediterraneo, Japandi, Rustico di montagna e Showroom neutro. Ognuno ha tre combinazioni di colori e si adatta alle misure e agli angoli della tua stanza; pavimento, pareti e finestra si possono cambiare.",
+              "Ci sono anche tre sottotetti, una cucina e un bagno con piastrelle vere, un giardino con gazebo e un terrazzo. Nei sottotetti scegli Tetto e Altezza lato basso: Automatica tiene il tetto sopra i tuoi mobili. All'aperto Panorama di giorno cambia ciò che si vede attorno. Tre vasche e due docce sono fra gli arredi, nella categoria Bagno: le aggiungi e le sposti come gli altri oggetti."
+            ]
+          },
+          {
+            "title": "Ora del giorno",
+            "body": [
+              "Mattina, giorno, pomeriggio, sera o notte: cambiano il sole, il cielo e il peso delle lampade. Al mattino il sole entra basso e di giorno a 45 gradi, con ombre nette: la sua forza si regola. Le luci si accendono e si spengono tutte insieme, a parte per il giorno e per la sera. Fasci di luce › Visibili nell'aria mostra i raggi anche nell'aria, dalla finestra al pavimento: di serie è spento."
+            ]
+          },
+          {
+            "title": "Panorami di notte e riquadro dello scatto",
+            "body": [
+              "Di notte scegli Panorama, cioè ciò che si vede dalle finestre (nove vedute di città, borgo, mare, campagna e neve, oppure solo il cielo), e Balcone, con ringhiera e lampada. Nelle altre ore fuori resta il cielo.",
+              "Con un Formato diverso da quello della vista, un riquadro sulla vista 3D mostra esattamente ciò che entra nell'immagine; il resto è scurito."
+            ]
+          },
+          {
+            "title": "Arredi, lampade e piante",
+            "body": [
+              "Sessanta oggetti: piante, lampadari, piantane, luci decorative, tappeti, vasi, specchi, poltrona, scarpe. Si trascinano nella stanza e si appoggiano da soli a terra, alle pareti, al soffitto o sopra un mobile. Arredo consigliato riempie la stanza in un clic. I tappeti hanno il disegno annodato e il pelo di lana vero, non una superficie liscia. Libri, vasi e lampade stanno anche su ripiani, divisori orizzontali e tavolini, con sei composizioni di libri. Uno specchio riflette anche la parte di stanza alle spalle di chi guarda, completata nello stile dell'ambiente scelto.",
+              "I tavolini rotondi sono due, uno con base a doghe e uno a colonna: ciò che ci posi sopra li segue quando li sposti o li giri. La poltrona ha cuciture, tessuto e un cuscino morbido; legno e marmo dei tavolini hanno venature a misura vera.",
+              "Per una cucina, nella categoria Cucina trovi il lavabo singolo e il lavabo doppio, con rubinetto. Vanno su un mobile sottolavello e ne prendono le misure. Portano con sé il piano di lavoro, che copre anche i mobili accostati della stessa altezza; con Solo su questo mobile lo limiti al solo sottolavello. Si scelgono spessore e finitura di piano, vasca e rubinetto. I rubinetti sono quattro: collo di cigno, squadrato, a molla professionale e classico a due manopole. La vasca nasce grande quanto il mobile permette: con Larghezza vasca, Vasca, fronte-retro e Profondità vasca ne scrivi le misure. Il piano si vede solo nella scena e nel rendering: non entra in distinta, CNC e preventivo.",
+              "Nella stessa categoria ci sono il piano cottura a induzione e quello a gas, con quattro o cinque fuochi. Vanno su un mobile basso largo almeno 60 cm, con o senza cappello, e si spostano solo lungo il mobile. Se accanto c'è un lavabo si appoggiano sul suo piano di lavoro, altrimenti ne portano uno. Larghezza è 60, 75 o 90 cm: Automatica prende la più grande che ci sta. Fuochi li mostra accesi, spenti o accesi solo sotto le pentole. Ci sono anche sei pentole e padelle: un clic le mette su un fuoco libero, trascinate si centrano sul fuoco più vicino (Ctrl lo spegne) e seguono il piano cottura quando lo sposti. Di ognuna scegli finiture, Coperchio e Contenuto.",
+              "Per le piastrelle dietro la cucina aggiungi Paraschizzi piastrellato: si mette da solo dietro la fila di mobili bassi, dal piano di lavoro fino ai pensili, o alto 60 cm se non ce ne sono. Vale in ogni ambiente. Motivo ne offre otto: metro bianco, zellige verde, blu mare, quadrotti rosa, maioliche colorate, cementine in due colori e una lastra di marmo. Larghezza e Altezza si scrivono, e l'oggetto si trascina lungo la parete; le finestre restano libere. Se poi sposti i mobili, Adatta ai mobili lo rimisura. Nell'ambiente cucina le altre pareti restano senza piastrelle: si rimettono con Piastrelle alle pareti, in 1 Ambiente.",
+              "Sopra il piano cottura va la cappa: Cappa a piramide e Cappa a campana hanno il camino, che arriva da sé al soffitto, anche inclinato; la Cappa sottopensile si mette sotto i pensili. Si centra da sola sui fuochi, a 65 cm dal piano (75 sul gas), larga 60, 75 o 90 cm. Finitura e luce si scelgono. Se un pensile occupa il posto del camino, il programma lo dice. Se sposti i mobili, Adatta ai mobili la riporta sui fuochi.",
+              "Il forno si incassa in un mobile che ha il vano per lui: libero, senza anta davanti, largo da 56 a 59 cm, alto almeno 58 e profondo almeno 45. Un forno vero chiede circa 55 cm: sotto i 53 il programma lo mette lo stesso e avvisa. Va bene una base o una colonna larga 60 cm con un vano di 60 cm: sotto, un cassetto. Sceglie da sé il vano e trascinandolo passa da un mobile all'altro. I modelli sono cinque: in acciaio, anche con orologio, bianco e due neri. Sportello lo lascia chiuso, socchiuso o aperto; In cottura ci mette pane o pizza; la luce interna si accende e si regola. Se il mobile ha lo zoccolo, Griglia nello zoccolo aggiunge quella di aerazione.",
+              "Le presine sono sempre in coppia, una sull'altra e un po' sfalsate, in sei disegni: papaveri, lavanda, quadri blu, limoni, quadretti rossi e righe. Portale su una parete e si appendono a un gancetto; portale su un mobile o un tavolino e si appoggiano in piano. Lo stesso si sceglie in Posa. Tessuto, bordo, disegno e gancetto cambiano colore."
+            ]
+          },
+          {
+            "title": "Cornici e la tua immagine nei quadri",
+            "body": [
+              "Per specchi e quadri scegli Modello di cornice (otto, da sottile a barocca), Forma e, per i quadri, Passe-partout. Scegli immagine mette nel quadro una tua foto: una copia resta nel file della stanza, e Come l'immagine dà alla cornice le sue proporzioni."
+            ]
+          },
+          {
+            "title": "Rendering salvati nella stanza",
+            "body": [
+              "A rendering finito premi Conserva nella stanza e dagli un nome: immagine, inquadratura e allestimento restano nella stanza. Rendering › Rendering salvati lo mostra subito, senza rifare il calcolo, e porta la vista 3D sulla stessa inquadratura; con le frecce ← e → passi agli altri, con Esc chiudi. Riprendi allestimento rimette ambiente e arredi di quel momento: i mobili e ciò che vi è appoggiato restano come sono. Salva la stanza per tenere i rendering nel file."
+            ]
+          },
+          {
+            "title": "Luci dentro il mobile",
+            "body": [
+              "Faretti, strisce LED e tubi LED nei punti che scegli: sotto il cappello o un ripiano, sui fianchi, davanti, al centro o dietro. La luce si ferma ai divisori e segue il mobile quando lo sposti, lo ruoti o ne cambi le misure, anche nell'editor di rendering.",
+              "Arredi e luci servono solo all'immagine: programmi CNC, distinta, lista ferramenta e preventivo non cambiano."
+            ]
+          },
+          {
+            "title": "Cambiare materiale nel Composer",
+            "body": [
+              "Cambia materiale, nella colonna sinistra o nel menu Libreria, prova un'altra finitura sui mobili della stanza: vista 3D e rendering cambiano subito. Scegli tutta la stanza, un mobile o un solo pezzo: premi Scegli un pezzo nella vista e clicca, per esempio, un'anta: cambia solo quella. Puoi anche limitarti ad ante e frontali, cassa, schienali o ripiani, e cambiare il bordo.",
+              "Rigenera modelli crea poi un nuovo progetto per ogni mobile cambiato, con il materiale nel nome, e lo mette nella stanza: programmi CNC, distinta e preventivo usano il materiale del rendering. I progetti originali non si toccano. Se esporti con un materiale solo in prova, il programma lo dice prima."
+            ]
+          },
+          {
+            "title": "Sei nuove tipologie di mobile",
+            "body": [
+              "Nella griglia Tipologia mobile trovi Fianchi sagomati, Terminale curvo, Fronte curvo, Isola a piani sagomati, Mobile a gradoni e Poligono in prospetto. Il capitolo 20 del manuale le spiega tutte.",
+              "Le curve nascono da forme pronte o da un disegno DXF. Una curva è sempre il bordo di una tavola piana, mai una tavola piegata: il programma CNC la taglia con archi veri, prende un bordo solo con i metri della sua lunghezza, e le tavole quotate ne danno i raggi. Se una curva verso l'interno è più stretta della fresa, la generazione CNC lo segnala."
+            ]
+          },
+          {
+            "title": "Forme curve",
+            "body": [
+              "Fianchi sagomati: fianchi e divisori verticali seguono una curva vista di lato, convessa, concava, a onda o da DXF.",
+              "Terminale curvo: chiude una fila di mobili, a destra o a sinistra.",
+              "Fronte curvo: ante e cassetti restano piani, a filo dietro la curva.",
+              "Isola a piani sagomati: piani a ellisse, con gli angoli raccordati o da DXF, retti da setti interni."
+            ]
+          },
+          {
+            "title": "Mobile a gradoni",
+            "body": [
+              "Fino a sei colonne di altezza diversa in un corpo solo, per esempio per un sottoscala. Numero di colonne le aggiunge e le toglie a destra senza toccare le altre. Ogni colonna ha la sua altezza e la sua larghezza, e può restare senza cappello.",
+              "Ante, cassetti e ripiani funzionano come nel mobile standard. Un divisorio orizzontale trascinato nella vista 3D si aggancia a filo dei cappelli delle altre colonne."
+            ]
+          },
+          {
+            "title": "Poligono in prospetto",
+            "body": [
+              "Triangolo, esagono, casa, trapezio o un disegno DXF convesso di lati dritti, visti di fronte, con la schiena sagomata. Le tavole si uniscono a smusso o a testa; i tagli inclinati vogliono la lama 5 assi.",
+              "I ripiani sono fissi e si aggiungono dividendo il vano in orizzontale. Un vano con una tavola orizzontale sotto e una sopra si divide anche in verticale: il divisorio poggia per intero su tutte e due, e i suoi vani si dividono ancora. Dove due file di fori entrano nella stessa tavola dalle due facce, si sfalsano per non incontrarsi."
+            ]
+          },
+          {
+            "title": "Ante e cassetti nei mobili sagomati",
+            "body": [
+              "Ogni vano rettangolare a profondità costante prende ante e cassetti, anche dentro un mobile sagomato: nei Fianchi sagomati dove il fronte è dritto e verticale, nel Poligono in prospetto fra due tavole verticali e due orizzontali. Il Mobile compensatore prende i cassetti con le due profondità uguali, il Mobile da DXF su una pianta rettangolare con il solo lato anta sul fronte.",
+              "Dove il vano non è adatto, la voce del menu resta grigia e dice perché. Cerniere, guide e fori sono quelli del mobile standard."
+            ]
+          },
+          {
+            "title": "Scarpiera, a ribalta o con ripiani inclinati",
+            "body": [
+              "Nel Mobile standard, clic destro su un vano vuoto › Aggiungi scarpiera a ribalta: l'anta si apre verso il basso e porta con sé il cesto con i ripiani, a uno o due piani. Il cesto è un articolo della Libreria Ferramenta: in legno, con due perni e due spine di fermo, oppure il kit Riex VS13 con i telai in plastica.",
+              "Il Riex VS13 è a due ripiani o a un ripiano (tavole da 68 e 140 mm). Le tavole sono spesse 12 mm ed entrano nelle sedi dei telai; l'anta si avvita da dentro, con tre viti per lato: telai, sedi e viti si vedono nella vista 3D. Il costruttore non dichiara la vite né il preforo sull'anta: se li conosci, scrivili nell'articolo, in Fori sull'anta.",
+              "Nello stesso vano puoi mettere quante ante a ribalta vuoi, finché ci stanno, senza divisori: uguali oppure con una formula delle altezze come */*/* o 400/*/*. La finestra dice subito quante ne entrano e, nei cesti in legno, fa scegliere l'angolo di apertura.",
+              "Aggiungi ripiani inclinati per scarpe… mette invece ripiani fissi con il fermascarpe, dietro un'anta normale o a giorno.",
+              "La ribalta sta dentro il vano: se le ante sono in sormonto il programma propone di passare a Incassata (a filo). Se il cesto aprendosi urta un pannello, la modifica viene rifiutata e un messaggio dice perché.",
+              "Nel Composer, in Prepara ambiente, la categoria Scarpe ha sei paia: décolleté, ballerina, mocassino, stringata, sneaker e stivaletto. Un clic le mette nella scarpiera e apre l'anta; ad anta mossa le scarpe la seguono, anche nel rendering. Un paio che non entra in quello scomparto viene rifiutato.",
+              "Le misure degli articoli in legno sono un punto di partenza: provale su un pezzo reale prima di produrre. Un modulo o una stanza con una ribalta non si apre con una versione precedente."
+            ]
+          },
+          {
+            "title": "Maniglie, 35 forme, misure e colori",
+            "body": [
+              "Barre e pomoli hanno molte forme nuove (ellittica, romboidale, a ponte, a onda, con blocchetti, a disco, di pelle…): in tutto 19 per le barre e 16 per i pomoli. Ci sono nuove finiture di metallo, legno e pelle, e un colore a scelta.",
+              "Nella Libreria Ferramenta ogni maniglia può avere le sue misure e un secondo colore per i piedini.",
+              "52 maniglie del Catalogo produttori hanno un modello 3D somigliante, con interassi e finiture del produttore. Applica modello dal catalogo… veste anche un articolo che hai già. Fori e programmi CNC non cambiano."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer, spostare mobili e arredi",
+            "body": [
+              "Mentre sposti un mobile la vista resta prospettica e il mobile segue il mouse. Punta una parete e il mobile vi si appoggia, senza attraversarla. L'aggancio ha la stessa forza da vicino e da lontano: pareti, angoli, pareti oblique, mobili vicini anche ruotati. Allinea anche lati e centri, e una linea arancione mostra a che cosa sei agganciato. Vale anche per arredi, lampade e quadri, che si spostano con il tasto destro come i mobili. Per mettere un oggetto in un mobile o su un tavolino basta puntarlo in un punto qualunque: l'altezza la trova da sé e il ripiano scelto si accende. Ctrl sposta senza aggancio; con un mobile, R lo ruota di 90° ed Esc annulla."
+            ]
+          },
+          {
+            "title": "Colonna di sinistra facile da riaprire",
+            "body": [
+              "Quando la colonna di sinistra è chiusa del tutto, la maniglia sul bordo della finestra si allarga e mostra una presa. Trascinala, oppure fai clic per tornare alla larghezza di prima. Vale in Cabinet Designer e nel Composer."
+            ]
+          },
+          {
+            "title": "Il modello stanza Arabic non c'è più",
+            "body": [
+              "Al suo posto c'è l'ambiente Mediorientale, disegnato da noi. L'aggiornamento toglie la cartella Arabic dal programma: se avevi personalizzato quel modello, copialo altrove prima di aggiornare.",
+              "Una stanza allestita con la 9.0.0 si apre anche con una versione precedente, che però perde l'allestimento se la salva."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer, rendering finito",
+            "body": [
+              "Dopo aver spostato la colonna di sinistra, il cubo della vista poteva coprire i pulsanti Salva e Chiudi di un rendering finito. Ora i pulsanti restano cliccabili."
+            ]
+          },
+          {
+            "title": "Composer, ferramenta aggiornata",
+            "body": [
+              "Aggiorna moduli modificati usava la Libreria Ferramenta letta all'avvio: una maniglia cambiata in Cabinet Designer restava quella di prima finché non si riapriva il Composer. Ora la libreria viene riletta, e se un modulo non si può aggiornare il Composer lo dice."
+            ]
+          },
+          {
+            "title": "Composer, inquadratura del rendering",
+            "body": [
+              "Con un Formato più largo della vista 3D il rendering riprendeva ai lati anche parti che non si vedevano, e con una vista più alta che larga tagliava sopra e sotto. Ora prende solo ciò che la vista mostra."
+            ]
+          },
+          {
+            "title": "Foto del Catalogo produttori",
+            "body": [
+              "Su alcuni PC le foto dei produttori non si scaricavano, senza alcun avviso. Ora arrivano."
+            ]
+          },
+          {
+            "title": "Anta incassata su più vani",
+            "body": [
+              "Un'anta incassata posata su un vano e sulle due metà di quello accanto finiva dentro il divisorio fra le due. Ora il divisorio arretra dietro l'anta, in ogni tipologia."
+            ]
+          },
+          {
+            "title": "Maniglia o cerniera predefinita eliminata",
+            "body": [
+              "Se si eliminava dalla Libreria Ferramenta la maniglia o la cerniera scelta come predefinita nella Configurazione tecnologica, Cabinet Designer non si avviava più. Ora si apre: la riga mostra l'articolo che manca, e il programma lo segnala per nome quando un'anta lo usa."
+            ]
+          },
+          {
+            "title": "Reggipiano eliminato dalla Libreria",
+            "body": [
+              "Se il reggipiano di un progetto non era più nella Libreria Ferramenta, i fianchi venivano forati con quello standard (Ø 5 × 10) senza alcun avviso. Ora il programma lo segnala per nome e non costruisce i ripiani finché non scegli un altro articolo. Se il file del progetto ne porta una copia, all'apertura ti chiede se ripristinarlo."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "new": [
+          {
+            "title": "Sixteen environments for rendering",
+            "body": [
+              "In the Composer, Prepare environment, in the menu bar, opens a four-step guide: environment, furnishing, lights, shot. The 3D view shows every choice at once and every step can be undone. The cabinet column now has the same look, in two pages: Cabinets and Room.",
+              "The environments are Middle Eastern, Scandinavian, Modern minimal, Industrial loft, Elegant classic, Mediterranean, Japandi, Mountain rustic and Neutral showroom. Each has three colour schemes and adapts to the size and the angles of your room; floor, walls and window can be changed.",
+              "There are also three attics, a kitchen and a bathroom with real tiles, a garden with a gazebo and a terrace. In the attics choose Roof and Low side height: Automatic keeps the roof above your cabinets. In the open air Daytime view changes what is seen all around. Three bathtubs and two showers are among the furnishings, in the Bathroom category: add and move them like the other objects."
+            ]
+          },
+          {
+            "title": "Time of day",
+            "body": [
+              "Morning, day, afternoon, evening or night: the sun, the sky and the weight of the lamps change. In the morning the sun comes in low, by day at 45 degrees, with sharp shadows: its strength can be set. The lights turn on and off all together, separately for day and evening. Light shafts › Visible in the air shows the beams in the air too, from the window to the floor: it is off by default."
+            ]
+          },
+          {
+            "title": "Night views and the frame of the shot",
+            "body": [
+              "At night choose View, what is seen out of the windows (nine views of city, village, sea, countryside and snow, or just the sky), and Balcony, with a railing and a lamp. At the other hours the sky stays outside.",
+              "With a Format other than the view's, a frame over the 3D view shows exactly what goes into the picture; the rest is dimmed."
+            ]
+          },
+          {
+            "title": "Furnishing, lamps and plants",
+            "body": [
+              "Sixty objects: plants, ceiling lamps, floor lamps, decorative lights, rugs, vases, mirror, armchair, shoes. Drag them into the room and they rest by themselves on the floor, on the walls, on the ceiling or on top of a cabinet. Suggested furnishing fills the room in one click. Rugs have a knotted pattern and a real wool pile, not a smooth surface. Books, vases and lamps also stand on shelves, horizontal dividers and coffee tables, with six sets of books. A mirror also reflects the part of the room behind the viewer, completed in the style of the chosen environment.",
+              "There are two round coffee tables, one with a slatted base and one on a column: what you put on them follows them when you move or turn them. The armchair has seams, fabric and a soft cushion; the wood and marble of the tables have grain and veins at true scale.",
+              "For a kitchen, the Kitchen category has a single and a double sink, with tap. They go on a sink base unit and take its measures. They bring the worktop with them, which also covers the adjoining cabinets of the same height; with On this cabinet only you limit it to the sink base unit alone. Thickness and finish of worktop, basin and tap can be chosen. There are four taps: swan neck, square, professional with spring and classic with two handles. The basin starts as large as the cabinet allows: write its measures with Basin width, Basin, front to back and Basin depth. The worktop is seen only in the scene and in the rendering: it is not in the cut list, CNC or quote.",
+              "The same category has an induction hob and a gas hob, with four or five burners. They go on a base cabinet at least 60 cm wide, with or without a top, and move only along the cabinet. Next to a sink they lie on its worktop, otherwise they bring one. Width is 60, 75 or 90 cm: Automatic takes the largest that fits. Burners shows them on, off, or on only under the pans. There are also six pots and pans: one click puts them on a free burner, dragged they centre on the nearest burner (Ctrl turns this off) and they follow the hob when you move it. For each one choose finishes, Lid and Contents.",
+              "For tiles behind the kitchen add Tiled splashback: it places itself behind the row of base cabinets, from the worktop up to the wall units, or 60 cm high if there are none. It works in every environment. Pattern offers eight: white metro, green zellige, sea blue, pink squares, coloured majolica, cement tiles in two colourings and a marble slab. You can write Width and Height, and drag the object along the wall; windows stay clear. If you move the cabinets afterwards, Fit to the cabinets measures it again. In the kitchen environment the other walls are left without tiles: put them back with Wall tiles, in 1 Environment.",
+              "Above the hob goes the hood: Pyramid hood and Bell hood have a chimney, which reaches the ceiling by itself, sloping ones too; the Under-cabinet hood goes under the wall units. It centres itself on the hob, 65 cm above the worktop (75 over gas), 60, 75 or 90 cm wide. Choose its finish and light. If a wall unit is where the chimney should go, the program says so. If you move the cabinets, Fit to the cabinets takes it back over the hob.",
+              "The oven is built into a cabinet with an opening made for it: free, with no door in front, 56 to 59 cm wide, at least 58 high and 45 deep. A real oven needs about 55 cm: under 53 the program still puts it in, and warns you. A 60 cm wide base or tall cabinet with a 60 cm opening will do, with a drawer below. It finds the opening by itself, and you can drag it from one cabinet to another. There are five models: steel, also with a clock, white and two black ones. Oven door leaves it closed, ajar or open; Baking puts bread or pizza in it; the light inside can be switched and adjusted. If the cabinet has a plinth, Plinth grille adds the air grille.",
+              "Pot holders always come in pairs, one over the other and slightly offset, in six designs: poppies, lavender, blue checks, lemons, red gingham and stripes. Take them to a wall and they hang on a hook; take them to a cabinet or a coffee table and they lie flat. You can also choose this in Placed. Cloth, edging, design and hook change colour."
+            ]
+          },
+          {
+            "title": "Frames, and your own image in the pictures",
+            "body": [
+              "For mirrors and pictures choose Frame model (eight, from thin to baroque), Shape and, for pictures, Passe-partout. Choose image puts a photo of yours in the picture: a copy stays in the room file, and Like the image gives the frame its proportions."
+            ]
+          },
+          {
+            "title": "Renderings saved with the room",
+            "body": [
+              "When a rendering is finished press Keep in the room and give it a name: image, framing and staging stay with the room. Rendering › Saved renderings shows it at once, with nothing to compute again, and puts the 3D view on the same framing; the ← and → arrows go to the others, Esc closes. Restore this staging puts back the environment and objects of that moment: the cabinets and what stands on them stay as they are. Save the room to keep the renderings in the file."
+            ]
+          },
+          {
+            "title": "Lights inside the cabinet",
+            "body": [
+              "Spotlights, LED strips and LED tubes at the points you choose: under the top or a shelf, on the sides, at the front, in the middle or at the back. The light stops at the dividers and follows the cabinet when you move it, turn it or change its size, in the render editor too.",
+              "Furnishing and lights only serve the image: CNC programs, cut list, hardware list and quote do not change."
+            ]
+          },
+          {
+            "title": "Change the material in the Composer",
+            "body": [
+              "Change material, in the left column or in the Library menu, tries another finish on the cabinets of the room: the 3D view and the rendering change at once. Choose the whole room, one cabinet or a single piece: press Choose a piece in the view and click a door, for example, and only that one changes. You can also limit it to doors and fronts, carcass, back panels or shelves, and change the edge band.",
+              "Regenerate models then makes a new project for every changed cabinet, with the material in its name, and puts it in the room: CNC programs, cut list and quote use the material of the rendering. The original projects are not touched. If you export while a material is only on trial, the program tells you first."
+            ]
+          },
+          {
+            "title": "Six new cabinet typologies",
+            "body": [
+              "The Cabinet typology grid now has Shaped sides, Curved end unit, Curved front, Island with shaped tops, Stepped cabinet and Front-view polygon. Chapter 20 of the user manual explains them all.",
+              "Curves come from ready-made shapes or from a DXF drawing. A curve is always the edge of a flat board, never a bent board: the CNC program cuts it with true arcs, it takes a single edge band whose metres are the length of the curve, and the dimensioned drawings give its radii. If an inward curve is tighter than the cutter, CNC generation reports it."
+            ]
+          },
+          {
+            "title": "Curved shapes",
+            "body": [
+              "Shaped sides: sides and vertical dividers follow a curve seen from the side, convex, concave, wave or from DXF.",
+              "Curved end unit: closes a run of cabinets, on the right or on the left.",
+              "Curved front: doors and drawers stay flat, flush behind the curve.",
+              "Island with shaped tops: elliptical tops, with rounded corners or from DXF, carried by inner partitions."
+            ]
+          },
+          {
+            "title": "Stepped cabinet",
+            "body": [
+              "Up to six columns of different heights in a single body, for example for the space under a staircase. Number of columns adds and removes them on the right without touching the others. Each column has its own height and width, and can stay without top.",
+              "Doors, drawers and shelves work as in the standard cabinet. A horizontal divider dragged in the 3D view snaps flush with the tops of the other columns."
+            ]
+          },
+          {
+            "title": "Front-view polygon",
+            "body": [
+              "Triangle, hexagon, house, trapezium or a convex DXF drawing with straight sides, seen from the front, with a shaped back. The boards are mitred or butted; the inclined cuts need the 5-axis blade.",
+              "Shelves are fixed and added by splitting the compartment horizontally. A compartment with a horizontal board below and one above can also be split vertically: the divider rests fully on both, and its compartments can be split again. Where two rows of holes enter the same board from its two faces, they are staggered so they do not meet."
+            ]
+          },
+          {
+            "title": "Doors and drawers in shaped cabinets",
+            "body": [
+              "Every rectangular compartment of constant depth takes doors and drawers, inside a shaped cabinet too: in Shaped sides where the front is straight and vertical, in the Front-view polygon between two vertical boards and two horizontal ones. The filler cabinet takes drawers when its two depths are equal, the DXF cabinet on a rectangular plan with its only door side at the front.",
+              "Where a compartment is not suitable, the menu entry stays grey and says why. Hinges, runners and holes are those of the standard cabinet."
+            ]
+          },
+          {
+            "title": "Shoe cabinet, tilting or with sloping shelves",
+            "body": [
+              "In the Standard cabinet, right-click an empty compartment › Add tilting shoe rack: the door opens downwards and takes the basket with its shelves along, on one or two tiers. The basket is an item of the Hardware Library: in wood, with two pivots and two stop pins, or the Riex VS13 kit with plastic frames.",
+              "The Riex VS13 comes with two shelves or with one (boards of 68 and 140 mm). The boards are 12 mm thick and slide into the seats of the frames; the door is screwed from inside, with three screws per side: frames, seats and screws are shown in the 3D view. The maker does not state the screw or the pilot hole in the door: if you know them, write them in the item, under Bores on the door.",
+              "The same compartment can take as many tilting doors as fit, without dividers: equal, or with a height formula such as */*/* or 400/*/*. The window says at once how many fit and, for wooden baskets, lets you choose the opening angle.",
+              "Add sloping shoe shelves… puts in fixed shelves with a shoe stop instead, behind an ordinary door or open.",
+              "The rack sits inside the compartment: if the doors are overlaid, the program offers to change to Inset (flush). If the basket hits a panel when opening, the change is rejected and a message says why.",
+              "In the Composer, under Prepare environment, the Shoes category has six pairs: pump, ballerina, loafer, lace-up, sneaker and ankle boot. One click puts them in the shoe rack and opens the door; when the door moves the shoes follow it, in the rendering too. A pair that does not fit in that tier is refused.",
+              "The measures of the wooden items are a starting point: try them on a real piece before production. A module or a room with a tilting rack does not open in an earlier version."
+            ]
+          },
+          {
+            "title": "Handles, 35 shapes, sizes and colours",
+            "body": [
+              "Bars and knobs have many new shapes (oval, rhombic, bridge, wave, with end blocks, disc, leather…): 19 for bars and 16 for knobs in all. There are new metal, wood and leather finishes, and a custom colour.",
+              "In the Hardware Library each handle can have its own sizes and a second colour for the feet.",
+              "52 handles of the Manufacturers' catalogue have a 3D model that resembles them, with the maker's centre distances and finishes. Apply model from the catalogue… also dresses an article you already have. Holes and CNC programs do not change."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer, moving cabinets and furnishing",
+            "body": [
+              "While you move a cabinet the view stays in perspective and the cabinet follows the mouse. Point at a wall and the cabinet stands against it, without going through. Snapping is equally strong from near and from far: walls, corners, slanted walls, neighbouring cabinets, turned ones too. It also lines up sides and centres, and an orange line shows what holds the cabinet. The same goes for furnishing, lamps and pictures, which are moved with the right button like the cabinets. To put an object in a cabinet or on a coffee table, point anywhere at it: the object finds the height by itself and the chosen shelf lights up. Ctrl moves without snapping; with a cabinet, R turns it by 90° and Esc cancels."
+            ]
+          },
+          {
+            "title": "Left column easy to reopen",
+            "body": [
+              "When the left column is dragged shut, the handle at the window edge widens and shows a grip. Drag it, or click it to get back the previous width. In Cabinet Designer and in the Composer."
+            ]
+          },
+          {
+            "title": "The Arabic room model is gone",
+            "body": [
+              "The Middle Eastern environment, drawn by us, takes its place. The update removes the Arabic folder from the program: if you had customised that model, copy it elsewhere before updating.",
+              "A room set up with 9.0.0 also opens in an earlier version, which loses the set-up if it saves the room."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer, finished render",
+            "body": [
+              "After moving the left column, the view cube could cover the Save and Close buttons of a finished render. The buttons now stay clickable."
+            ]
+          },
+          {
+            "title": "Composer, updated hardware",
+            "body": [
+              "Refresh changed modules used the Hardware Library as read at startup: a handle changed in Cabinet Designer stayed as it was until the Composer was reopened. The library is now read again, and if a module cannot be updated the Composer says so."
+            ]
+          },
+          {
+            "title": "Composer, framing of the render",
+            "body": [
+              "With a Format wider than the 3D view the render also took in parts at the sides that were not on screen, and with a view taller than wide it cut off the top and the bottom. It now takes only what the view shows."
+            ]
+          },
+          {
+            "title": "Photos of the Manufacturers' catalogue",
+            "body": [
+              "On some PCs the manufacturers' photos were not downloaded, with no message. They now arrive."
+            ]
+          },
+          {
+            "title": "Inset door over several compartments",
+            "body": [
+              "An inset door laid over one compartment and the two halves of the one beside it ended up inside the divider between them. The divider now sits back behind the door, in every typology."
+            ]
+          },
+          {
+            "title": "Default handle or hinge deleted",
+            "body": [
+              "If the handle or hinge set as default in the Technology configuration was deleted from the Hardware Library, Cabinet Designer no longer started. It now opens: the row shows the missing item, and the program names it when a door uses it."
+            ]
+          },
+          {
+            "title": "Shelf pin deleted from the library",
+            "body": [
+              "If a project's shelf pin was no longer in the Hardware Library, the sides were bored for the standard one (Ø 5 × 10) with no warning. The program now names it and does not build the shelves until you choose another item. If the project file carries a copy, you are asked on opening whether to restore it."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "new": [
+          {
+            "title": "Seize ambiances pour le rendu",
+            "body": [
+              "Dans le Composer, Préparer l'ambiance, dans la barre de menus, ouvre un guide en quatre étapes : ambiance, mobilier, lumières, prise de vue. La vue 3D montre aussitôt chaque choix et chaque étape peut être annulée. La colonne des meubles a maintenant la même présentation, en deux pages : Meubles et Pièce.",
+              "Les ambiances vont du Moyen-Orient au showroom neutre, en passant par les styles scandinave, moderne, industriel, classique, méditerranéen, japandi et rustique. Chacune a trois combinaisons de couleurs et s'adapte aux dimensions et aux angles de votre pièce ; sol, murs et fenêtre peuvent être changés.",
+              "Il y a aussi trois combles, une cuisine et une salle de bains avec de vrais carreaux, un jardin avec pavillon et une terrasse. Dans les combles, choisissez Toit et Hauteur du côté bas : Automatique garde le toit au-dessus de vos meubles. En plein air, Vue de jour change ce que l'on voit autour. Trois baignoires et deux douches se trouvent dans l'ameublement, catégorie Salle de bains : ajoutez-les et déplacez-les comme les autres objets."
+            ]
+          },
+          {
+            "title": "Heure de la journée",
+            "body": [
+              "Matin, journée, après-midi, soir ou nuit : le soleil, le ciel et le poids des lampes changent. Le matin, le soleil entre bas ; en journée, à 45 degrés, avec des ombres nettes : sa force se règle. Les lumières s'allument et s'éteignent toutes ensemble, séparément pour le jour et le soir. Faisceaux de lumière › Visibles dans l'air montre aussi les rayons dans l'air, de la fenêtre au sol : l'option est désactivée au départ."
+            ]
+          },
+          {
+            "title": "Vues de nuit et cadre de la prise de vue",
+            "body": [
+              "La nuit, choisissez Vue, ce que l'on voit par les fenêtres (neuf vues : ville, village, mer, campagne et neige, ou seulement le ciel), et Balcon, avec garde-corps et lampe. Aux autres heures, le ciel reste dehors.",
+              "Avec un Format différent de celui de la vue, un cadre sur la vue 3D montre exactement ce qui entre dans l'image ; le reste est assombri."
+            ]
+          },
+          {
+            "title": "Mobilier, lampes et plantes",
+            "body": [
+              "Soixante objets : plantes, suspensions, lampadaires, lumières décoratives, tapis, vases, miroir, fauteuil, chaussures. Faites-les glisser dans la pièce : ils se posent seuls au sol, aux murs, au plafond ou sur un meuble. Mobilier conseillé remplit la pièce en un clic. Les tapis ont un motif noué et de vrais poils de laine, pas une surface lisse. Livres, vases et lampes se posent aussi sur les étagères, les séparations horizontales et les tables basses, avec six compositions de livres. Un miroir reflète aussi la partie de la pièce située derrière l'observateur, complétée dans le style de l'environnement choisi.",
+              "Il y a deux tables basses rondes, l'une à base en lattes, l'autre à pied central : ce que vous posez dessus les suit quand vous les déplacez ou les tournez. Le fauteuil a des coutures, du tissu et un coussin moelleux ; le bois et le marbre des tables ont des veines à l'échelle réelle.",
+              "Pour une cuisine, la catégorie Cuisine propose l'évier une cuve et l'évier deux cuves, avec robinet. Ils se posent sur un meuble sous-évier et en prennent les mesures. Ils apportent le plan de travail, qui couvre aussi les meubles voisins de même hauteur ; avec Sur ce meuble seulement, vous le limitez au seul meuble sous-évier. L'épaisseur et la finition du plan, de la cuve et du robinet se choisissent. Il y a quatre robinets : col de cygne, carré, professionnel à ressort et classique à deux poignées. La cuve est d'abord aussi grande que le meuble le permet : Largeur de la cuve, Cuve, avant-arrière et Profondeur de la cuve en fixent les mesures. Le plan n'est visible que dans la scène et dans le rendu : il n'entre ni dans la liste de débit, ni dans la CNC, ni dans le devis.",
+              "La même catégorie propose une plaque à induction et une plaque à gaz, à quatre ou cinq feux. Elles vont sur un meuble bas d'au moins 60 cm de large, avec ou sans dessus, et ne se déplacent que le long du meuble. À côté d'un évier, elles se posent sur son plan de travail, sinon elles en apportent un. Largeur vaut 60, 75 ou 90 cm : Automatique prend la plus grande possible. Feux les montre allumés, éteints ou allumés seulement sous les casseroles. Il y a aussi six casseroles et poêles : un clic les met sur un feu libre, en les faisant glisser elles se centrent sur le feu le plus proche (Ctrl désactive ce centrage) et elles suivent la plaque quand vous la déplacez. Pour chacune, choisissez les finitions, Couvercle et Contenu.",
+              "Pour le carrelage derrière la cuisine, ajoutez Crédence carrelée : elle se place seule derrière la rangée de meubles bas, du plan de travail aux meubles hauts, ou sur 60 cm de haut s'il n'y en a pas. Elle convient à tous les environnements. Motif en propose huit : métro blanc, zellige vert, bleu mer, carreaux roses, faïence colorée, carreaux de ciment en deux coloris et une dalle de marbre. Largeur et Hauteur se saisissent, et l'objet glisse le long du mur ; les fenêtres restent dégagées. Si vous déplacez ensuite les meubles, Adapter aux meubles la remesure. Dans l'environnement cuisine, les autres murs restent sans carrelage : remettez-le avec Carrelage mural, dans 1 Ambiance.",
+              "Au-dessus de la plaque se place la hotte : Hotte pyramide et Hotte cloche ont une cheminée qui monte d'elle-même jusqu'au plafond, même incliné ; la Hotte sous meuble haut se place sous les meubles hauts. Elle se centre toute seule sur la plaque, à 65 cm du plan (75 sur le gaz), en 60, 75 ou 90 cm de large. Choisissez la finition et la lumière. Si un meuble haut occupe la place de la cheminée, le programme le dit. Si vous déplacez les meubles, Adapter aux meubles la ramène au-dessus de la plaque.",
+              "Le four s'encastre dans un meuble qui a une niche pour lui : libre, sans porte devant, large de 56 à 59 cm, haute d'au moins 58 et profonde d'au moins 45. Un vrai four demande environ 55 cm : au-dessous de 53, le programme le place quand même et vous avertit. Un meuble bas ou une colonne de 60 cm de large avec une niche de 60 cm convient, avec un tiroir dessous. Il trouve sa niche tout seul et se déplace d'un meuble à l'autre à la souris. Il y a cinq modèles : en inox, aussi avec horloge, blanc et deux noirs. Porte du four la laisse fermée, entrouverte ou ouverte ; En cuisson y met du pain ou une pizza ; la lumière intérieure s'allume et se règle. Si le meuble a une plinthe, Grille de plinthe ajoute celle d'aération.",
+              "Les maniques vont toujours par deux, l'une sur l'autre et légèrement décalées, en six motifs : coquelicots, lavande, carreaux bleus, citrons, vichy rouge et rayures. Amenez-les sur un mur et elles se suspendent à un crochet ; sur un meuble ou une table basse, elles se posent à plat. Le choix se fait aussi dans Pose. Tissu, bordure, motif et crochet changent de couleur."
+            ]
+          },
+          {
+            "title": "Cadres, et votre image dans les tableaux",
+            "body": [
+              "Pour les miroirs et les tableaux, choisissez Modèle de cadre (huit, du plus fin au baroque), Forme et, pour les tableaux, Passe-partout. Choisir une image met une de vos photos dans le tableau : une copie reste dans le fichier de la pièce, et Comme l'image donne au cadre ses proportions."
+            ]
+          },
+          {
+            "title": "Rendus enregistrés avec la pièce",
+            "body": [
+              "Une fois le rendu terminé, cliquez sur Garder dans la pièce et donnez-lui un nom : image, cadrage et mise en scène restent dans la pièce. Rendering › Rendus enregistrés l'affiche aussitôt, sans refaire le calcul, et place la vue 3D sur le même cadrage ; les flèches ← et → passent aux autres, Échap ferme. Reprendre cette mise en scène rétablit l'ambiance et les objets de ce moment : les meubles et ce qui est posé dessus restent tels quels. Enregistrez la pièce pour garder les rendus dans le fichier."
+            ]
+          },
+          {
+            "title": "Lumières dans le meuble",
+            "body": [
+              "Spots, bandes LED et tubes LED aux points que vous choisissez : sous le dessus ou une étagère, sur les côtés, devant, au centre ou derrière. La lumière s'arrête aux séparations et suit le meuble quand vous le déplacez, le tournez ou en changez les dimensions, y compris dans l'éditeur de rendu.",
+              "Mobilier et lumières ne servent qu'à l'image : programmes CNC, liste de débit, liste de quincaillerie et devis ne changent pas."
+            ]
+          },
+          {
+            "title": "Changer de matériau dans le Composer",
+            "body": [
+              "Changer de matériau, dans la colonne de gauche ou dans le menu Bibliothèque, essaie une autre finition sur les meubles de la pièce : la vue 3D et le rendu changent aussitôt. Choisissez toute la pièce, un meuble ou une seule pièce : appuyez sur Choisir une pièce dans la vue et cliquez une porte, par exemple, elle seule change. Vous pouvez aussi vous limiter aux portes et façades, au caisson, aux panneaux arrière ou aux étagères, et changer le chant.",
+              "Régénérer les modèles crée ensuite un nouveau projet pour chaque meuble modifié, avec le matériau dans le nom, et le place dans la pièce : programmes CNC, liste de débit et devis utilisent le matériau du rendu. Les projets originaux ne sont pas touchés. Si vous exportez avec un matériau seulement à l'essai, le programme vous le dit avant."
+            ]
+          },
+          {
+            "title": "Six nouvelles typologies de meuble",
+            "body": [
+              "La grille Typologie de meuble propose maintenant Côtés façonnés, Élément d'extrémité courbe, Façade courbe, Îlot à plateaux façonnés, Meuble à gradins et Polygone vu de face. Le chapitre 20 du manuel les explique toutes.",
+              "Les courbes viennent de formes prêtes à l'emploi ou d'un dessin DXF. Une courbe est toujours le bord d'une planche plane, jamais une planche cintrée : le programme CNC la coupe avec de vrais arcs, elle prend un seul chant dont les mètres sont la longueur de la courbe, et les plans cotés en donnent les rayons. Si une courbe rentrante est plus serrée que la fraise, la génération CNC le signale."
+            ]
+          },
+          {
+            "title": "Formes courbes",
+            "body": [
+              "Côtés façonnés : les côtés et les séparations verticales suivent une courbe vue de côté, convexe, concave, en vague ou depuis un DXF.",
+              "Élément d'extrémité courbe : termine une rangée de meubles, à droite ou à gauche.",
+              "Façade courbe : portes et tiroirs restent plans, à fleur derrière la courbe.",
+              "Îlot à plateaux façonnés : plateaux en ellipse, à angles arrondis ou depuis un DXF, portés par des cloisons intérieures."
+            ]
+          },
+          {
+            "title": "Meuble à gradins",
+            "body": [
+              "Jusqu'à six colonnes de hauteurs différentes en un seul corps, par exemple pour un dessous d'escalier. Nombre de colonnes les ajoute et les retire à droite sans toucher aux autres. Chaque colonne a sa hauteur et sa largeur, et peut rester sans dessus.",
+              "Portes, tiroirs et étagères fonctionnent comme dans le meuble standard. Une séparation horizontale déplacée dans la vue 3D s'aligne à fleur des dessus des autres colonnes."
+            ]
+          },
+          {
+            "title": "Polygone vu de face",
+            "body": [
+              "Triangle, hexagone, maison, trapèze ou dessin DXF convexe à côtés droits, vus de face, avec un panneau arrière façonné. Les planches s'assemblent en onglet ou bout à bout ; les coupes inclinées demandent la lame 5 axes.",
+              "Les étagères sont fixes et s'ajoutent en divisant le compartiment à l'horizontale. Un compartiment avec une planche horizontale en dessous et une au-dessus se divise aussi à la verticale : la séparation repose entièrement sur les deux, et ses compartiments se divisent encore. Là où deux rangées de trous entrent dans la même planche par ses deux faces, elles sont décalées pour ne pas se rencontrer."
+            ]
+          },
+          {
+            "title": "Portes et tiroirs dans les meubles façonnés",
+            "body": [
+              "Tout compartiment rectangulaire de profondeur constante reçoit portes et tiroirs, même dans un meuble façonné : dans Côtés façonnés là où la façade est droite et verticale, dans Polygone vu de face entre deux planches verticales et deux horizontales. Le meuble de compensation reçoit des tiroirs si ses deux profondeurs sont égales, le Meuble depuis DXF sur un plan rectangulaire avec son seul côté porte sur le devant.",
+              "Quand un compartiment ne convient pas, l'entrée du menu reste grisée et dit pourquoi. Charnières, coulisses et perçages sont ceux du meuble standard."
+            ]
+          },
+          {
+            "title": "Range-chaussures, basculant ou à étagères inclinées",
+            "body": [
+              "Dans le Meuble standard, clic droit sur un compartiment vide › Ajouter un range-chaussures basculant : la porte s'ouvre vers le bas et emporte le panier avec ses étagères, sur un ou deux niveaux. Le panier est un article de la Bibliothèque de quincaillerie : en bois, avec deux pivots et deux broches d'arrêt, ou le kit Riex VS13 avec ses cadres en plastique.",
+              "Le Riex VS13 existe à deux étagères ou à une (planches de 68 et 140 mm). Les planches ont 12 mm d'épaisseur et entrent dans les logements des cadres ; la porte se visse de l'intérieur, avec trois vis par côté : cadres, logements et vis sont visibles dans la vue 3D. Le fabricant n'indique ni la vis ni l'avant-trou dans la porte : si vous les connaissez, écrivez-les dans l'article, sous Perçages sur la porte.",
+              "Le même compartiment peut recevoir autant de portes basculantes qu'il en entre, sans séparations : égales, ou avec une formule des hauteurs comme */*/* ou 400/*/*. La fenêtre dit aussitôt combien il en entre et, pour les paniers en bois, permet de choisir l'angle d'ouverture.",
+              "Ajouter des étagères inclinées pour chaussures… pose au contraire des étagères fixes avec un arrêt de chaussures, derrière une porte normale ou sans porte.",
+              "Le basculant se place dans le compartiment : si les portes sont en recouvrement, le programme propose de passer à Encastrée (à fleur). Si le panier heurte un panneau en s'ouvrant, la modification est refusée et un message dit pourquoi.",
+              "Dans le Composer, sous Préparer l'ambiance, la catégorie Chaussures compte six paires : escarpin, ballerine, mocassin, chaussure à lacets, basket et bottine. Un clic les place dans le range-chaussures et ouvre la porte ; quand la porte bouge, les chaussures la suivent, dans le rendu aussi. Une paire qui n'entre pas dans ce niveau est refusée.",
+              "Les mesures des articles en bois sont un point de départ : essayez-les sur une vraie pièce avant de produire. Un module ou une pièce avec un basculant ne s'ouvre pas dans une version antérieure."
+            ]
+          },
+          {
+            "title": "Poignées, 35 formes, mesures et couleurs",
+            "body": [
+              "Barres et boutons ont beaucoup de nouvelles formes (elliptique, en losange, en pont, en vague, avec blocs, disque, cuir…) : 19 pour les barres et 16 pour les boutons en tout. Il y a de nouvelles finitions métal, bois et cuir, et une couleur au choix.",
+              "Dans la Bibliothèque de quincaillerie, chaque poignée peut avoir ses mesures et une seconde couleur pour les pieds.",
+              "52 poignées du catalogue des fabricants ont un modèle 3D ressemblant, avec les entraxes et les finitions du fabricant. Appliquer un modèle du catalogue… habille aussi un article existant. Trous et programmes CNC ne changent pas."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer, déplacer meubles et décoration",
+            "body": [
+              "Pendant le déplacement d'un meuble, la vue reste en perspective et le meuble suit la souris. Pointez un mur et le meuble s'y adosse, sans le traverser. Le magnétisme a la même force de près et de loin : murs, angles, murs obliques, meubles voisins, même tournés. Il aligne aussi les côtés et les centres, et une ligne orange montre ce qui retient le meuble. Il en va de même pour la décoration, les lampes et les tableaux, qui se déplacent avec le bouton droit comme les meubles. Pour mettre un objet dans un meuble ou sur une table basse, pointez-le n'importe où : l'objet trouve la hauteur tout seul et l'étagère choisie s'allume. Ctrl déplace sans magnétisme ; avec un meuble, R le tourne de 90° et Échap annule."
+            ]
+          },
+          {
+            "title": "Colonne de gauche facile à rouvrir",
+            "body": [
+              "Quand la colonne de gauche est complètement fermée, la poignée au bord de la fenêtre s'élargit et montre une prise. Faites-la glisser, ou cliquez dessus pour retrouver la largeur précédente. Dans Cabinet Designer et dans le Composer."
+            ]
+          },
+          {
+            "title": "Le modèle de pièce Arabic n'existe plus",
+            "body": [
+              "L'ambiance Moyen-Orient, dessinée par nous, le remplace. La mise à jour supprime le dossier Arabic du programme : si vous aviez personnalisé ce modèle, copiez-le ailleurs avant la mise à jour.",
+              "Une pièce préparée avec la 9.0.0 s'ouvre aussi dans une version antérieure, qui perd la scène si elle enregistre la pièce."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer, rendu terminé",
+            "body": [
+              "Après avoir déplacé la colonne de gauche, le cube de vue pouvait couvrir les boutons Enregistrer et Fermer d'un rendu terminé. Les boutons restent maintenant cliquables."
+            ]
+          },
+          {
+            "title": "Composer, quincaillerie à jour",
+            "body": [
+              "Actualiser les modules modifiés utilisait la bibliothèque de quincaillerie lue au démarrage : une poignée modifiée dans Cabinet Designer restait inchangée jusqu'à la réouverture du Composer. La bibliothèque est maintenant relue, et si un module ne peut pas être actualisé, le Composer le dit."
+            ]
+          },
+          {
+            "title": "Composer, cadrage du rendu",
+            "body": [
+              "Avec un Format plus large que la vue 3D, le rendu prenait aussi sur les côtés des parties invisibles à l'écran et, avec une vue plus haute que large, il coupait le haut et le bas. Il ne prend désormais que ce que montre la vue."
+            ]
+          },
+          {
+            "title": "Photos du Catalogue fabricants",
+            "body": [
+              "Sur certains PC, les photos des fabricants ne se téléchargeaient pas, sans aucun message. Elles arrivent désormais."
+            ]
+          },
+          {
+            "title": "Porte encastrée sur plusieurs compartiments",
+            "body": [
+              "Une porte encastrée posée sur un compartiment et sur les deux moitiés du voisin finissait dans la séparation entre les deux. La séparation recule maintenant derrière la porte, dans toutes les typologies."
+            ]
+          },
+          {
+            "title": "Poignée ou charnière par défaut supprimée",
+            "body": [
+              "Si la poignée ou la charnière choisie par défaut dans la Configuration technologique était supprimée de la Bibliothèque de quincaillerie, Cabinet Designer ne démarrait plus. Il s'ouvre désormais : la ligne montre l'article manquant, et le programme le nomme quand une porte l'utilise."
+            ]
+          },
+          {
+            "title": "Taquet supprimé de la bibliothèque",
+            "body": [
+              "Si le taquet d'un projet n'était plus dans la Bibliothèque de quincaillerie, les côtés étaient percés pour le taquet standard (Ø 5 × 10) sans aucun avertissement. Le programme le nomme désormais et ne construit pas les étagères tant que vous n'avez pas choisi un autre article. Si le fichier du projet en contient une copie, l'ouverture propose de le restaurer."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "new": [
+          {
+            "title": "Sechzehn Umgebungen für das Rendering",
+            "body": [
+              "Im Composer öffnet Umgebung vorbereiten in der Menüleiste eine Anleitung in vier Schritten: Umgebung, Einrichtung, Licht, Aufnahme. Die 3D-Ansicht zeigt jede Wahl sofort, und jeder Schritt lässt sich rückgängig machen. Die Möbelspalte hat jetzt dasselbe Aussehen, auf zwei Seiten: Möbel und Raum.",
+              "Die Umgebungen reichen von nahöstlich über skandinavisch, modern, Industrie-Loft, klassisch, mediterran, Japandi und rustikal bis zum neutralen Showroom. Jede hat drei Farbkombinationen und passt sich den Maßen und Winkeln Ihres Raums an; Boden, Wände und Fenster lassen sich ändern.",
+              "Dazu kommen drei Dachgeschosse, eine Küche und ein Bad mit echten Fliesen, ein Garten mit Pavillon und eine Terrasse. In den Dachgeschossen wählen Sie Dach und Höhe der niedrigen Seite: Automatisch hält das Dach über Ihren Möbeln. Im Freien ändert Aussicht am Tag, was ringsum zu sehen ist. Drei Badewannen und zwei Duschen finden Sie in der Einrichtung, Kategorie Bad: Sie werden wie die anderen Objekte hinzugefügt und verschoben."
+            ]
+          },
+          {
+            "title": "Tageszeit",
+            "body": [
+              "Morgen, Tag, Nachmittag, Abend oder Nacht: Sonne, Himmel und die Wirkung der Lampen ändern sich. Morgens scheint die Sonne flach herein, tagsüber mit 45 Grad und klaren Schatten; ihre Stärke ist einstellbar. Alle Lichter lassen sich gemeinsam schalten, getrennt für Tag und Abend. Lichtbündel › In der Luft sichtbar zeigt die Strahlen auch in der Luft, vom Fenster bis zum Boden: anfangs ausgeschaltet."
+            ]
+          },
+          {
+            "title": "Nächtliche Aussichten und Rahmen der Aufnahme",
+            "body": [
+              "Nachts wählen Sie Aussicht, also was vor den Fenstern zu sehen ist (neun Ansichten von Stadt, Dorf, Meer, Land und Schnee oder nur der Himmel), und Balkon mit Geländer und Lampe. Zu den anderen Tageszeiten bleibt draußen der Himmel.",
+              "Weicht das Format von der Ansicht ab, zeigt ein Rahmen über der 3D-Ansicht genau, was ins Bild kommt; der Rest ist abgedunkelt."
+            ]
+          },
+          {
+            "title": "Möbel, Lampen und Pflanzen",
+            "body": [
+              "Sechzig Objekte: Pflanzen, Hängeleuchten, Stehleuchten, Dekoleuchten, Teppiche, Vasen, Spiegel, Sessel, Schuhe. Ziehen Sie sie in den Raum: Sie setzen sich von selbst auf den Boden, an die Wände, an die Decke oder auf ein Möbel. Empfohlene Einrichtung füllt den Raum mit einem Klick. Die Teppiche haben ein geknüpftes Muster und echten Wollflor statt einer glatten Fläche. Bücher, Vasen und Lampen stehen auch auf Fachböden, waagerechten Trennwänden und Couchtischen, mit sechs Büchergruppen. Ein Spiegel zeigt auch den Teil des Raums hinter dem Betrachter, ergänzt im Stil der gewählten Umgebung.",
+              "Es gibt zwei runde Couchtische, einen mit Lamellenfuß und einen auf einer Säule: Was Sie daraufstellen, folgt ihnen beim Verschieben und Drehen. Der Sessel hat Nähte, Stoff und ein weiches Kissen; Holz und Marmor der Tische haben eine Maserung in echter Größe.",
+              "Für eine Küche gibt es in der Kategorie Küche die Einzelspüle und die Doppelspüle, mit Armatur. Sie gehören auf einen Spülenunterschrank und übernehmen seine Maße. Sie bringen die Arbeitsplatte mit, die auch die angrenzenden Möbel gleicher Höhe bedeckt; mit Nur auf diesem Möbel begrenzen Sie sie auf den Spülenunterschrank. Stärke der Platte und Oberfläche von Platte, Becken und Armatur sind wählbar. Es gibt vier Armaturen: Schwanenhals, eckig, Profi mit Feder und klassisch mit zwei Griffen. Das Becken ist zunächst so groß, wie es das Möbel zulässt: Mit Beckenbreite, Becken, vorn-hinten und Beckentiefe geben Sie die Maße ein. Die Platte ist nur in der Szene und im Rendering zu sehen: Sie erscheint nicht in Stückliste, CNC und Angebot.",
+              "In derselben Kategorie gibt es ein Induktionskochfeld und ein Gaskochfeld mit vier oder fünf Kochstellen. Sie kommen auf ein mindestens 60 cm breites Unterschrankmöbel, mit oder ohne Deckel, und lassen sich nur entlang des Möbels verschieben. Neben einer Spüle liegen sie auf deren Arbeitsplatte, sonst bringen sie eine mit. Breite ist 60, 75 oder 90 cm: Automatisch nimmt die größte, die passt. Kochstellen zeigt sie an, aus oder nur unter den Töpfen an. Dazu kommen sechs Töpfe und Pfannen: Ein Klick stellt sie auf eine freie Kochstelle, beim Ziehen rasten sie mittig auf der nächsten ein (Strg schaltet das ab), und sie folgen dem Kochfeld, wenn Sie es verschieben. Für jeden wählen Sie Oberflächen, Deckel und Inhalt.",
+              "Für Fliesen hinter der Küche fügen Sie Fliesenspiegel hinzu: Er setzt sich selbst hinter die Reihe der Unterschränke, von der Arbeitsplatte bis zu den Hängeschränken, oder 60 cm hoch, wenn es keine gibt. Er passt in jede Umgebung. Muster bietet acht: weiße Metrofliesen, grüne Zellige, Meerblau, rosa Quadrate, bunte Majolika, Zementfliesen in zwei Farbstellungen und eine Marmorplatte. Breite und Höhe lassen sich eingeben, und das Objekt wird an der Wand entlang gezogen; Fenster bleiben frei. Wenn Sie die Möbel danach verschieben, misst An die Möbel anpassen neu. In der Küchenumgebung bleiben die anderen Wände ohne Fliesen: zurückholen mit Wandfliesen in 1 Umgebung.",
+              "Über das Kochfeld gehört die Haube: Pyramidenhaube und Glockenhaube haben einen Kamin, der von selbst bis zur Decke reicht, auch zur schrägen; die Unterbauhaube kommt unter die Hängeschränke. Sie zentriert sich selbst über dem Kochfeld, 65 cm über der Platte (75 bei Gas), 60, 75 oder 90 cm breit. Oberfläche und Licht sind wählbar. Nimmt ein Hängeschrank den Platz des Kamins ein, sagt es das Programm. Wenn Sie die Möbel verschieben, setzt An die Möbel anpassen sie wieder über das Kochfeld.",
+              "Der Backofen wird in ein Möbel mit passendem Fach eingebaut: frei, ohne Tür davor, 56 bis 59 cm breit, mindestens 58 hoch und 45 tief. Ein echter Backofen braucht etwa 55 cm: Unter 53 setzt ihn das Programm trotzdem ein und weist darauf hin. Geeignet ist ein 60 cm breiter Unter- oder Hochschrank mit einem 60 cm hohen Fach, darunter eine Schublade. Er findet das Fach von selbst und lässt sich von einem Möbel zum anderen ziehen. Es gibt fünf Modelle: Edelstahl, auch mit Uhr, Weiß und zwei schwarze. Backofentür lässt sie geschlossen, angelehnt oder offen; Im Ofen legt Brot oder Pizza hinein; das Innenlicht lässt sich schalten und einstellen. Hat das Möbel einen Sockel, fügt Sockelgitter das Lüftungsgitter hinzu.",
+              "Topflappen gibt es immer paarweise, einer über dem anderen und leicht versetzt, in sechs Mustern: Mohn, Lavendel, blaue Karos, Zitronen, rot-weiß kariert und Streifen. An einer Wand hängen sie an einem Haken; auf einem Möbel oder Couchtisch liegen sie flach. Das lässt sich auch unter Lage wählen. Stoff, Einfassung, Muster und Haken wechseln die Farbe."
+            ]
+          },
+          {
+            "title": "Rahmen und Ihr eigenes Bild",
+            "body": [
+              "Für Spiegel und Bilder wählen Sie Rahmenmodell (acht, von schmal bis barock), Form und bei Bildern Passepartout. Bild wählen setzt ein eigenes Foto in das Bild: Eine Kopie bleibt in der Raumdatei, und Wie das Bild gibt dem Rahmen dessen Proportionen."
+            ]
+          },
+          {
+            "title": "Renderings beim Raum gespeichert",
+            "body": [
+              "Ist ein Rendering fertig, klicken Sie auf Im Raum behalten und geben ihm einen Namen: Bild, Ausschnitt und Einrichtung bleiben beim Raum. Rendering › Gespeicherte Renderings zeigt es sofort, ohne neue Berechnung, und stellt die 3D-Ansicht auf denselben Ausschnitt; mit den Pfeilen ← und → geht es zu den anderen, Esc schließt. Diese Einrichtung übernehmen stellt Umgebung und Objekte von damals wieder her: Die Möbel und was darauf steht bleiben, wie sie sind. Speichern Sie den Raum, damit die Renderings in der Datei bleiben."
+            ]
+          },
+          {
+            "title": "Licht im Möbel",
+            "body": [
+              "Spots, LED-Streifen und LED-Röhren an den Punkten Ihrer Wahl: unter dem Deckel oder einem Boden, an den Seiten, vorne, in der Mitte oder hinten. Das Licht endet an den Trennwänden und folgt dem Möbel, wenn Sie es verschieben, drehen oder seine Maße ändern, auch im Render-Editor.",
+              "Einrichtung und Licht dienen nur dem Bild: CNC-Programme, Zuschnittliste, Beschlagliste und Angebot ändern sich nicht."
+            ]
+          },
+          {
+            "title": "Material im Composer ändern",
+            "body": [
+              "Material ändern, in der linken Spalte oder im Menü Bibliothek, probiert eine andere Oberfläche an den Möbeln im Raum aus: 3D-Ansicht und Rendering ändern sich sofort. Wählen Sie den ganzen Raum, ein Möbel oder ein einzelnes Teil: Drücken Sie Teil in der Ansicht wählen und klicken Sie zum Beispiel eine Tür an, nur diese ändert sich. Sie können sich auch auf Türen und Fronten, Korpus, Rückwände oder Einlegeböden beschränken und das Kantenband ändern.",
+              "Modelle neu erzeugen erstellt dann für jedes geänderte Möbel ein neues Projekt mit dem Material im Namen und setzt es in den Raum: CNC-Programme, Zuschnittliste und Angebot verwenden das Material des Renderings. Die ursprünglichen Projekte bleiben unberührt. Wenn Sie mit einem Material auf Probe exportieren, sagt es das Programm vorher."
+            ]
+          },
+          {
+            "title": "Sechs neue Möbeltypologien",
+            "body": [
+              "Im Raster Möbeltypologie gibt es jetzt Geformte Seiten, Gebogenes Abschlusselement, Gebogene Front, Insel mit geformten Platten, Stufenschrank und Vieleck in der Vorderansicht. Kapitel 20 des Handbuchs erklärt sie alle.",
+              "Kurven stammen aus fertigen Formen oder aus einer DXF-Zeichnung. Eine Kurve ist immer die Kante eines ebenen Bretts, nie ein gebogenes Brett: Das CNC-Programm schneidet sie mit echten Bögen, sie bekommt eine einzige Kante, deren Meter der Länge der Kurve entsprechen, und die bemaßten Zeichnungen geben ihre Radien an. Ist eine nach innen gehende Kurve enger als der Fräser, meldet es die CNC-Erzeugung."
+            ]
+          },
+          {
+            "title": "Gebogene Formen",
+            "body": [
+              "Geformte Seiten: Seiten und senkrechte Trennwände folgen einer von der Seite gesehenen Kurve, konvex, konkav, als Welle oder aus DXF.",
+              "Gebogenes Abschlusselement: schließt eine Schrankzeile rechts oder links ab.",
+              "Gebogene Front: Türen und Schubladen bleiben eben, bündig hinter der Kurve.",
+              "Insel mit geformten Platten: Platten als Ellipse, mit abgerundeten Ecken oder aus DXF, getragen von inneren Zwischenwänden."
+            ]
+          },
+          {
+            "title": "Stufenschrank",
+            "body": [
+              "Bis zu sechs Säulen unterschiedlicher Höhe in einem Korpus, zum Beispiel für den Raum unter einer Treppe. Anzahl der Säulen fügt sie rechts hinzu oder entfernt sie dort, ohne die anderen zu ändern. Jede Säule hat ihre eigene Höhe und Breite und kann ohne Deckel bleiben.",
+              "Türen, Schubladen und Einlegeböden funktionieren wie beim Standardschrank. Eine waagerechte Trennwand, die Sie in der 3D-Ansicht ziehen, rastet bündig mit den Deckeln der anderen Säulen ein."
+            ]
+          },
+          {
+            "title": "Vieleck in der Vorderansicht",
+            "body": [
+              "Dreieck, Sechseck, Haus, Trapez oder eine konvexe DXF-Zeichnung mit geraden Seiten, von vorne gesehen, mit geformter Rückwand. Die Bretter werden auf Gehrung oder stumpf verbunden; die Schrägschnitte brauchen das 5-Achsen-Sägeblatt.",
+              "Die Einlegeböden sind fest, man fügt sie durch waagerechtes Teilen des Fachs hinzu. Ein Fach mit einem waagerechten Brett darunter und einem darüber lässt sich auch senkrecht teilen: Die Trennwand liegt auf beiden ganz auf, und ihre Fächer lassen sich weiter teilen. Wo zwei Bohrreihen von beiden Flächen in dasselbe Brett gehen, werden sie versetzt, damit sie sich nicht treffen."
+            ]
+          },
+          {
+            "title": "Türen und Schubladen in geformten Schränken",
+            "body": [
+              "Jedes rechteckige Fach mit gleichbleibender Tiefe nimmt Türen und Schubladen auf, auch in einem geformten Schrank: bei Geformte Seiten dort, wo die Front gerade und senkrecht ist, beim Vieleck in der Vorderansicht zwischen zwei senkrechten und zwei waagerechten Brettern. Der Ausgleichsschrank nimmt Schubladen auf, wenn beide Tiefen gleich sind, der Schrank aus DXF bei rechteckigem Grundriss mit der einzigen Türseite vorne.",
+              "Wo ein Fach nicht geeignet ist, bleibt der Menüeintrag grau und sagt, warum. Scharniere, Führungen und Bohrungen sind die des Standardschranks."
+            ]
+          },
+          {
+            "title": "Schuhschrank, als Kipper oder mit schrägen Böden",
+            "body": [
+              "Im Standardschrank Rechtsklick auf ein leeres Fach › Schuhkipper hinzufügen: Die Tür öffnet nach unten und nimmt den Korb mit seinen Böden mit, auf einer oder zwei Ebenen. Der Korb ist ein Artikel der Beschlagbibliothek: aus Holz, mit zwei Zapfen und zwei Anschlagstiften, oder das Set Riex VS13 mit Kunststoffrahmen.",
+              "Das Riex VS13 gibt es mit zwei Böden oder mit einem (Bretter von 68 und 140 mm). Die Bretter sind 12 mm dick und stecken in den Aufnahmen der Rahmen; die Tür wird von innen mit drei Schrauben pro Seite verschraubt: Rahmen, Aufnahmen und Schrauben sind in der 3D-Ansicht zu sehen. Der Hersteller nennt weder die Schraube noch die Vorbohrung in der Tür: Wenn Sie sie kennen, tragen Sie sie im Artikel unter Bohrungen in der Tür ein.",
+              "In dasselbe Fach passen so viele Schuhkipper, wie Platz haben, ohne Trennböden: gleich hoch oder mit einer Höhenformel wie */*/* oder 400/*/*. Das Fenster zeigt sofort, wie viele passen, und lässt bei Holzkörben den Öffnungswinkel wählen.",
+              "Schräge Schuhböden hinzufügen… setzt dagegen feste Böden mit Schuhstopper ein, hinter einer normalen Tür oder offen.",
+              "Der Schuhkipper sitzt im Fach: Sind die Türen aufliegend, schlägt das Programm den Wechsel zu Eingelassen (bündig) vor. Stößt der Korb beim Öffnen an eine Platte, wird die Änderung abgelehnt und eine Meldung nennt den Grund.",
+              "Im Composer enthält die Kategorie Schuhe unter Umgebung vorbereiten sechs Paare: Pumps, Ballerina, Slipper, Schnürschuh, Sneaker und Stiefelette. Ein Klick stellt sie in den Schuhkipper und öffnet die Tür; bewegt sich die Tür, gehen die Schuhe mit, auch im Rendering. Ein Paar, das nicht in diese Ebene passt, wird abgelehnt.",
+              "Die Maße der Holzartikel sind ein Ausgangspunkt: vor der Fertigung an einem echten Teil ausprobieren. Ein Modul oder ein Raum mit Schuhkipper lässt sich in einer früheren Version nicht öffnen."
+            ]
+          },
+          {
+            "title": "Griffe, 35 Formen, Maße und Farben",
+            "body": [
+              "Bügelgriffe und Knöpfe haben viele neue Formen (elliptisch, rautenförmig, Brückenform, Wellenform, mit Endblöcken, Scheibe, Leder…): insgesamt 19 für Bügelgriffe und 16 für Knöpfe. Es gibt neue Oberflächen in Metall, Holz und Leder und eine Farbe nach Wahl.",
+              "In der Beschlägebibliothek kann jeder Griff eigene Maße und eine zweite Farbe für die Füße haben.",
+              "52 Griffe im Herstellerkatalog haben ein ähnliches 3D-Modell mit Lochabständen und Oberflächen des Herstellers. Modell aus dem Katalog anwenden… gilt auch für einen vorhandenen Artikel. Bohrungen und CNC-Programme ändern sich nicht."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer, Möbel und Einrichtung verschieben",
+            "body": [
+              "Beim Verschieben eines Möbels bleibt die Ansicht perspektivisch und das Möbel folgt der Maus. Zeigen Sie auf eine Wand, und das Möbel stellt sich daran, ohne hindurchzugehen. Das Einrasten ist aus der Nähe und aus der Ferne gleich stark: Wände, Ecken, schräge Wände, benachbarte Möbel, auch gedrehte. Es richtet auch Seiten und Mitten aus, und eine orange Linie zeigt, woran das Möbel eingerastet ist. Das gilt auch für Einrichtung, Lampen und Bilder, die wie die Möbel mit der rechten Maustaste verschoben werden. Um ein Objekt in ein Möbel oder auf einen Couchtisch zu stellen, zeigen Sie an beliebiger Stelle darauf: Die Höhe findet es selbst, und der gewählte Fachboden leuchtet auf. Strg verschiebt ohne Einrasten; bei einem Möbel dreht R um 90° und Esc bricht ab."
+            ]
+          },
+          {
+            "title": "Linke Spalte leicht wieder zu öffnen",
+            "body": [
+              "Ist die linke Spalte ganz zugeschoben, wird der Griff am Fensterrand breiter und zeigt eine Griffmarke. Ziehen Sie ihn, oder klicken Sie darauf, um die vorige Breite wiederherzustellen. In Cabinet Designer und im Composer."
+            ]
+          },
+          {
+            "title": "Das Raummodell Arabic entfällt",
+            "body": [
+              "An seine Stelle tritt die von uns gezeichnete nahöstliche Umgebung. Das Update entfernt den Ordner Arabic aus dem Programm: Wenn Sie dieses Modell angepasst hatten, kopieren Sie es vor dem Update an einen anderen Ort.",
+              "Ein mit 9.0.0 eingerichteter Raum öffnet sich auch in einer früheren Version, die die Szene aber verliert, wenn sie den Raum speichert."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer, fertiges Rendering",
+            "body": [
+              "Nach dem Verschieben der linken Spalte konnte der Ansichtswürfel die Schaltflächen Speichern und Schließen eines fertigen Renderings verdecken. Die Schaltflächen bleiben jetzt anklickbar."
+            ]
+          },
+          {
+            "title": "Composer, aktuelle Beschläge",
+            "body": [
+              "Geänderte Module aktualisieren verwendete die beim Start gelesene Beschlagbibliothek: Ein in Cabinet Designer geänderter Griff blieb unverändert, bis der Composer neu geöffnet wurde. Die Bibliothek wird jetzt neu gelesen, und kann ein Modul nicht aktualisiert werden, meldet der Composer es."
+            ]
+          },
+          {
+            "title": "Composer, Bildausschnitt des Renderings",
+            "body": [
+              "War das Format breiter als die 3D-Ansicht, nahm das Rendering seitlich auch Teile auf, die nicht zu sehen waren; war die Ansicht höher als breit, schnitt es oben und unten ab. Jetzt nimmt es nur auf, was die Ansicht zeigt."
+            ]
+          },
+          {
+            "title": "Fotos im Herstellerkatalog",
+            "body": [
+              "Auf einigen PCs wurden die Fotos der Hersteller ohne jede Meldung nicht geladen. Jetzt kommen sie an."
+            ]
+          },
+          {
+            "title": "Innenliegende Tür über mehrere Fächer",
+            "body": [
+              "Eine innenliegende Tür über einem Fach und den beiden Hälften des benachbarten lag in der Trennwand zwischen den beiden. Die Trennwand tritt jetzt hinter die Tür zurück, in jeder Bauform."
+            ]
+          },
+          {
+            "title": "Standardgriff oder -scharnier gelöscht",
+            "body": [
+              "Wurde der in der Technologiekonfiguration als Standard gewählte Griff oder das Scharnier aus der Beschlagbibliothek gelöscht, startete Cabinet Designer nicht mehr. Jetzt öffnet es sich: Die Zeile zeigt den fehlenden Artikel, und das Programm nennt ihn, sobald eine Tür ihn verwendet."
+            ]
+          },
+          {
+            "title": "Bodenträger aus der Bibliothek gelöscht",
+            "body": [
+              "War der Bodenträger eines Projekts nicht mehr in der Beschlagbibliothek, wurden die Seiten ohne Hinweis für den Standardträger (Ø 5 × 10) gebohrt. Jetzt nennt ihn das Programm und baut die Fachböden erst, wenn ein anderer Artikel gewählt ist. Enthält die Projektdatei eine Kopie, wird beim Öffnen gefragt, ob er wiederhergestellt werden soll."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "new": [
+          {
+            "title": "Dieciséis ambientes para el render",
+            "body": [
+              "En el Composer, Preparar el ambiente, en la barra de menús, abre una guía en cuatro pasos: ambiente, mobiliario, luces, toma. La vista 3D muestra al instante cada elección y cada paso se puede deshacer. La columna de los muebles tiene ahora el mismo aspecto, en dos páginas: Muebles y Sala.",
+              "Los ambientes van del estilo de Oriente Medio al showroom neutro, pasando por escandinavo, moderno, loft industrial, clásico, mediterráneo, japandi y rústico. Cada uno tiene tres combinaciones de colores y se adapta a las medidas y a los ángulos de tu habitación; suelo, paredes y ventana se pueden cambiar.",
+              "Hay también tres buhardillas, una cocina y un baño con azulejos de verdad, un jardín con cenador y una terraza. En las buhardillas elige Tejado y Altura del lado bajo: Automática mantiene el tejado por encima de tus muebles. Al aire libre, Vista de día cambia lo que se ve alrededor. Tres bañeras y dos duchas están en el mobiliario, categoría Baño: se añaden y se mueven como los demás objetos."
+            ]
+          },
+          {
+            "title": "Hora del día",
+            "body": [
+              "Mañana, día, tarde, atardecer o noche: cambian el sol, el cielo y el peso de las lámparas. Por la mañana el sol entra bajo y de día a 45 grados, con sombras nítidas: su fuerza se regula. Las luces se encienden y se apagan todas juntas, por separado para el día y la noche. Haces de luz › Visibles en el aire muestra los rayos también en el aire, de la ventana al suelo: al principio está desactivado."
+            ]
+          },
+          {
+            "title": "Vistas nocturnas y recuadro de la toma",
+            "body": [
+              "De noche elige Vista, lo que se ve por las ventanas (nueve vistas de ciudad, pueblo, mar, campo y nieve, o solo el cielo), y Balcón, con barandilla y lámpara. A las demás horas fuera queda el cielo.",
+              "Con un Formato distinto del de la vista, un recuadro sobre la vista 3D muestra exactamente lo que entra en la imagen; el resto se oscurece."
+            ]
+          },
+          {
+            "title": "Muebles, lámparas y plantas",
+            "body": [
+              "Sesenta objetos: plantas, lámparas de techo, lámparas de pie, luces decorativas, alfombras, jarrones, espejo, sillón, zapatos. Se arrastran a la habitación y se apoyan solos en el suelo, en las paredes, en el techo o sobre un mueble. Mobiliario recomendado llena la habitación con un clic. Las alfombras tienen dibujo anudado y pelo de lana real, no una superficie lisa. Libros, jarrones y lámparas se colocan también en estantes, divisores horizontales y mesitas, con seis composiciones de libros. Un espejo refleja también la parte de la habitación que queda detrás de quien mira, completada con el estilo del ambiente elegido.",
+              "Hay dos mesitas redondas, una con base de listones y otra de columna: lo que pones encima las sigue cuando las mueves o las giras. El sillón tiene costuras, tejido y un cojín mullido; la madera y el mármol de las mesitas tienen vetas a escala real.",
+              "Para una cocina, en la categoría Cocina están el fregadero de un seno y el de dos senos, con grifo. Van en un mueble bajo fregadero y toman sus medidas. Traen consigo la encimera, que cubre también los muebles contiguos de la misma altura; con Solo en este mueble la limitas al mueble bajo fregadero. Se eligen el grosor y el acabado de encimera, seno y grifo. Hay cuatro grifos: cuello de cisne, cuadrado, profesional de muelle y clásico de dos mandos. El seno nace tan grande como permite el mueble: con Ancho del seno, Seno, frente-fondo y Profundidad del seno escribes sus medidas. La encimera se ve solo en la escena y en el render: no entra en la lista de corte, el CNC ni el presupuesto.",
+              "En la misma categoría hay una placa de inducción y una placa de gas, con cuatro o cinco fuegos. Van sobre un mueble bajo de al menos 60 cm de ancho, con o sin tapa, y se mueven solo a lo largo del mueble. Junto a un fregadero se apoyan en su encimera; si no, traen una. Anchura es 60, 75 o 90 cm: Automática toma la mayor que cabe. Fuegos los muestra encendidos, apagados o encendidos solo bajo las ollas. Hay también seis ollas y sartenes: un clic las pone en un fuego libre, al arrastrarlas se centran en el fuego más cercano (Ctrl lo desactiva) y siguen a la placa cuando la mueves. De cada una eliges acabados, Tapa y Contenido.",
+              "Para los azulejos detrás de la cocina añade Salpicadero de azulejos: se coloca solo detrás de la fila de muebles bajos, desde la encimera hasta los muebles altos, o con 60 cm de alto si no los hay. Sirve en todos los ambientes. Diseño ofrece ocho: metro blanco, zellige verde, azul mar, cuadrados rosas, mayólica de colores, baldosas hidráulicas en dos colores y una losa de mármol. Anchura y Altura se escriben, y el objeto se arrastra a lo largo de la pared; las ventanas quedan libres. Si después mueves los muebles, Ajustar a los muebles lo vuelve a medir. En el ambiente cocina las demás paredes quedan sin azulejos: vuelve a ponerlos con Azulejos en las paredes, en 1 Ambiente.",
+              "Sobre la placa va la campana: Campana piramidal y Campana curva tienen un tubo que llega solo hasta el techo, también inclinado; la Campana bajo mueble alto se pone debajo de los muebles altos. Se centra sola sobre los fuegos, a 65 cm de la encimera (75 con gas), con 60, 75 o 90 cm de ancho. Se eligen el acabado y la luz. Si un mueble alto ocupa el sitio del tubo, el programa lo dice. Si mueves los muebles, Ajustar a los muebles la devuelve sobre los fuegos.",
+              "El horno se empotra en un mueble que tenga un hueco para él: libre, sin puerta delante, de 56 a 59 cm de ancho, al menos 58 de alto y 45 de fondo. Un horno real pide unos 55 cm: por debajo de 53 el programa lo coloca igualmente y avisa. Sirve un mueble bajo o una columna de 60 cm de ancho con un hueco de 60 cm, y debajo un cajón. Encuentra el hueco por sí solo y se arrastra de un mueble a otro. Hay cinco modelos: de acero, también con reloj, blanco y dos negros. Puerta del horno la deja cerrada, entreabierta o abierta; En el horno mete pan o pizza; la luz interior se enciende y se regula. Si el mueble tiene zócalo, Rejilla del zócalo añade la de ventilación.",
+              "Los agarradores van siempre en pareja, uno sobre otro y un poco desplazados, con seis dibujos: amapolas, lavanda, cuadros azules, limones, vichy rojo y rayas. Llévalos a una pared y se cuelgan de un gancho; llévalos a un mueble o a una mesita y quedan en plano. También se elige en Colocación. Tela, ribete, dibujo y gancho cambian de color."
+            ]
+          },
+          {
+            "title": "Marcos y tu imagen en los cuadros",
+            "body": [
+              "Para espejos y cuadros elige Modelo de marco (ocho, de fino a barroco), Forma y, para los cuadros, Paspartú. Elegir imagen pone en el cuadro una foto tuya: una copia queda en el archivo de la habitación, y Como la imagen da al marco sus proporciones."
+            ]
+          },
+          {
+            "title": "Renderizados guardados con la habitación",
+            "body": [
+              "Al terminar un renderizado pulsa Conservar en la habitación y dale un nombre: imagen, encuadre y puesta en escena quedan en la habitación. Rendering › Renderizados guardados lo muestra al instante, sin repetir el cálculo, y lleva la vista 3D al mismo encuadre; con las flechas ← y → pasas a los demás, con Esc cierras. Recuperar esta puesta en escena repone el ambiente y los objetos de ese momento: los muebles y lo que hay encima quedan como están. Guarda la habitación para mantener los renderizados en el archivo."
+            ]
+          },
+          {
+            "title": "Luces dentro del mueble",
+            "body": [
+              "Focos, tiras LED y tubos LED en los puntos que elijas: bajo la tapa o un estante, en los laterales, delante, en el centro o detrás. La luz se detiene en los divisores y sigue al mueble cuando lo mueves, lo giras o cambias sus medidas, también en el editor de render.",
+              "El mobiliario y las luces solo sirven para la imagen: programas CNC, lista de corte, lista de herrajes y presupuesto no cambian."
+            ]
+          },
+          {
+            "title": "Cambiar el material en el Composer",
+            "body": [
+              "Cambiar material, en la columna izquierda o en el menú Biblioteca, prueba otro acabado en los muebles de la sala: la vista 3D y el render cambian al instante. Elige toda la sala, un mueble o una sola pieza: pulsa Elegir una pieza en la vista y haz clic, por ejemplo, en una puerta: solo cambia esa. También puedes limitarte a puertas y frentes, casco, paneles traseros o baldas, y cambiar el canto.",
+              "Regenerar modelos crea después un proyecto nuevo para cada mueble cambiado, con el material en el nombre, y lo pone en la sala: programas CNC, lista de corte y presupuesto usan el material del render. Los proyectos originales no se tocan. Si exportas con un material solo a prueba, el programa lo dice antes."
+            ]
+          },
+          {
+            "title": "Seis nuevas tipologías de mueble",
+            "body": [
+              "En la cuadrícula Tipología de mueble encuentras Costados perfilados, Terminal curvo, Frente curvo, Isla con tableros perfilados, Mueble escalonado y Polígono en alzado. El capítulo 20 del manual las explica todas.",
+              "Las curvas nacen de formas ya preparadas o de un dibujo DXF. Una curva es siempre el borde de una tabla plana, nunca una tabla doblada: el programa CNC la corta con arcos verdaderos, lleva un solo canto cuyos metros son la longitud de la curva, y los planos acotados dan sus radios. Si una curva hacia dentro es más cerrada que la fresa, la generación CNC lo indica."
+            ]
+          },
+          {
+            "title": "Formas curvas",
+            "body": [
+              "Costados perfilados: los costados y los divisores verticales siguen una curva vista de lado, convexa, cóncava, en onda o desde DXF.",
+              "Terminal curvo: cierra una fila de muebles, a la derecha o a la izquierda.",
+              "Frente curvo: puertas y cajones quedan planos, a haces detrás de la curva.",
+              "Isla con tableros perfilados: tableros en elipse, con esquinas redondeadas o desde DXF, sostenidos por tabiques interiores."
+            ]
+          },
+          {
+            "title": "Mueble escalonado",
+            "body": [
+              "Hasta seis columnas de distinta altura en un solo cuerpo, por ejemplo para el hueco de una escalera. Número de columnas las añade y las quita a la derecha sin tocar las demás. Cada columna tiene su altura y su anchura, y puede quedar sin tapa.",
+              "Puertas, cajones y baldas funcionan como en el mueble estándar. Un divisor horizontal arrastrado en la vista 3D se ajusta a ras de las tapas de las otras columnas."
+            ]
+          },
+          {
+            "title": "Polígono en alzado",
+            "body": [
+              "Triángulo, hexágono, casa, trapecio o un dibujo DXF convexo de lados rectos, vistos de frente, con la trasera perfilada. Las tablas se unen a inglete o a tope; los cortes inclinados necesitan la sierra de 5 ejes.",
+              "Las baldas son fijas y se añaden dividiendo el compartimento en horizontal. Un compartimento con una tabla horizontal debajo y otra encima se divide también en vertical: el divisor apoya por completo en las dos, y sus compartimentos se pueden volver a dividir. Donde dos filas de taladros entran en la misma tabla por sus dos caras, se desfasan para no encontrarse."
+            ]
+          },
+          {
+            "title": "Puertas y cajones en muebles perfilados",
+            "body": [
+              "Todo compartimento rectangular de profundidad constante admite puertas y cajones, también dentro de un mueble perfilado: en Costados perfilados donde el frente es recto y vertical, en Polígono en alzado entre dos tablas verticales y dos horizontales. El mueble compensador admite cajones con las dos profundidades iguales, el mueble desde DXF en una planta rectangular con el único lado puerta al frente.",
+              "Donde el compartimento no es adecuado, la opción del menú queda en gris y dice por qué. Bisagras, guías y taladros son los del mueble estándar."
+            ]
+          },
+          {
+            "title": "Zapatero, abatible o con baldas inclinadas",
+            "body": [
+              "En el Mueble estándar, clic derecho en un compartimento vacío › Añadir zapatero abatible: la puerta se abre hacia abajo y lleva consigo la cesta con las baldas, de uno o dos niveles. La cesta es un artículo de la Biblioteca de herrajes: de madera, con dos pernos y dos pasadores de tope, o el kit Riex VS13 con bastidores de plástico.",
+              "El Riex VS13 es de dos baldas o de una (tableros de 68 y 140 mm). Los tableros tienen 12 mm de grosor y entran en los alojamientos de los bastidores; la puerta se atornilla desde dentro, con tres tornillos por lado: bastidores, alojamientos y tornillos se ven en la vista 3D. El fabricante no indica el tornillo ni el taladro previo en la puerta: si los conoces, escríbelos en el artículo, en Taladros en la puerta.",
+              "En el mismo compartimento puedes poner tantas puertas abatibles como quepan, sin divisores: iguales o con una fórmula de alturas como */*/* o 400/*/*. La ventana dice enseguida cuántas caben y, en las cestas de madera, deja elegir el ángulo de apertura.",
+              "Añadir baldas inclinadas para zapatos… pone en cambio baldas fijas con tope de zapatos, detrás de una puerta normal o sin puerta.",
+              "El zapatero va dentro del compartimento: si las puertas van con solape, el programa propone pasar a Enrasada (a haces). Si la cesta choca con un panel al abrirse, el cambio se rechaza y un mensaje dice por qué.",
+              "En el Composer, en Preparar el ambiente, la categoría Zapatos tiene seis pares: zapato de tacón, bailarina, mocasín, zapato de cordones, zapatilla y botín. Un clic los coloca en el zapatero y abre la puerta; cuando la puerta se mueve los zapatos la siguen, también en el render. Un par que no cabe en ese nivel se rechaza.",
+              "Las medidas de los artículos de madera son un punto de partida: pruébalas en una pieza real antes de producir. Un módulo o una habitación con un zapatero abatible no se abre con una versión anterior."
+            ]
+          },
+          {
+            "title": "Tiradores, 35 formas, medidas y colores",
+            "body": [
+              "Barras y pomos tienen muchas formas nuevas (elíptica, romboidal, de puente, ondulada, con bloques, de disco, de cuero…): en total 19 para barras y 16 para pomos. Hay nuevos acabados de metal, madera y cuero, y un color a elegir.",
+              "En la Biblioteca de herrajes cada tirador puede tener sus medidas y un segundo color para las patas.",
+              "52 tiradores del catálogo de fabricantes tienen un modelo 3D parecido, con las distancias entre ejes y los acabados del fabricante. Aplicar modelo del catálogo… viste también un artículo que ya tienes. Agujeros y programas CNC no cambian."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer, mover muebles y decoración",
+            "body": [
+              "Mientras mueves un mueble la vista sigue en perspectiva y el mueble sigue al ratón. Apunta a una pared y el mueble se apoya en ella, sin atravesarla. El ajuste tiene la misma fuerza de cerca y de lejos: paredes, esquinas, paredes oblicuas, muebles vecinos, también girados. Alinea también lados y centros, y una línea naranja muestra a qué está ajustado. Vale también para decoración, lámparas y cuadros, que se mueven con el botón derecho como los muebles. Para poner un objeto en un mueble o en una mesita basta con apuntar a cualquier punto: el objeto encuentra la altura por sí solo y el estante elegido se ilumina. Ctrl mueve sin ajuste; con un mueble, R lo gira 90° y Esc cancela."
+            ]
+          },
+          {
+            "title": "Columna izquierda fácil de reabrir",
+            "body": [
+              "Cuando la columna izquierda está cerrada del todo, el tirador del borde de la ventana se ensancha y muestra un agarre. Arrástralo, o haz clic para volver a la anchura anterior. En Cabinet Designer y en el Composer."
+            ]
+          },
+          {
+            "title": "El modelo de habitación Arabic desaparece",
+            "body": [
+              "En su lugar está el ambiente de Oriente Medio, dibujado por nosotros. La actualización quita la carpeta Arabic del programa: si habías personalizado ese modelo, cópialo en otro sitio antes de actualizar.",
+              "Una habitación preparada con la 9.0.0 se abre también con una versión anterior, que pierde la escena si guarda la habitación."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer, render terminado",
+            "body": [
+              "Después de mover la columna izquierda, el cubo de vista podía tapar los botones Guardar y Cerrar de un render terminado. Ahora los botones siguen respondiendo al clic."
+            ]
+          },
+          {
+            "title": "Composer, herrajes actualizados",
+            "body": [
+              "Actualizar módulos modificados usaba la biblioteca de herrajes leída al inicio: un tirador cambiado en Cabinet Designer seguía igual hasta volver a abrir el Composer. Ahora la biblioteca se lee de nuevo y, si un módulo no se puede actualizar, el Composer lo indica."
+            ]
+          },
+          {
+            "title": "Composer, encuadre del renderizado",
+            "body": [
+              "Con un Formato más ancho que la vista 3D el renderizado tomaba también a los lados partes que no se veían, y con una vista más alta que ancha cortaba arriba y abajo. Ahora toma solo lo que muestra la vista."
+            ]
+          },
+          {
+            "title": "Fotos del catálogo de fabricantes",
+            "body": [
+              "En algunos PC las fotos de los fabricantes no se descargaban, sin ningún aviso. Ahora llegan."
+            ]
+          },
+          {
+            "title": "Puerta enrasada sobre varios compartimentos",
+            "body": [
+              "Una puerta enrasada colocada sobre un compartimento y las dos mitades del de al lado quedaba dentro del divisor entre ambas. Ahora el divisor retrocede detrás de la puerta, en todas las tipologías."
+            ]
+          },
+          {
+            "title": "Tirador o bisagra predeterminados eliminados",
+            "body": [
+              "Si se eliminaba de la Biblioteca de herrajes el tirador o la bisagra elegidos como predeterminados en la Configuración tecnológica, Cabinet Designer ya no se iniciaba. Ahora se abre: la fila muestra el artículo que falta y el programa lo nombra cuando una puerta lo usa."
+            ]
+          },
+          {
+            "title": "Soporte de estante eliminado de la biblioteca",
+            "body": [
+              "Si el soporte de estante de un proyecto ya no estaba en la Biblioteca de herrajes, los laterales se taladraban para el estándar (Ø 5 × 10) sin ningún aviso. Ahora el programa lo nombra y no construye los estantes hasta que elijas otro artículo. Si el archivo del proyecto lleva una copia, al abrirlo pregunta si restaurarlo."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "new": [
+          {
+            "title": "Dezasseis ambientes para a renderização",
+            "body": [
+              "No Composer, Preparar o ambiente, na barra de menus, abre um guia em quatro passos: ambiente, mobiliário, luzes, fotografia. A vista 3D mostra logo cada escolha e cada passo pode ser anulado. A coluna dos móveis tem agora o mesmo aspeto, em duas páginas: Móveis e Divisão.",
+              "Os ambientes vão do estilo do Médio Oriente ao showroom neutro, passando por escandinavo, moderno, loft industrial, clássico, mediterrânico, japandi e rústico. Cada um tem três combinações de cores e adapta-se às medidas e aos ângulos da sua sala; pavimento, paredes e janela podem ser mudados.",
+              "Há também três sótãos, uma cozinha e uma casa de banho com azulejos verdadeiros, um jardim com gazebo e um terraço. Nos sótãos escolha Telhado e Altura do lado baixo: Automática mantém o telhado acima dos seus móveis. Ao ar livre, Vista de dia muda o que se vê em redor. Três banheiras e dois duches estão na decoração, categoria Casa de banho: acrescentam-se e movem-se como os outros objetos."
+            ]
+          },
+          {
+            "title": "Hora do dia",
+            "body": [
+              "Manhã, dia, tarde, fim do dia ou noite: mudam o sol, o céu e o peso dos candeeiros. De manhã o sol entra baixo e de dia a 45 graus, com sombras nítidas: a sua força é regulável. As luzes acendem-se e apagam-se todas juntas, em separado para o dia e a noite. Feixes de luz › Visíveis no ar mostra os raios também no ar, da janela ao chão: de início está desligado."
+            ]
+          },
+          {
+            "title": "Vistas noturnas e retângulo da imagem",
+            "body": [
+              "À noite escolha Vista, o que se vê pelas janelas (nove vistas de cidade, aldeia, mar, campo e neve, ou só o céu), e Varanda, com gradeamento e lâmpada. Nas outras horas, lá fora fica o céu.",
+              "Com um Formato diferente do da vista, um retângulo sobre a vista 3D mostra exatamente o que entra na imagem; o resto fica escurecido."
+            ]
+          },
+          {
+            "title": "Móveis, candeeiros e plantas",
+            "body": [
+              "Sessenta objetos: plantas, candeeiros de teto, candeeiros de pé, luzes decorativas, tapetes, jarras, espelho, poltrona, sapatos. Arrastam-se para a sala e assentam sozinhos no chão, nas paredes, no teto ou em cima de um móvel. Mobiliário recomendado enche a sala com um clique. Os tapetes têm desenho de nós e pelo de lã verdadeiro, não uma superfície lisa. Livros, jarras e candeeiros ficam também em prateleiras, divisórias horizontais e mesas de centro, com seis composições de livros. Um espelho reflete também a parte da divisão atrás de quem olha, completada no estilo do ambiente escolhido.",
+              "Há duas mesas de centro redondas, uma com base de ripas e outra de pé central: o que lhes põe em cima segue-as quando as desloca ou roda. A poltrona tem costuras, tecido e uma almofada macia; a madeira e o mármore das mesas têm veios à escala real.",
+              "Para uma cozinha, na categoria Cozinha há o lava-loiça de uma cuba e o de duas cubas, com torneira. Vão num móvel de lava-loiça e adotam as suas medidas. Trazem consigo a bancada, que cobre também os móveis encostados da mesma altura; com Só neste móvel limita-a só ao móvel de lava-loiça. Escolhem-se a espessura e o acabamento da bancada, da cuba e da torneira. Há quatro torneiras: pescoço de cisne, quadrada, profissional de mola e clássica de dois manípulos. A cuba nasce tão grande quanto o móvel permite: com Largura da cuba, Cuba, frente-trás e Profundidade da cuba escreve as suas medidas. A bancada vê-se só na cena e na renderização: não entra na lista de corte, no CNC nem no orçamento.",
+              "Na mesma categoria há uma placa de indução e uma placa a gás, com quatro ou cinco bocas. Vão sobre um móvel baixo com pelo menos 60 cm de largura, com ou sem tampo, e movem-se só ao longo do móvel. Junto a um lava-loiça apoiam-se na sua bancada; caso contrário, trazem uma. Largura é 60, 75 ou 90 cm: Automática usa a maior que cabe. Bocas mostra-as acesas, apagadas ou acesas só debaixo das panelas. Há também seis panelas e frigideiras: um clique põe-nas numa boca livre, ao arrastar centram-se na boca mais próxima (Ctrl desliga isto) e seguem a placa quando a move. De cada uma escolhe acabamentos, Tampa e Conteúdo.",
+              "Para os azulejos atrás da cozinha adicione Painel de azulejos para cozinha: coloca-se sozinho atrás da fila de móveis baixos, da bancada até aos móveis altos, ou com 60 cm de altura se não houver nenhum. Serve em todos os ambientes. Padrão oferece oito: metro branco, zellige verde, azul-mar, quadrados cor-de-rosa, azulejos coloridos, ladrilhos hidráulicos em duas cores e uma placa de mármore. Largura e Altura escrevem-se, e o objeto arrasta-se ao longo da parede; as janelas ficam livres. Se depois mover os móveis, Ajustar aos móveis volta a medi-lo. No ambiente cozinha as outras paredes ficam sem azulejos: volte a pô-los com Azulejos nas paredes, em 1 Ambiente.",
+              "Por cima da placa vai o exaustor: Exaustor piramidal e Exaustor em sino têm chaminé, que chega sozinha ao teto, mesmo inclinado; o Exaustor sob móvel suspenso fica por baixo dos móveis suspensos. Centra-se sozinho sobre a placa, a 65 cm da bancada (75 com gás), com 60, 75 ou 90 cm de largura. Escolhem-se o acabamento e a luz. Se um móvel suspenso ocupar o lugar da chaminé, o programa avisa. Se mover os móveis, Ajustar aos móveis volta a pô-lo sobre a placa.",
+              "O forno encastra-se num móvel que tenha um vão para ele: livre, sem porta à frente, com 56 a 59 cm de largura, pelo menos 58 de altura e 45 de profundidade. Um forno real precisa de cerca de 55 cm: abaixo de 53 o programa coloca-o na mesma e avisa. Serve um móvel baixo ou uma coluna de 60 cm de largura com um vão de 60 cm e uma gaveta por baixo. Encontra o vão sozinho e arrasta-se de um móvel para outro. Há cinco modelos: em aço, também com relógio, branco e dois pretos. Porta do forno deixa-a fechada, entreaberta ou aberta; No forno põe lá pão ou pizza; a luz interior acende-se e regula-se. Se o móvel tiver rodapé, Grelha do rodapé acrescenta a de ventilação.",
+              "As pegas de cozinha vêm sempre aos pares, uma sobre a outra e um pouco desfasadas, em seis desenhos: papoilas, alfazema, quadrados azuis, limões, xadrez vermelho e riscas. Leve-as até uma parede e penduram-se num gancho; leve-as até um móvel ou uma mesinha e ficam na horizontal. Também se escolhe em Colocação. Tecido, debrum, desenho e gancho mudam de cor."
+            ]
+          },
+          {
+            "title": "Molduras e a sua imagem nos quadros",
+            "body": [
+              "Para espelhos e quadros escolha Modelo de moldura (oito, da fina à barroca), Forma e, para os quadros, Passe-partout. Escolher imagem põe no quadro uma foto sua: uma cópia fica no ficheiro da divisão, e Como a imagem dá à moldura as suas proporções."
+            ]
+          },
+          {
+            "title": "Renderizações guardadas com a divisão",
+            "body": [
+              "Quando a renderização terminar, carregue em Guardar na divisão e dê-lhe um nome: imagem, enquadramento e encenação ficam na divisão. Rendering › Renderizações guardadas mostra-a logo, sem repetir o cálculo, e põe a vista 3D no mesmo enquadramento; com as setas ← e → passa às outras, com Esc fecha. Retomar esta encenação repõe o ambiente e os objetos desse momento: os móveis e o que está em cima deles ficam como estão. Guarde a divisão para manter as renderizações no ficheiro."
+            ]
+          },
+          {
+            "title": "Luzes dentro do móvel",
+            "body": [
+              "Focos, fitas LED e tubos LED nos pontos que escolher: por baixo do tampo ou de uma prateleira, nas ilhargas, à frente, ao centro ou atrás. A luz para nas divisórias e segue o móvel quando o desloca, roda ou muda de medidas, também no editor de renderização.",
+              "Mobiliário e luzes servem apenas para a imagem: programas CNC, lista de corte, lista de ferragens e orçamento não mudam."
+            ]
+          },
+          {
+            "title": "Mudar o material no Composer",
+            "body": [
+              "Mudar material, na coluna esquerda ou no menu Biblioteca, experimenta outro acabamento nos móveis da divisão: a vista 3D e o rendering mudam logo. Escolha toda a divisão, um móvel ou uma só peça: prima Escolher uma peça na vista e clique, por exemplo, numa porta: só essa muda. Também pode limitar-se a portas e frentes, caixa, painéis de fundo ou prateleiras, e mudar a orla.",
+              "Regenerar modelos cria depois um novo projeto para cada móvel alterado, com o material no nome, e coloca-o na divisão: programas CNC, lista de corte e orçamento usam o material do rendering. Os projetos originais não são tocados. Se exportar com um material apenas em teste, o programa avisa antes."
+            ]
+          },
+          {
+            "title": "Seis novas tipologias de móvel",
+            "body": [
+              "Na grelha Tipologia de móvel encontra Laterais recortadas, Terminal curvo, Frente curva, Ilha com tampos recortados, Móvel em degraus e Polígono em alçado. O capítulo 20 do manual explica-as todas.",
+              "As curvas vêm de formas prontas ou de um desenho DXF. Uma curva é sempre o bordo de uma tábua plana, nunca uma tábua dobrada: o programa CNC corta-a com arcos verdadeiros, leva uma só orla cujos metros são o comprimento da curva, e os desenhos cotados dão os seus raios. Se uma curva para dentro for mais apertada do que a fresa, a geração CNC assinala-o."
+            ]
+          },
+          {
+            "title": "Formas curvas",
+            "body": [
+              "Laterais recortadas: as laterais e as divisórias verticais seguem uma curva vista de lado, convexa, côncava, em onda ou a partir de DXF.",
+              "Terminal curvo: fecha uma fila de móveis, à direita ou à esquerda.",
+              "Frente curva: portas e gavetas ficam planas, à face atrás da curva.",
+              "Ilha com tampos recortados: tampos em elipse, com cantos arredondados ou a partir de DXF, apoiados em septos interiores."
+            ]
+          },
+          {
+            "title": "Móvel em degraus",
+            "body": [
+              "Até seis colunas de alturas diferentes num só corpo, por exemplo para um vão de escada. Número de colunas acrescenta-as e retira-as à direita sem tocar nas outras. Cada coluna tem a sua altura e a sua largura, e pode ficar sem tampo.",
+              "Portas, gavetas e prateleiras funcionam como no móvel padrão. Uma divisória horizontal arrastada na vista 3D encaixa à face dos tampos das outras colunas."
+            ]
+          },
+          {
+            "title": "Polígono em alçado",
+            "body": [
+              "Triângulo, hexágono, casa, trapézio ou um desenho DXF convexo de lados retos, vistos de frente, com as costas recortadas. As tábuas unem-se em meia-esquadria ou a topo; os cortes inclinados precisam da serra de 5 eixos.",
+              "As prateleiras são fixas e adicionam-se dividindo o compartimento na horizontal. Um compartimento com uma tábua horizontal por baixo e outra por cima divide-se também na vertical: a divisória assenta por completo nas duas, e os seus compartimentos podem voltar a dividir-se. Onde duas filas de furos entram na mesma tábua pelas duas faces, ficam desfasadas para não se encontrarem."
+            ]
+          },
+          {
+            "title": "Portas e gavetas em móveis recortados",
+            "body": [
+              "Qualquer compartimento retangular de profundidade constante recebe portas e gavetas, também dentro de um móvel recortado: em Laterais recortadas onde a frente é reta e vertical, em Polígono em alçado entre duas tábuas verticais e duas horizontais. O móvel compensador recebe gavetas com as duas profundidades iguais, o móvel a partir de DXF numa planta retangular com o único lado porta à frente.",
+              "Onde o compartimento não é adequado, a opção do menu fica a cinzento e diz porquê. Dobradiças, corrediças e furos são os do móvel padrão."
+            ]
+          },
+          {
+            "title": "Sapateira, basculante ou com prateleiras inclinadas",
+            "body": [
+              "No Móvel padrão, clique direito num compartimento vazio › Adicionar sapateira basculante: a porta abre para baixo e leva consigo o cesto com as prateleiras, de um ou dois níveis. O cesto é um artigo da Biblioteca de ferragens: em madeira, com dois pernos e dois pinos de batente, ou o kit Riex VS13 com caixilhos de plástico.",
+              "O Riex VS13 tem duas prateleiras ou uma (tábuas de 68 e 140 mm). As tábuas têm 12 mm de espessura e entram nos encaixes dos caixilhos; a porta aparafusa-se por dentro, com três parafusos por lado: caixilhos, encaixes e parafusos veem-se na vista 3D. O fabricante não indica o parafuso nem o pré-furo na porta: se os conhece, escreva-os no artigo, em Furações na porta.",
+              "No mesmo compartimento pode pôr tantas portas basculantes quantas couberem, sem divisórias: iguais ou com uma fórmula de alturas como */*/* ou 400/*/*. A janela diz logo quantas cabem e, nos cestos de madeira, deixa escolher o ângulo de abertura.",
+              "Adicionar prateleiras inclinadas para sapatos… coloca, em vez disso, prateleiras fixas com batente de sapatos, atrás de uma porta normal ou sem porta.",
+              "A sapateira fica dentro do compartimento: se as portas forem sobrepostas, o programa propõe passar a Embutida (à face). Se o cesto bater num painel ao abrir, a alteração é recusada e uma mensagem diz porquê.",
+              "No Composer, em Preparar o ambiente, a categoria Sapatos tem seis pares: sapato de salto, sabrina, mocassim, sapato de atacadores, ténis e botim. Um clique coloca-os na sapateira e abre a porta; quando a porta se move os sapatos seguem-na, também na renderização. Um par que não cabe nesse nível é recusado.",
+              "As medidas dos artigos de madeira são um ponto de partida: experimente-as numa peça real antes de produzir. Um módulo ou uma sala com uma sapateira basculante não abre numa versão anterior."
+            ]
+          },
+          {
+            "title": "Puxadores, 35 formas, medidas e cores",
+            "body": [
+              "Barras e botões têm muitas formas novas (elíptica, losangular, em ponte, ondulada, com blocos, em disco, de couro…): ao todo 19 para barras e 16 para botões. Há novos acabamentos de metal, madeira e couro, e uma cor à escolha.",
+              "Na Biblioteca de ferragens cada puxador pode ter as suas medidas e uma segunda cor para os pés.",
+              "52 puxadores do catálogo de fabricantes têm um modelo 3D parecido, com as distâncias entre eixos e os acabamentos do fabricante. Aplicar modelo do catálogo… veste também um artigo que já tem. Furos e programas CNC não mudam."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer, mover móveis e decoração",
+            "body": [
+              "Enquanto move um móvel, a vista mantém-se em perspetiva e o móvel segue o rato. Aponte para uma parede e o móvel encosta-se a ela, sem a atravessar. O encaixe tem a mesma força de perto e de longe: paredes, cantos, paredes oblíquas, móveis vizinhos, mesmo rodados. Alinha também lados e centros, e uma linha laranja mostra a que está encaixado. O mesmo vale para decoração, candeeiros e quadros, que se movem com o botão direito como os móveis. Para pôr um objeto num móvel ou numa mesa de centro basta apontar para qualquer ponto: o objeto encontra a altura sozinho e a prateleira escolhida acende-se. Ctrl move sem encaixe; com um móvel, R roda-o 90° e Esc cancela."
+            ]
+          },
+          {
+            "title": "Coluna esquerda fácil de reabrir",
+            "body": [
+              "Quando a coluna esquerda está totalmente fechada, o puxador na borda da janela alarga-se e mostra uma pega. Arraste-o, ou clique nele para voltar à largura anterior. No Cabinet Designer e no Composer."
+            ]
+          },
+          {
+            "title": "O modelo de sala Arabic deixou de existir",
+            "body": [
+              "No seu lugar está o ambiente do Médio Oriente, desenhado por nós. A atualização remove a pasta Arabic do programa: se tinha personalizado esse modelo, copie-o para outro sítio antes de atualizar.",
+              "Uma sala preparada com a 9.0.0 abre também numa versão anterior, que perde a cena se guardar a sala."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer, render concluído",
+            "body": [
+              "Depois de mover a coluna esquerda, o cubo de vista podia tapar os botões Guardar e Fechar de um render concluído. Agora os botões continuam clicáveis."
+            ]
+          },
+          {
+            "title": "Composer, ferragens atualizadas",
+            "body": [
+              "Atualizar módulos modificados usava a biblioteca de ferragens lida no arranque: um puxador alterado no Cabinet Designer ficava igual até reabrir o Composer. Agora a biblioteca é lida de novo e, se um módulo não puder ser atualizado, o Composer indica-o."
+            ]
+          },
+          {
+            "title": "Composer, enquadramento da renderização",
+            "body": [
+              "Com um Formato mais largo do que a vista 3D, a renderização apanhava também dos lados partes que não se viam e, com uma vista mais alta do que larga, cortava em cima e em baixo. Agora apanha só o que a vista mostra."
+            ]
+          },
+          {
+            "title": "Fotos do catálogo de fabricantes",
+            "body": [
+              "Em alguns PC as fotos dos fabricantes não eram descarregadas, sem qualquer aviso. Agora chegam."
+            ]
+          },
+          {
+            "title": "Porta embutida sobre vários compartimentos",
+            "body": [
+              "Uma porta embutida colocada sobre um compartimento e as duas metades do vizinho ficava dentro da divisória entre as duas. Agora a divisória recua atrás da porta, em todas as tipologias."
+            ]
+          },
+          {
+            "title": "Puxador ou dobradiça predefinidos eliminados",
+            "body": [
+              "Se o puxador ou a dobradiça escolhidos como predefinidos na Configuração tecnológica fossem eliminados da Biblioteca de ferragens, o Cabinet Designer deixava de arrancar. Agora abre: a linha mostra o artigo em falta e o programa indica-o pelo nome quando uma porta o usa."
+            ]
+          },
+          {
+            "title": "Suporte de prateleira eliminado da biblioteca",
+            "body": [
+              "Se o suporte de prateleira de um projeto já não estivesse na Biblioteca de ferragens, as laterais eram furadas para o padrão (Ø 5 × 10) sem qualquer aviso. Agora o programa indica-o pelo nome e não constrói as prateleiras até escolher outro artigo. Se o ficheiro do projeto tiver uma cópia, ao abrir pergunta se a quer restaurar."
+            ]
+          }
+        ]
+      },
+      "nl": {
+        "new": [
+          {
+            "title": "Zestien omgevingen voor de rendering",
+            "body": [
+              "In Composer opent Omgeving voorbereiden, in de menubalk, een gids in vier stappen: omgeving, inrichting, licht, opname. De 3D-weergave toont elke keuze meteen en elke stap kan ongedaan worden gemaakt. De meubelkolom heeft nu hetzelfde uiterlijk, op twee pagina's: Meubels en Ruimte.",
+              "De omgevingen lopen van Midden-Oosters via Scandinavisch, modern, industriële loft, klassiek, mediterraan, japandi en rustiek tot een neutrale showroom. Elke omgeving heeft drie kleurcombinaties en past zich aan de maten en hoeken van je kamer aan; vloer, muren en raam kun je wijzigen.",
+              "Er zijn ook drie zolders, een keuken en een badkamer met echte tegels, een tuin met prieel en een terras. Kies bij de zolders Dak en Hoogte lage zijde: Automatisch houdt het dak boven je meubels. Buiten verandert Uitzicht overdag wat er rondom te zien is. Drie baden en twee douches staan in de inrichting, categorie Badkamer: je voegt ze toe en verplaatst ze zoals de andere objecten."
+            ]
+          },
+          {
+            "title": "Tijdstip van de dag",
+            "body": [
+              "Ochtend, dag, middag, avond of nacht: de zon, de hemel en het gewicht van de lampen veranderen. 's Ochtends valt de zon laag binnen en overdag onder 45 graden, met scherpe schaduwen: de sterkte is instelbaar. Alle lichten gaan samen aan en uit, apart voor dag en avond. Lichtbundels › Zichtbaar in de lucht toont de stralen ook in de lucht, van het raam tot de vloer: standaard staat dit uit."
+            ]
+          },
+          {
+            "title": "Uitzichten bij nacht en kader van de opname",
+            "body": [
+              "'s Nachts kiest u Uitzicht, wat door de ramen te zien is (negen uitzichten op stad, dorp, zee, platteland en sneeuw, of alleen de lucht), en Balkon, met leuning en lamp. Op de andere uren blijft buiten de lucht.",
+              "Met een ander Formaat dan dat van de weergave toont een kader over de 3D-weergave precies wat in de afbeelding komt; de rest is donkerder."
+            ]
+          },
+          {
+            "title": "Meubels, lampen en planten",
+            "body": [
+              "Zestig objecten: planten, hanglampen, staande lampen, sfeerverlichting, kleden, vazen, spiegel, fauteuil, schoenen. Sleep ze naar de kamer en ze plaatsen zich vanzelf op de vloer, aan de muur, aan het plafond of op een meubel. Aanbevolen inrichting vult de kamer met één klik. Kleden hebben een geknoopt patroon en een echte wollen pool, geen glad oppervlak. Boeken, vazen en lampen staan ook op legplanken, horizontale tussenschotten en salontafels, met zes boekengroepen. Een spiegel toont ook het deel van de kamer achter de kijker, aangevuld in de stijl van de gekozen omgeving.",
+              "Er zijn twee ronde salontafels, een met een voet van latten en een op een kolom: wat u erop zet, gaat mee als u ze verplaatst of draait. De fauteuil heeft naden, stof en een zacht kussen; hout en marmer van de tafels hebben nerven en aders op ware grootte.",
+              "Voor een keuken vindt u in de categorie Keuken de enkele en de dubbele spoelbak, met kraan. Ze horen op een spoelbakkast en nemen de maten daarvan over. Ze brengen het werkblad mee, dat ook de aansluitende meubels van dezelfde hoogte bedekt; met Alleen op dit meubel beperkt u het tot de spoelbakkast. Dikte en afwerking van blad, bak en kraan zijn te kiezen. Er zijn vier kranen: zwanenhals, hoekig, professioneel met veer en klassiek met twee knoppen. De bak is eerst zo groot als het meubel toelaat: met Breedte spoelbak, Spoelbak, voor-achter en Diepte spoelbak geeft u de maten op. Het werkblad is alleen in de scène en in de rendering te zien: het staat niet in de zaaglijst, de CNC of de offerte.",
+              "In dezelfde categorie staan een inductiekookplaat en een gaskookplaat, met vier of vijf kookzones. Ze gaan op een onderkast van minstens 60 cm breed, met of zonder bovenplaat, en schuiven alleen langs de kast. Naast een spoelbak liggen ze op het werkblad daarvan, anders brengen ze er een mee. Breedte is 60, 75 of 90 cm: Automatisch neemt de grootste die past. Kookzones toont ze aan, uit of alleen aan onder de pannen. Er zijn ook zes pannen: één klik zet ze op een vrije kookzone, bij het slepen komen ze midden op de dichtstbijzijnde zone (Ctrl schakelt dat uit) en ze volgen de kookplaat als u die verplaatst. Voor elke pan kiest u afwerkingen, Deksel en Inhoud.",
+              "Voor tegels achter de keuken voegt u Betegelde achterwand toe: die plaatst zichzelf achter de rij onderkasten, van het werkblad tot aan de bovenkasten, of 60 cm hoog als die er niet zijn. Dit werkt in elke omgeving. Patroon biedt er acht: witte metrotegels, groene zellige, zeeblauw, roze vierkantjes, gekleurde majolica, cementtegels in twee kleurstellingen en een marmeren plaat. Breedte en Hoogte vult u in, en het object sleept u langs de muur; ramen blijven vrij. Verplaatst u daarna de kasten, dan meet Aanpassen aan de kasten opnieuw. In de keukenomgeving blijven de andere muren zonder tegels: zet ze terug met Wandtegels, in 1 Omgeving.",
+              "Boven de kookplaat hoort de afzuigkap: Piramidekap en Klokvormige afzuigkap hebben een schacht die vanzelf tot het plafond reikt, ook als dat schuin is; de Onderbouwkap komt onder de bovenkasten. De kap centreert zichzelf boven de kookplaat, 65 cm boven het blad (75 bij gas), 60, 75 of 90 cm breed. Afwerking en licht kiest u zelf. Zit er een bovenkast op de plaats van de schacht, dan zegt het programma dat. Verplaatst u de kasten, dan zet Aanpassen aan de kasten hem weer boven de kookplaat.",
+              "De oven wordt ingebouwd in een kast met een vak ervoor: vrij, zonder deur ervoor, 56 tot 59 cm breed, minstens 58 hoog en 45 diep. Een echte oven heeft ongeveer 55 cm nodig: onder 53 plaatst het programma hem toch en waarschuwt het. Een onderkast of hoge kast van 60 cm breed met een vak van 60 cm voldoet, met een lade eronder. Hij vindt het vak zelf en u sleept hem van de ene kast naar de andere. Er zijn vijf modellen: roestvrij staal, ook met klok, wit en twee zwarte. Ovendeur laat hem dicht, op een kier of open; In de oven legt er brood of pizza in; het licht binnenin kunt u schakelen en regelen. Heeft de kast een plint, dan voegt Plintrooster het ventilatierooster toe.",
+              "Pannenlappen zijn er altijd per paar, de een over de ander en iets verschoven, in zes dessins: klaprozen, lavendel, blauwe ruit, citroenen, rode ruitjes en strepen. Breng ze naar een muur en ze hangen aan een haakje; breng ze naar een kast of salontafel en ze liggen plat. U kiest dit ook bij Plaatsing. Stof, bies, dessin en haakje veranderen van kleur."
+            ]
+          },
+          {
+            "title": "Lijsten, en uw eigen afbeelding",
+            "body": [
+              "Voor spiegels en schilderijen kiest u Lijstmodel (acht, van smal tot barok), Vorm en bij schilderijen Passe-partout. Afbeelding kiezen zet een eigen foto in de lijst: een kopie blijft in het kamerbestand, en Zoals de afbeelding geeft de lijst die verhoudingen."
+            ]
+          },
+          {
+            "title": "Renderings bewaard bij de kamer",
+            "body": [
+              "Klik na een rendering op Bewaren in de kamer en geef hem een naam: beeld, kader en inrichting blijven bij de kamer. Rendering › Bewaarde renderings toont hem meteen, zonder nieuwe berekening, en zet de 3D-weergave op hetzelfde kader; met de pijlen ← en → gaat u naar de andere, Esc sluit. Deze inrichting terugzetten zet de omgeving en objecten van dat moment terug: de meubels en wat erop staat blijven zoals ze zijn. Sla de kamer op om de renderings in het bestand te houden."
+            ]
+          },
+          {
+            "title": "Licht in het meubel",
+            "body": [
+              "Spots, ledstrips en ledbuizen op de punten die je kiest: onder het bovenblad of een plank, op de zijwanden, vooraan, in het midden of achteraan. Het licht stopt bij de tussenwanden en volgt het meubel als je het verplaatst, draait of de maten wijzigt, ook in de render-editor.",
+              "Inrichting en licht dienen alleen voor de afbeelding: CNC-programma's, zaaglijst, beslaglijst en offerte veranderen niet."
+            ]
+          },
+          {
+            "title": "Materiaal wijzigen in de Composer",
+            "body": [
+              "Materiaal wijzigen, in de linkerkolom of in het menu Bibliotheek, probeert een andere afwerking op de meubels in de ruimte: de 3D-weergave en de rendering veranderen meteen. Kies de hele ruimte, een meubel of één onderdeel: druk op Onderdeel in de weergave kiezen en klik bijvoorbeeld een deur aan, alleen die verandert. U kunt zich ook beperken tot deuren en fronten, korpus, achterwanden of legborden, en het kantenband wijzigen.",
+              "Modellen opnieuw genereren maakt daarna voor elk gewijzigd meubel een nieuw project, met het materiaal in de naam, en zet het in de ruimte: CNC-programma's, zaaglijst en offerte gebruiken het materiaal van de rendering. De oorspronkelijke projecten blijven ongemoeid. Exporteert u met een materiaal dat alleen op proef is, dan zegt het programma dat vooraf."
+            ]
+          },
+          {
+            "title": "Zes nieuwe meubeltypologieën",
+            "body": [
+              "Het raster Meubeltypologie heeft nu Gevormde zijkanten, Gebogen eindelement, Gebogen voorkant, Eiland met gevormde bladen, Trapkast en Veelhoek in vooraanzicht. Hoofdstuk 20 van de handleiding legt ze allemaal uit.",
+              "Curven komen uit kant-en-klare vormen of uit een DXF-tekening. Een curve is altijd de rand van een vlakke plank, nooit een gebogen plank: het CNC-programma zaagt haar met echte bogen, ze krijgt één kantenband waarvan de meters de lengte van de curve zijn, en de tekeningen met maten geven de stralen. Is een curve naar binnen krapper dan de frees, dan meldt de CNC-generatie dat."
+            ]
+          },
+          {
+            "title": "Gebogen vormen",
+            "body": [
+              "Gevormde zijkanten: zijkanten en verticale tussenwanden volgen een curve van opzij gezien, bol, hol, als golf of uit DXF.",
+              "Gebogen eindelement: sluit een rij kasten af, rechts of links.",
+              "Gebogen voorkant: deuren en laden blijven vlak, gelijk achter de curve.",
+              "Eiland met gevormde bladen: ellipsvormige bladen, met afgeronde hoeken of uit DXF, gedragen door binnenschotten."
+            ]
+          },
+          {
+            "title": "Trapkast",
+            "body": [
+              "Tot zes kolommen van verschillende hoogte in één kast, bijvoorbeeld voor de ruimte onder een trap. Aantal kolommen voegt ze rechts toe of haalt ze daar weg zonder de andere te wijzigen. Elke kolom heeft een eigen hoogte en breedte en kan zonder bovenblad blijven.",
+              "Deuren, laden en legborden werken zoals in de standaardkast. Een horizontale tussenwand die je in de 3D-weergave sleept, klikt gelijk met de bovenbladen van de andere kolommen vast."
+            ]
+          },
+          {
+            "title": "Veelhoek in vooraanzicht",
+            "body": [
+              "Driehoek, zeshoek, huis, trapezium of een convexe DXF-tekening met rechte zijden, van voren gezien, met een gevormde achterwand. De planken worden in verstek of stomp verbonden; de schuine zaagsneden vragen het 5-assige zaagblad.",
+              "De legborden zijn vast en voeg je toe door het vak horizontaal te verdelen. Een vak met een horizontale plank eronder en een erboven kan ook verticaal worden verdeeld: de tussenwand rust volledig op beide, en de vakken ernaast kun je weer verdelen. Waar twee rijen gaten vanaf beide vlakken in dezelfde plank gaan, verspringen ze zodat ze elkaar niet raken."
+            ]
+          },
+          {
+            "title": "Deuren en laden in gevormde kasten",
+            "body": [
+              "Elk rechthoekig vak met gelijke diepte krijgt deuren en laden, ook in een gevormde kast: bij Gevormde zijkanten waar het front recht en verticaal is, bij Veelhoek in vooraanzicht tussen twee verticale en twee horizontale planken. De opvulkast krijgt laden als beide diepten gelijk zijn, de Kast uit DXF bij een rechthoekige plattegrond met de enige deurzijde aan de voorkant.",
+              "Waar een vak niet geschikt is, blijft het menu-item grijs en zegt het waarom. Scharnieren, geleiders en gaten zijn die van de standaardkast."
+            ]
+          },
+          {
+            "title": "Schoenenkast, kantelbaar of met schuine planken",
+            "body": [
+              "In de Standaardkast, rechtermuisknop op een leeg vak › Kantelbaar schoenenrek toevoegen: de deur gaat naar beneden open en neemt de korf met de planken mee, op één of twee niveaus. De korf is een artikel van de Beslagbibliotheek: van hout, met twee draaipennen en twee aanslagpennen, of de set Riex VS13 met kunststof frames.",
+              "De Riex VS13 is er met twee planken of met één (planken van 68 en 140 mm breed). De planken zijn 12 mm dik en schuiven in de houders van de frames; de deur wordt van binnenuit vastgeschroefd, met drie schroeven per kant: frames, houders en schroeven zijn zichtbaar in de 3D-weergave. De fabrikant vermeldt de schroef en het voorboorgat in de deur niet: ken je ze, vul ze dan in het artikel in, bij Boringen in de deur.",
+              "In hetzelfde vak passen zoveel kanteldeuren als er ruimte is, zonder tussenschotten: gelijk of met een hoogteformule zoals */*/* of 400/*/*. Het venster toont meteen hoeveel er passen en laat bij houten korven de openingshoek kiezen.",
+              "Schuine schoenplanken toevoegen… plaatst daarentegen vaste planken met een schoenstop, achter een gewone deur of open.",
+              "Het rek zit in het vak: liggen de deuren op, dan stelt het programma voor over te gaan op Inliggend (vlak). Raakt de korf bij het openen een paneel, dan wordt de wijziging geweigerd en zegt een melding waarom.",
+              "In de Composer heeft de categorie Schoenen onder Omgeving voorbereiden zes paren: pump, ballerina, mocassin, veterschoen, sneaker en enkellaars. Eén klik zet ze in het schoenenrek en opent de deur; beweegt de deur, dan gaan de schoenen mee, ook in de rendering. Een paar dat niet op dat niveau past, wordt geweigerd.",
+              "De maten van de houten artikelen zijn een uitgangspunt: probeer ze op een echt stuk voordat je produceert. Een module of kamer met een kantelbaar rek opent niet in een eerdere versie."
+            ]
+          },
+          {
+            "title": "Grepen, 35 vormen, maten en kleuren",
+            "body": [
+              "Grepen en knoppen hebben veel nieuwe vormen (elliptisch, ruitvormig, brugvorm, golfvorm, met eindblokken, schijf, leer…): in totaal 19 voor grepen en 16 voor knoppen. Er zijn nieuwe afwerkingen in metaal, hout en leer, en een kleur naar keuze.",
+              "In de Beslagbibliotheek kan elke greep eigen maten hebben en een tweede kleur voor de voetjes.",
+              "52 grepen uit de fabrikantencatalogus hebben een gelijkend 3D-model, met de hartafstanden en afwerkingen van de fabrikant. Model uit de catalogus toepassen… werkt ook op een bestaand artikel. Gaten en CNC-programma's veranderen niet."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer, meubels en inrichting verplaatsen",
+            "body": [
+              "Terwijl u een meubel verplaatst, blijft de weergave in perspectief en volgt het meubel de muis. Wijs een wand aan en het meubel gaat ertegen staan, zonder erdoorheen te gaan. Het vastklikken is van dichtbij en van veraf even sterk: wanden, hoeken, schuine wanden, naburige meubels, ook gedraaide. Het lijnt ook zijkanten en middens uit, en een oranje lijn toont waaraan het meubel vastzit. Dat geldt ook voor inrichting, lampen en schilderijen, die u net als de meubels met de rechterknop verplaatst. Om een object in een meubel of op een salontafel te zetten, wijst u een willekeurig punt ervan aan: het object vindt zelf de hoogte en de gekozen legplank licht op. Ctrl verplaatst zonder vastklikken; bij een meubel draait R het 90° en annuleert Esc."
+            ]
+          },
+          {
+            "title": "Linkerkolom makkelijk weer te openen",
+            "body": [
+              "Als de linkerkolom helemaal is dichtgeschoven, wordt de greep aan de rand van het venster breder en zichtbaar. Sleep eraan, of klik erop om de vorige breedte terug te krijgen. In Cabinet Designer en in de Composer."
+            ]
+          },
+          {
+            "title": "Het kamermodel Arabic is verdwenen",
+            "body": [
+              "In plaats daarvan is er de Midden-Oosterse omgeving, door ons getekend. De update verwijdert de map Arabic uit het programma: had je dat model aangepast, kopieer het dan vóór de update naar een andere plek.",
+              "Een kamer die met 9.0.0 is ingericht, opent ook in een eerdere versie, maar die verliest de scène als ze de kamer opslaat."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer, voltooide render",
+            "body": [
+              "Na het verplaatsen van de linkerkolom kon de weergavekubus de knoppen Opslaan en Sluiten van een voltooide render bedekken. De knoppen blijven nu aanklikbaar."
+            ]
+          },
+          {
+            "title": "Composer, bijgewerkt beslag",
+            "body": [
+              "Gewijzigde modules bijwerken gebruikte de beslagbibliotheek zoals die bij het starten was gelezen: een in Cabinet Designer gewijzigde greep bleef hetzelfde tot de Composer opnieuw werd geopend. De bibliotheek wordt nu opnieuw gelezen, en als een module niet kan worden bijgewerkt, meldt de Composer dat."
+            ]
+          },
+          {
+            "title": "Composer, kader van de rendering",
+            "body": [
+              "Met een Formaat breder dan de 3D-weergave nam de rendering aan de zijkanten ook delen op die niet te zien waren, en bij een weergave die hoger is dan breed viel boven en onder iets weg. Nu neemt ze alleen op wat de weergave toont."
+            ]
+          },
+          {
+            "title": "Foto's in de Fabrikantcatalogus",
+            "body": [
+              "Op sommige pc's werden de foto's van de fabrikanten zonder enige melding niet gedownload. Nu komen ze aan."
+            ]
+          },
+          {
+            "title": "Inliggende deur over meerdere vakken",
+            "body": [
+              "Een inliggende deur over een vak en de twee helften van het vak ernaast kwam in de verdeler daartussen terecht. De verdeler ligt nu terug achter de deur, bij elk kasttype."
+            ]
+          },
+          {
+            "title": "Standaardgreep of -scharnier verwijderd",
+            "body": [
+              "Werd de greep of het scharnier dat in de Technologieconfiguratie als standaard was gekozen uit de Beslagbibliotheek verwijderd, dan startte Cabinet Designer niet meer. Nu opent het: de rij toont het ontbrekende artikel, en het programma noemt het zodra een deur het gebruikt."
+            ]
+          },
+          {
+            "title": "Plankdrager uit de bibliotheek verwijderd",
+            "body": [
+              "Stond de plankdrager van een project niet meer in de Beslagbibliotheek, dan werden de zijwanden zonder melding geboord voor de standaarddrager (Ø 5 × 10). Het programma noemt hem nu en bouwt de planken pas als je een ander artikel kiest. Bevat het projectbestand een kopie, dan wordt bij het openen gevraagd of die hersteld moet worden."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "new": [
+          {
+            "title": "Szesnaście otoczeń do renderingu",
+            "body": [
+              "W Composerze Przygotuj otoczenie na pasku menu otwiera przewodnik w czterech krokach: otoczenie, wystrój, światła, ujęcie. Widok 3D od razu pokazuje każdy wybór, a każdy krok można cofnąć. Kolumna mebli ma teraz ten sam wygląd, na dwóch stronach: Meble i Pomieszczenie.",
+              "Otoczenia: bliskowschodnie, skandynawskie, nowoczesne, industrialny loft, klasyczne, śródziemnomorskie, japandi, rustykalne i neutralny showroom. Każde ma trzy zestawy kolorów i dopasowuje się do wymiarów i kątów pokoju; podłogę, ściany i okno można zmienić.",
+              "Są też trzy poddasza, kuchnia i łazienka z prawdziwymi płytkami, ogród z altaną i taras. Na poddaszach wybierz Dach i Wysokość niskiej strony: Automatyczne utrzymuje dach nad twoimi meblami. Na zewnątrz Widok w dzień zmienia to, co widać dookoła. Trzy wanny i dwa prysznice są w wyposażeniu, w kategorii Łazienka: dodajesz je i przesuwasz jak inne obiekty."
+            ]
+          },
+          {
+            "title": "Pora dnia",
+            "body": [
+              "Rano, dzień, popołudnie, wieczór lub noc: zmieniają się słońce, niebo i rola lamp. Rano słońce wpada nisko, w dzień pod kątem 45 stopni, z wyraźnymi cieniami; jego siłę można ustawić. Wszystkie światła włącza się i wyłącza razem, osobno na dzień i na wieczór. Smugi światła › Widoczne w powietrzu pokazuje promienie także w powietrzu, od okna do podłogi: domyślnie wyłączone."
+            ]
+          },
+          {
+            "title": "Nocne widoki i ramka ujęcia",
+            "body": [
+              "Nocą wybierz Widok, czyli to, co widać za oknami (dziewięć widoków: miasto, miasteczko, morze, wieś i śnieg, albo samo niebo), oraz Balkon z balustradą i lampą. O innych porach na zewnątrz zostaje niebo.",
+              "Gdy Format różni się od widoku, ramka na widoku 3D pokazuje dokładnie, co znajdzie się na obrazie; reszta jest przyciemniona."
+            ]
+          },
+          {
+            "title": "Meble, lampy i rośliny",
+            "body": [
+              "Sześćdziesiąt obiektów: rośliny, lampy wiszące, lampy podłogowe, światła dekoracyjne, dywany, wazony, lustro, fotel, buty. Przeciąga się je do pokoju, a one same ustawiają się na podłodze, ścianie, suficie lub na meblu. Proponowany wystrój wypełnia pokój jednym kliknięciem. Dywany mają wiązany wzór i prawdziwe wełniane runo, a nie gładką powierzchnię. Książki, wazony i lampy stoją też na półkach, przegrodach poziomych i stolikach; do wyboru sześć zestawów książek. Lustro odbija też część pokoju za plecami patrzącego, uzupełnioną w stylu wybranego otoczenia.",
+              "Są dwa okrągłe stoliki, jeden z podstawą z listew i jeden na kolumnie: to, co na nich postawisz, podąża za nimi, gdy je przesuwasz lub obracasz. Fotel ma szwy, tkaninę i miękką poduszkę; drewno i marmur stolików mają usłojenie i żyłki w rzeczywistej skali.",
+              "Do kuchni w kategorii Kuchnia są zlew jednokomorowy i dwukomorowy, z baterią. Stawia się je na szafce pod zlew i przejmują jej wymiary. Mają własny blat roboczy, który przykrywa też sąsiednie szafki tej samej wysokości; opcja Tylko na tej szafce ogranicza go do samej szafki pod zlew. Można wybrać grubość blatu oraz wykończenie blatu, komory i baterii. Są cztery baterie: łabędzia szyja, kanciasta, profesjonalna ze sprężyną i klasyczna z dwoma pokrętłami. Komora jest początkowo tak duża, jak pozwala szafka: jej wymiary wpiszesz w polach Szerokość komory, Komora, przód-tył i Głębokość komory. Blat widać tylko w scenie i w renderingu: nie trafia na listę cięcia, do CNC ani do wyceny.",
+              "W tej samej kategorii są płyta indukcyjna i płyta gazowa, z czterema lub pięcioma palnikami. Trafiają na szafkę dolną o szerokości co najmniej 60 cm, z wieńcem lub bez, i przesuwają się tylko wzdłuż szafki. Obok zlewu leżą na jego blacie, w innym razie wnoszą własny. Szerokość to 60, 75 lub 90 cm: Automatyczne bierze największą, która się mieści. Palniki pokazuje je włączone, wyłączone albo włączone tylko pod garnkami. Jest też sześć garnków i patelni: jedno kliknięcie stawia je na wolnym palniku, przeciągane ustawiają się na środku najbliższego palnika (Ctrl to wyłącza) i idą za płytą, gdy ją przesuwasz. Dla każdego wybierasz wykończenia, pola Pokrywka i Zawartość.",
+              "Aby położyć płytki za kuchnią, dodaj Panel z płytek nad blat: sam ustawia się za rzędem szafek dolnych, od blatu do szafek wiszących, albo na wysokość 60 cm, jeśli ich nie ma. Działa w każdym otoczeniu. Wzór ma osiem możliwości: białe metro, zielone zellige, morski błękit, różowe kwadraty, kolorowa majolika, płytki cementowe w dwóch zestawach barw i płyta marmurowa. Szerokość i Wysokość można wpisać, a obiekt przeciągać wzdłuż ściany; okna pozostają odsłonięte. Jeśli potem przesuniesz szafki, Dopasuj do szafek zmierzy go od nowa. W otoczeniu kuchennym pozostałe ściany zostają bez płytek: przywrócisz je polem Płytki na ścianach, w 1 Otoczenie.",
+              "Nad płytą umieszcza się okap: Okap piramidowy i Okap dzwonowy mają komin, który sam sięga sufitu, także skośnego; Okap podszafkowy trafia pod szafki wiszące. Sam ustawia się na środku płyty, 65 cm nad blatem (75 nad gazem), o szerokości 60, 75 lub 90 cm. Wykończenie i światło można wybrać. Jeśli miejsce komina zajmuje szafka wisząca, program o tym informuje. Jeśli przesuniesz szafki, Dopasuj do szafek ustawi go z powrotem nad płytą.",
+              "Piekarnik wbudowuje się w szafkę, która ma na niego wnękę: wolną, bez drzwi z przodu, o szerokości od 56 do 59 cm, wysokości co najmniej 58 i głębokości co najmniej 45. Prawdziwy piekarnik wymaga około 55 cm: poniżej 53 program i tak go wstawi i ostrzeże. Wystarczy szafka dolna lub słupek o szerokości 60 cm z wnęką 60 cm, a pod nią szuflada. Sam znajduje wnękę, a myszą przeciągniesz go z szafki do szafki. Jest pięć modeli: stalowy, także z zegarem, biały i dwa czarne. Drzwiczki piekarnika zostawia je zamknięte, uchylone lub otwarte; W piekarniku wkłada chleb lub pizzę; światło w środku można włączać i regulować. Jeśli szafka ma cokół, Kratka w cokole dodaje kratkę wentylacyjną.",
+              "Łapki kuchenne są zawsze parami, jedna na drugiej i lekko przesunięte, w sześciu wzorach: maki, lawenda, niebieska krata, cytryny, czerwona kratka i paski. Przeciągnij je na ścianę, a zawisną na haczyku; na szafce lub stoliku leżą płasko. Wybierzesz to też w polu Ułożenie. Tkanina, lamówka, wzór i haczyk zmieniają kolor."
+            ]
+          },
+          {
+            "title": "Ramy i własny obraz",
+            "body": [
+              "Dla luster i obrazów wybierz Model ramy (osiem, od cienkiej po barokową), Kształt, a dla obrazów także Passe-partout. Wybierz obraz wstawia do obrazu własne zdjęcie: kopia zostaje w pliku pokoju, a Jak obraz nadaje ramie jego proporcje."
+            ]
+          },
+          {
+            "title": "Renderingi zapisane z pokojem",
+            "body": [
+              "Po zakończeniu renderingu kliknij Zachowaj w pokoju i nadaj mu nazwę: obraz, kadr i aranżacja zostają w pokoju. Rendering › Zapisane renderingi pokazuje go od razu, bez ponownych obliczeń, i ustawia widok 3D na ten sam kadr; strzałki ← i → przechodzą do pozostałych, Esc zamyka. Przywróć tę aranżację przywraca otoczenie i obiekty z tamtej chwili: meble i to, co na nich stoi, zostają bez zmian. Zapisz pokój, aby zachować renderingi w pliku."
+            ]
+          },
+          {
+            "title": "Światła wewnątrz mebla",
+            "body": [
+              "Reflektorki, taśmy LED i tuby LED w wybranych punktach: pod wieńcem lub półką, na bokach, z przodu, na środku lub z tyłu. Światło kończy się na przegrodach i podąża za meblem, gdy go przesuniesz, obrócisz lub zmienisz jego wymiary, także w edytorze renderingu.",
+              "Wystrój i światła służą tylko obrazowi: programy CNC, lista rozkroju, lista okuć i wycena się nie zmieniają."
+            ]
+          },
+          {
+            "title": "Zmiana materiału w Composerze",
+            "body": [
+              "Zmień materiał, w lewej kolumnie lub w menu Biblioteka, próbuje innego wykończenia na meblach w pomieszczeniu: widok 3D i rendering zmieniają się od razu. Wybierz całe pomieszczenie, mebel albo jeden element: naciśnij Wybierz element w widoku i kliknij na przykład drzwi, zmienią się tylko one. Możesz też ograniczyć się do drzwi i frontów, korpusu, pleców lub półek oraz zmienić obrzeże.",
+              "Wygeneruj modele ponownie tworzy następnie nowy projekt dla każdego zmienionego mebla, z materiałem w nazwie, i wstawia go do pomieszczenia: programy CNC, lista cięcia i kosztorys używają materiału z renderingu. Oryginalne projekty pozostają nietknięte. Jeśli eksportujesz z materiałem tylko na próbę, program mówi o tym wcześniej."
+            ]
+          },
+          {
+            "title": "Sześć nowych typologii mebla",
+            "body": [
+              "W siatce Typologia mebla są teraz Boki kształtowe, Element końcowy zaokrąglony, Zakrzywiony front, Wyspa z kształtowymi blatami, Szafka schodkowa i Wielokąt w widoku z przodu. Wszystkie opisuje rozdział 20 podręcznika.",
+              "Krzywe pochodzą z gotowych kształtów lub z rysunku DXF. Krzywa jest zawsze krawędzią płaskiej deski, nigdy deską giętą: program CNC tnie ją prawdziwymi łukami, dostaje jedno obrzeże, którego metry to długość krzywej, a rysunki wymiarowane podają jej promienie. Jeśli krzywa wklęsła jest ciaśniejsza niż frez, generowanie CNC to zgłasza."
+            ]
+          },
+          {
+            "title": "Kształty zakrzywione",
+            "body": [
+              "Boki kształtowe: boki i przegrody pionowe idą za krzywą widzianą z boku, wypukłą, wklęsłą, falistą lub z DXF.",
+              "Element końcowy zaokrąglony: zamyka ciąg szafek, po prawej lub po lewej.",
+              "Zakrzywiony front: drzwi i szuflady pozostają płaskie, w licu za krzywą.",
+              "Wyspa z kształtowymi blatami: blaty w kształcie elipsy, z zaokrąglonymi narożnikami lub z DXF, oparte na wewnętrznych ściankach."
+            ]
+          },
+          {
+            "title": "Szafka schodkowa",
+            "body": [
+              "Do sześciu kolumn o różnej wysokości w jednym korpusie, na przykład pod schody. Liczba kolumn dodaje je i usuwa po prawej, nie zmieniając pozostałych. Każda kolumna ma własną wysokość i szerokość i może pozostać bez wieńca.",
+              "Drzwi, szuflady i półki działają jak w szafce standardowej. Przegroda pozioma przeciągana w widoku 3D przyciąga się równo do wieńców pozostałych kolumn."
+            ]
+          },
+          {
+            "title": "Wielokąt w widoku z przodu",
+            "body": [
+              "Trójkąt, sześciokąt, dom, trapez lub wypukły rysunek DXF o prostych bokach, widziane z przodu, z kształtowymi plecami. Deski łączy się na ukos lub na styk; cięcia skośne wymagają piły 5-osiowej.",
+              "Półki są stałe i dodaje się je, dzieląc komorę w poziomie. Komorę z poziomą deską na dole i na górze można też podzielić w pionie: przegroda opiera się w całości na obu, a jej komory można dzielić dalej. Gdy dwa rzędy otworów wchodzą w tę samą deskę z obu powierzchni, są przesunięte, żeby się nie spotkały."
+            ]
+          },
+          {
+            "title": "Drzwi i szuflady w szafkach kształtowych",
+            "body": [
+              "Każda prostokątna komora o stałej głębokości przyjmuje drzwi i szuflady, także w szafce kształtowej: w typie Boki kształtowe tam, gdzie front jest prosty i pionowy, w typie Wielokąt w widoku z przodu między dwiema deskami pionowymi i dwiema poziomymi. Szafka kompensacyjna przyjmuje szuflady przy dwóch równych głębokościach, szafka z DXF na prostokątnym rzucie z jedynym bokiem drzwi z przodu.",
+              "Gdy komora się nie nadaje, pozycja menu pozostaje szara i mówi dlaczego. Zawiasy, prowadnice i otwory są takie jak w szafce standardowej."
+            ]
+          },
+          {
+            "title": "Szafka na buty, uchylna lub z pochyłymi półkami",
+            "body": [
+              "W Szafce standardowej kliknij prawym przyciskiem pustą komorę › Dodaj uchylną szafkę na buty: front otwiera się w dół i zabiera ze sobą kosz z półkami, na jednym lub dwóch poziomach. Kosz to artykuł z Biblioteki okuć: z drewna, z dwoma czopami i dwoma kołkami oporowymi, albo zestaw Riex VS13 z ramami z tworzywa.",
+              "Riex VS13 jest z dwiema półkami albo z jedną (płyty 68 i 140 mm). Płyty mają grubość 12 mm i wchodzą w gniazda ram; front przykręca się od środka, trzema wkrętami z każdej strony: ramy, gniazda i wkręty widać w widoku 3D. Producent nie podaje wkrętu ani otworu wstępnego we froncie: jeśli je znasz, wpisz je w artykule, w polu Otwory w drzwiach.",
+              "W tej samej komorze zmieści się tyle frontów uchylnych, na ile starczy miejsca, bez przegród: równych albo według formuły wysokości, np. */*/* lub 400/*/*. Okno od razu mówi, ile się mieści, a w koszach drewnianych pozwala wybrać kąt otwarcia.",
+              "Dodaj pochyłe półki na buty… wstawia natomiast półki stałe z ogranicznikiem butów, za zwykłym frontem lub bez frontu.",
+              "Uchylna szafka mieści się wewnątrz komory: jeśli fronty są nakładane, program proponuje zmianę na Wpuszczany (w licu). Jeśli kosz przy otwieraniu uderza w płytę, zmiana zostaje odrzucona, a komunikat mówi dlaczego.",
+              "W Composerze, w oknie Przygotuj otoczenie, kategoria Buty ma sześć par: czółenka, baleriny, mokasyny, półbuty sznurowane, sneakersy i botki. Jedno kliknięcie wstawia je do szafki na buty i otwiera front; gdy front się porusza, buty jadą razem z nim, także w renderingu. Para, która nie mieści się na danym poziomie, jest odrzucana.",
+              "Wymiary artykułów drewnianych to punkt wyjścia: przed produkcją wypróbuj je na prawdziwym elemencie. Moduł lub pokój z uchylną szafką na buty nie otworzy się we wcześniejszej wersji."
+            ]
+          },
+          {
+            "title": "Uchwyty, 35 kształtów, wymiary i kolory",
+            "body": [
+              "Uchwyty i gałki mają wiele nowych kształtów (eliptyczny, romboidalny, mostkowy, falisty, z bloczkami, dysk, skórzany…): łącznie 19 dla uchwytów i 16 dla gałek. Są nowe wykończenia z metalu, drewna i skóry oraz dowolny kolor.",
+              "W Bibliotece okuć każdy uchwyt może mieć własne wymiary i drugi kolor nóżek.",
+              "52 uchwyty z katalogu producentów mają podobny model 3D z rozstawami i wykończeniami producenta. Zastosuj model z katalogu… działa też na istniejącym artykule. Otwory i programy CNC się nie zmieniają."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer, przesuwanie mebli i wyposażenia",
+            "body": [
+              "Podczas przesuwania mebla widok pozostaje w perspektywie, a mebel podąża za myszą. Wskaż ścianę, a mebel stanie przy niej, nie przechodząc przez nią. Przyciąganie jest tak samo silne z bliska i z daleka: ściany, narożniki, ściany ukośne, sąsiednie meble, także obrócone. Wyrównuje też boki i środki, a pomarańczowa linia pokazuje, do czego mebel jest przyciągnięty. Dotyczy to także wyposażenia, lamp i obrazów, które przesuwa się prawym przyciskiem, tak jak meble. Aby wstawić obiekt do mebla lub na stolik, wystarczy wskazać dowolne miejsce: obiekt sam znajduje wysokość, a wybrana półka się podświetla. Ctrl przesuwa bez przyciągania; przy meblu R obraca go o 90°, a Esc anuluje."
+            ]
+          },
+          {
+            "title": "Lewa kolumna łatwa do ponownego otwarcia",
+            "body": [
+              "Gdy lewa kolumna jest całkiem zamknięta, uchwyt przy krawędzi okna poszerza się i staje się widoczny. Przeciągnij go lub kliknij, aby wrócić do poprzedniej szerokości. W Cabinet Designer i w Composerze."
+            ]
+          },
+          {
+            "title": "Model pokoju Arabic został usunięty",
+            "body": [
+              "Zastępuje go otoczenie bliskowschodnie, narysowane przez nas. Aktualizacja usuwa folder Arabic z programu: jeśli ten model był przez Ciebie zmieniany, skopiuj go w inne miejsce przed aktualizacją.",
+              "Pokój przygotowany w 9.0.0 otworzy się też we wcześniejszej wersji, ale straci scenę, jeśli zostanie w niej zapisany."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer, gotowy render",
+            "body": [
+              "Po przesunięciu lewej kolumny kostka widoku mogła zasłonić przyciski Zapisz i Zamknij gotowego renderu. Teraz przyciski można zawsze kliknąć."
+            ]
+          },
+          {
+            "title": "Composer, aktualne okucia",
+            "body": [
+              "Odśwież zmienione moduły: polecenie korzystało z biblioteki okuć wczytanej przy starcie, więc uchwyt zmieniony w Cabinet Designer pozostawał bez zmian do ponownego otwarcia Composera. Teraz biblioteka jest wczytywana ponownie, a jeśli modułu nie można odświeżyć, Composer o tym informuje."
+            ]
+          },
+          {
+            "title": "Composer, kadr renderingu",
+            "body": [
+              "Gdy Format był szerszy niż widok 3D, rendering obejmował po bokach także części niewidoczne na ekranie, a przy widoku wyższym niż szerszym obcinał górę i dół. Teraz obejmuje tylko to, co pokazuje widok."
+            ]
+          },
+          {
+            "title": "Zdjęcia w katalogu producentów",
+            "body": [
+              "Na niektórych komputerach zdjęcia producentów nie pobierały się, bez żadnego komunikatu. Teraz docierają."
+            ]
+          },
+          {
+            "title": "Drzwi wpuszczane na kilku komorach",
+            "body": [
+              "Drzwi wpuszczane położone na komorze i na dwóch połowach sąsiedniej wchodziły w przegrodę między nimi. Teraz przegroda cofa się za drzwi, w każdej typologii."
+            ]
+          },
+          {
+            "title": "Usunięty domyślny uchwyt lub zawias",
+            "body": [
+              "Jeśli z Biblioteki okuć usunięto uchwyt lub zawias wybrany jako domyślny w Konfiguracji technologicznej, Cabinet Designer przestawał się uruchamiać. Teraz się otwiera: wiersz pokazuje brakujący artykuł, a program podaje jego nazwę, gdy używają go drzwi."
+            ]
+          },
+          {
+            "title": "Podpórka półki usunięta z biblioteki",
+            "body": [
+              "Jeśli podpórki półki użytej w projekcie nie było już w Bibliotece okuć, boki wiercono pod standardową (Ø 5 × 10) bez żadnego ostrzeżenia. Teraz program podaje jej nazwę i nie buduje półek, dopóki nie wybierzesz innego artykułu. Jeśli plik projektu zawiera jej kopię, przy otwieraniu pojawia się pytanie, czy ją przywrócić."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "new": [
+          {
+            "title": "ست عشرة بيئة للتصيير",
+            "body": [
+              "في Composer يفتح «تجهيز البيئة» في شريط القوائم دليلًا من أربع خطوات: البيئة والأثاث والإضاءة واللقطة. يُظهر العرض ثلاثي الأبعاد كل اختيار فورًا، ويمكن التراجع عن كل خطوة. لعمود الخزائن الآن المظهر نفسه، في صفحتين: الخزائن والغرفة.",
+              "البيئات هي الشرق أوسطية والإسكندنافية والحديثة البسيطة واللوفت الصناعي والكلاسيكية الأنيقة والمتوسطية والجاباندي والريفية الجبلية وصالة العرض المحايدة. لكل منها ثلاث تركيبات ألوان وتتكيف مع مقاسات غرفتك وزواياها، ويمكن تغيير الأرضية والجدران والنافذة.",
+              "وهناك أيضًا ثلاث علّيات ومطبخ وحمام ببلاط حقيقي وحديقة بمظلة وشرفة واسعة. في العلّيات اختر السقف وارتفاع الجانب المنخفض: يُبقي تلقائية السقف فوق خزائنك. وفي الهواء الطلق يغيّر المنظر نهارًا ما يُرى في الأرجاء. ثلاثة أحواض استحمام ودشّان ضمن الأثاث في فئة حمام: تُضاف وتُحرَّك كبقية العناصر."
+            ]
+          },
+          {
+            "title": "وقت اليوم",
+            "body": [
+              "الصباح أو النهار أو بعد الظهر أو المساء أو الليل: تتغير الشمس والسماء وتأثير المصابيح. في الصباح تدخل الشمس منخفضة، وفي النهار بزاوية 45 درجة مع ظلال واضحة، ويمكن ضبط قوتها. تُشغَّل الأضواء وتُطفأ كلها معًا، على حدة للنهار والمساء. يُظهر حزم الضوء › مرئية في الهواء الأشعة في الهواء أيضًا، من النافذة إلى الأرضية، وهو مطفأ افتراضيًا."
+            ]
+          },
+          {
+            "title": "مناظر ليلية وإطار اللقطة",
+            "body": [
+              "ليلًا تختار المنظر، أي ما يُرى من النوافذ (تسعة مناظر لمدينة وقرية وبحر وريف وثلج، أو السماء فقط)، والشرفة بدرابزين ومصباح. وفي الأوقات الأخرى تبقى السماء في الخارج.",
+              "عند اختيار نسبة مختلفة عن العرض، يُظهر إطار فوق العرض ثلاثي الأبعاد ما سيدخل في الصورة بالضبط، ويُعتم الباقي."
+            ]
+          },
+          {
+            "title": "الأثاث والمصابيح والنباتات",
+            "body": [
+              "ستون عنصرًا: نباتات وثريات ومصابيح أرضية وإضاءة زخرفية وسجاد ومزهريات ومرآة وكرسي بذراعين وأحذية. اسحبها إلى الغرفة فتستقر وحدها على الأرض أو الجدران أو السقف أو فوق خزانة. خيار الأثاث المقترح يملأ الغرفة بنقرة واحدة. للسجاد نقش معقود ووبر صوفي حقيقي، لا سطح أملس. توضع الكتب والمزهريات والمصابيح أيضًا على الرفوف والفواصل الأفقية والطاولات الصغيرة، مع ست مجموعات من الكتب. تعكس المرآة أيضًا جزء الغرفة الواقع خلف الناظر، مكتملًا بأسلوب البيئة المختارة.",
+              "هناك طاولتان صغيرتان مستديرتان، إحداهما بقاعدة من الشرائح والأخرى بعمود مركزي: ما تضعه عليهما يتبعهما عند النقل أو التدوير. للكرسي خياطات وقماش ووسادة ناعمة، ولخشب الطاولتين ورخامهما عروق بمقياسها الحقيقي.",
+              "للمطبخ تجد في فئة المطبخ حوضًا مفردًا وحوضًا مزدوجًا مع صنبور. يوضعان على خزانة حوض سفلية ويأخذان مقاساتها. ويأتي معهما سطح العمل الذي يغطي أيضًا الخزائن المجاورة ذات الارتفاع نفسه؛ وباختيار على هذه الخزانة فقط تقصره على خزانة الحوض. يمكن اختيار سماكة السطح وتشطيب السطح والحوض والصنبور. هناك أربعة صنابير: عنق البجعة، ومربّع، واحترافي بنابض، وكلاسيكي بمقبضين. يبدأ الحوض بأكبر مقاس تسمح به الخزانة: ومن عرض الحوض والحوض، من الأمام إلى الخلف وعمق الحوض تكتب مقاساته. يظهر سطح العمل في المشهد وفي التصيير فقط: لا يدخل في قائمة القص ولا في CNC ولا في عرض السعر.",
+              "في الفئة نفسها موقد حثّي وموقد غاز، بأربع عيون أو خمس. يوضعان على خزانة سفلية بعرض 60 سم على الأقل، بسقف أو بدونه، ويتحركان على طول الخزانة فقط. بجوار حوض يستندان إلى سطح عمله، وإلا جلبا سطحًا معهما. العرض 60 أو 75 أو 90 سم: يأخذ خيار تلقائية أكبر مقاس تسمح به الخزانة. يُظهر خيار العيون العيون مشتعلة أو مطفأة أو مشتعلة تحت القدور فقط. وهناك أيضًا ستة قدور ومقالٍ: نقرة واحدة تضعها على عين خالية، وعند السحب تتوسط أقرب عين (Ctrl يوقف ذلك) وتتبع الموقد عندما تنقله. لكل منها تختار التشطيبات والغطاء والمحتوى.",
+              "لوضع بلاط خلف المطبخ أضف لوح بلاط خلف المطبخ: يأخذ مكانه وحده خلف صف الخزائن السفلية، من سطح العمل حتى الخزائن المعلّقة، أو بارتفاع 60 سم إن لم توجد. يصلح في كل البيئات. يقدّم خيار النقش ثمانية: مترو أبيض، زليج أخضر، أزرق بحري، مربعات وردية، مايوليكا ملوّنة، بلاط إسمنتي بمجموعتي ألوان، ولوح رخام. يمكنك كتابة العرض والارتفاع، وسحب العنصر على طول الجدار؛ وتبقى النوافذ مكشوفة. وإذا نقلت الخزائن بعد ذلك، يعيد ملاءمة مع الخزائن قياسه. في بيئة المطبخ تبقى الجدران الأخرى بلا بلاط: يمكن إعادته من بلاط الجدران في 1 البيئة.",
+              "فوق الموقد يوضع الشفاط: شفاط هرمي وشفاط على شكل جرس لهما مدخنة تصل وحدها إلى السقف، حتى المائل؛ وشفاط تحت الخزانة يوضع تحت الخزائن العلوية. يتوسّط الموقد من تلقاء نفسه، على ارتفاع 65 سم من سطح العمل (75 فوق الغاز)، بعرض 60 أو 75 أو 90 سم. يمكن اختيار التشطيب والإضاءة. إذا شغلت خزانة علوية مكان المدخنة، ينبّهك البرنامج. وإذا نقلت الخزائن، يعيده ملاءمة مع الخزائن فوق الموقد.",
+              "يُركَّب الفرن داخل خزانة فيها فراغ مخصص له: خالٍ، بلا باب أمامه، عرضه من 56 إلى 59 سم، وارتفاعه 58 على الأقل، وعمقه 45 على الأقل. يحتاج الفرن الحقيقي إلى نحو 55 سم: تحت 53 يضعه البرنامج مع ذلك وينبّهك. تصلح خزانة سفلية أو طويلة بعرض 60 سم فيها فراغ بارتفاع 60 سم وتحته درج. يجد الفراغ من تلقاء نفسه، ويمكن سحبه من خزانة إلى أخرى. النماذج خمسة: فولاذي، وآخر بساعة، وأبيض، واثنان أسودان. باب الفرن يتركه مغلقًا أو مواربًا أو مفتوحًا؛ وداخل الفرن يضع فيه خبزًا أو بيتزا؛ ويمكن تشغيل الضوء الداخلي وضبطه. وإذا كان للخزانة قاعدة، تضيف شبكة تهوية في القاعدة شبكة التهوية.",
+              "مماسك المطبخ تأتي دائمًا زوجًا، واحدة فوق الأخرى مع إزاحة بسيطة، بستة رسوم: خشخاش وخزامى ومربعات زرقاء وليمون ومربعات حمراء صغيرة وخطوط. خذها إلى جدار فتُعلَّق على خطاف؛ وخذها إلى خزانة أو طاولة صغيرة فتستقر مسطحة. ويمكن اختيار ذلك أيضًا من الوضعية. القماش والحافة والرسم والخطاف يتغير لونها."
+            ]
+          },
+          {
+            "title": "إطارات وصورتك في اللوحات",
+            "body": [
+              "للمرايا واللوحات اختر طراز الإطار (ثمانية، من الرفيع إلى الباروكي) والشكل، وللوحات أيضًا إطار داخلي. يضع اختر صورة صورة لك في اللوحة: تبقى نسخة في ملف الغرفة، ويعطي مثل الصورة الإطار نسبها."
+            ]
+          },
+          {
+            "title": "عمليات عرض محفوظة مع الغرفة",
+            "body": [
+              "عند انتهاء العرض اضغط احتفظ به في الغرفة وأعطه اسمًا: تبقى الصورة والتأطير والإعداد مع الغرفة. يعرضه Rendering › عمليات العرض المحفوظة فورًا دون إعادة الحساب، ويضع المشهد ثلاثي الأبعاد على التأطير نفسه؛ ينتقل السهمان ← و→ إلى البقية، ويغلق مفتاح Esc. يعيد استعادة هذا الإعداد بيئة تلك اللحظة وعناصرها: تبقى الخزائن وما عليها كما هي. احفظ الغرفة لتبقى عمليات العرض في الملف."
+            ]
+          },
+          {
+            "title": "إضاءة داخل الخزانة",
+            "body": [
+              "مصابيح موجهة وأشرطة LED وأنابيب LED في النقاط التي تختارها: تحت السقف العلوي أو تحت رف، على الجوانب، في الأمام أو الوسط أو الخلف. يتوقف الضوء عند الفواصل ويتبع الخزانة عند نقلها أو تدويرها أو تغيير مقاساتها، وفي محرر التصيير أيضًا.",
+              "الأثاث والأضواء للصورة فقط: لا تتغير برامج CNC ولا قائمة القطع ولا قائمة العتاد ولا عرض السعر."
+            ]
+          },
+          {
+            "title": "تغيير المادة في Composer",
+            "body": [
+              "يجرّب تغيير المادة، في العمود الأيسر أو في قائمة المكتبة، تشطيبًا آخر على خزائن الغرفة: يتغير العرض ثلاثي الأبعاد والتصيير فورًا. اختر الغرفة كلها أو خزانة أو قطعة واحدة: اضغط اختيار قطعة في العرض ثم انقر بابًا مثلًا، فيتغير هو وحده. يمكنك أيضًا الاكتفاء بالأبواب والواجهات أو الهيكل أو ألواح الظهر أو الرفوف، وتغيير شريط الحواف.",
+              "ثم ينشئ إعادة توليد النماذج مشروعًا جديدًا لكل خزانة تغيّرت، واسم المادة في اسمه، ويضعه في الغرفة: تستخدم برامج CNC وقائمة القص وعرض السعر مادة التصيير. لا تُمس المشاريع الأصلية. إذا صدّرت ومادة ما زالت قيد التجربة، ينبهك البرنامج قبل ذلك."
+            ]
+          },
+          {
+            "title": "ستة أنواع جديدة من الخزائن",
+            "body": [
+              "تضم شبكة نوع الخزانة الآن: جوانب مشكّلة، ووحدة طرفية منحنية، وواجهة منحنية، وجزيرة بأسطح مشكّلة، وخزانة متدرجة، ومضلع في المنظر الأمامي. يشرحها جميعًا الفصل 20 من دليل المستخدم.",
+              "تأتي المنحنيات من أشكال جاهزة أو من رسم DXF. المنحنى هو دائمًا حافة لوح مستوٍ، وليس لوحًا مثنيًا أبدًا: يقطعه برنامج CNC بأقواس حقيقية، ويأخذ شريط حافة واحدًا أمتاره هي طول المنحنى، وتعطي الرسومات ذات الأبعاد أنصاف أقطاره. وإذا كان منحنى متجه إلى الداخل أضيق من أداة التفريز، ينبّه توليد CNC إلى ذلك."
+            ]
+          },
+          {
+            "title": "أشكال منحنية",
+            "body": [
+              "جوانب مشكّلة: تتبع الجوانب والفواصل العمودية منحنى منظورًا من الجانب، محدبًا أو مقعرًا أو موجة أو من DXF.",
+              "وحدة طرفية منحنية: تُنهي صفًا من الخزائن، يمينًا أو يسارًا.",
+              "واجهة منحنية: تبقى الأبواب والأدراج مستوية خلف المنحنى.",
+              "جزيرة بأسطح مشكّلة: أسطح على شكل قطع ناقص أو بزوايا مدورة أو من DXF، تحملها قواطع داخلية."
+            ]
+          },
+          {
+            "title": "خزانة متدرجة",
+            "body": [
+              "حتى ستة أعمدة بارتفاعات مختلفة في هيكل واحد، للمساحة تحت الدرج مثلًا. يضيف عدد الأعمدة الأعمدة ويزيلها من جهة اليمين دون المساس بالأخرى. لكل عمود ارتفاعه وعرضه، ويمكن أن يبقى بلا سقف.",
+              "تعمل الأبواب والأدراج والرفوف كما في الخزانة القياسية. والفاصل الأفقي الذي تسحبه في العرض ثلاثي الأبعاد ينجذب إلى مستوى أسقف الأعمدة الأخرى."
+            ]
+          },
+          {
+            "title": "مضلع في المنظر الأمامي",
+            "body": [
+              "مثلث أو سداسي أو بيت أو شبه منحرف أو رسم DXF محدب بأضلاع مستقيمة، منظورة من الأمام، مع لوح ظهر مشكّل. تُوصل الألواح مشطوفة بزاوية أو تناكبيًا؛ وتحتاج القطوع المائلة إلى الشفرة خماسية المحاور.",
+              "الرفوف ثابتة وتُضاف بتقسيم الحجيرة أفقيًا. الحجيرة التي تحتها لوح أفقي وفوقها لوح أفقي يمكن تقسيمها عموديًا أيضًا: يرتكز الفاصل بالكامل على اللوحين، ويمكن تقسيم حجيراته من جديد. وحيث يدخل صفان من الثقوب في اللوح نفسه من وجهيه، يُزاح أحدهما عن الآخر كي لا يلتقيا."
+            ]
+          },
+          {
+            "title": "الأبواب والأدراج في الخزائن المشكّلة",
+            "body": [
+              "كل حجيرة مستطيلة بعمق ثابت تقبل الأبواب والأدراج، حتى داخل خزانة مشكّلة: في «جوانب مشكّلة» حيث تكون الواجهة مستقيمة وعمودية، وفي «مضلع في المنظر الأمامي» بين لوحين عموديين ولوحين أفقيين. تقبل خزانة التعويض الأدراج عند تساوي العمقين، وتقبلها خزانة من ملف DXF على مخطط مستطيل يكون ضلع الباب الوحيد فيه في الواجهة.",
+              "حيث لا تصلح الحجيرة يبقى بند القائمة رماديًا ويذكر السبب. المفصلات والسكك والثقوب هي نفسها في الخزانة القياسية."
+            ]
+          },
+          {
+            "title": "خزانة أحذية، قلّابة أو برفوف مائلة",
+            "body": [
+              "في الخزانة القياسية، انقر بالزر الأيمن على حجيرة فارغة › إضافة خزانة أحذية قلّابة: يُفتح الباب إلى الأسفل ويأخذ معه السلة برفوفها، بطابق واحد أو طابقين. السلة صنف من مكتبة الإكسسوارات: من الخشب بمحورين ومسماري إيقاف، أو طقم Riex VS13 بإطارات بلاستيكية.",
+              "يتوفر Riex VS13 برفين أو برف واحد (ألواح بعرض 68 و140 مم). سماكة الألواح 12 مم وتدخل في مقاعد الإطارات، ويُثبَّت الباب بالبراغي من الداخل، ثلاثة براغٍ في كل جانب: تظهر الإطارات والمقاعد والبراغي في العرض ثلاثي الأبعاد. لا تذكر الشركة المصنّعة البرغي ولا الثقب التمهيدي في الباب: إن كنت تعرفهما فاكتبهما في الصنف، في الثقوب على الباب.",
+              "يمكن وضع أي عدد من الأبواب القلّابة تتسع له الحجيرة نفسها، دون فواصل: متساوية أو بصيغة ارتفاعات مثل */*/* أو 400/*/*. تبيّن النافذة فورًا كم بابًا تتسع له، وتتيح في السلال الخشبية اختيار زاوية الفتح.",
+              "أما إضافة رفوف مائلة للأحذية… فتضع رفوفًا ثابتة مع مصد للأحذية، خلف باب عادي أو دون باب.",
+              "توضع الخزانة القلّابة داخل الحجيرة: إذا كانت الأبواب متراكبة يقترح البرنامج التحويل إلى داخلي (مستوٍ). وإذا اصطدمت السلة بلوح عند الفتح يُرفض التعديل وتذكر رسالة السبب.",
+              "في Composer، ضمن تجهيز البيئة، تضم فئة أحذية ستة أزواج: حذاء بكعب، وباليرينا، وموكاسان، وحذاء برباط، وحذاء رياضي، وحذاء بساق قصيرة. نقرة واحدة تضعها في خزانة الأحذية وتفتح الباب، وعندما يتحرك الباب تتبعه الأحذية، في التصيير أيضًا. الزوج الذي لا يتسع له ذلك الطابق يُرفض.",
+              "قياسات الأصناف الخشبية نقطة انطلاق: جرّبها على قطعة حقيقية قبل الإنتاج. الوحدة أو الغرفة التي فيها خزانة أحذية قلّابة لا تُفتح في إصدار أقدم."
+            ]
+          },
+          {
+            "title": "المقابض، 35 شكلًا ومقاسات وألوان",
+            "body": [
+              "للمقابض القضيبية والمقابض الزر أشكال جديدة كثيرة (بيضاوي، معيّني، جسري، متموّج، بكتل طرفية، قرص، جلد…): 19 للقضيبية و16 للزر إجمالًا. وهناك تشطيبات جديدة من المعدن والخشب والجلد ولون من اختيارك.",
+              "في مكتبة العتاد يمكن أن يكون لكل مقبض مقاساته الخاصة ولون ثانٍ للقوائم.",
+              "لاثنين وخمسين مقبضًا في كتالوج المصنّعين نموذج ثلاثي الأبعاد مشابه، بالمسافات والتشطيبات الخاصة بالمصنّع. ويعمل تطبيق نموذج من الكتالوج… أيضًا على صنف لديك. لا تتغير الثقوب ولا برامج CNC."
+            ]
+          }
+        ],
+        "improved": [
+          {
+            "title": "Composer، تحريك الخزائن والأثاث",
+            "body": [
+              "أثناء تحريك خزانة يبقى العرض منظوريًا وتتبع الخزانة الفأرة. أشر إلى جدار فتستند الخزانة إليه دون أن تخترقه. الالتقاط بالقوة نفسها من قريب ومن بعيد: الجدران والزوايا والجدران المائلة والخزائن المجاورة، حتى المُدارة. كما يحاذي الجوانب والمراكز، ويبيّن خط برتقالي بماذا التُقطت الخزانة. وينطبق ذلك أيضًا على الأثاث والمصابيح واللوحات، التي تُنقل بالزر الأيمن مثل الخزائن. لوضع عنصر في خزانة أو على طاولة صغيرة أشر إلى أي نقطة منها: يجد العنصر الارتفاع بنفسه ويضيء الرف المختار. Ctrl يحرك بلا التقاط؛ ومع الخزانة، R يدوّرها 90° وEsc يلغي."
+            ]
+          },
+          {
+            "title": "إعادة فتح العمود الجانبي بسهولة",
+            "body": [
+              "عندما يُغلق العمود الجانبي بالكامل، يتسع المقبض عند حافة النافذة ويظهر بوضوح. اسحبه، أو انقر عليه للعودة إلى العرض السابق. في Cabinet Designer وفي Composer."
+            ]
+          },
+          {
+            "title": "إزالة نموذج الغرفة Arabic",
+            "body": [
+              "تحل محله البيئة الشرق أوسطية التي رسمناها بأنفسنا. يحذف التحديث مجلد Arabic من البرنامج: إذا كنت قد خصّصت هذا النموذج فانسخه إلى مكان آخر قبل التحديث.",
+              "الغرفة المجهّزة بالإصدار 9.0.0 تُفتح أيضًا في إصدار أقدم، لكنه يفقد المشهد إذا حفظ الغرفة."
+            ]
+          }
+        ],
+        "fixed": [
+          {
+            "title": "Composer، التصيير المكتمل",
+            "body": [
+              "بعد تحريك العمود الجانبي كان مكعب العرض قد يغطي زري حفظ وإغلاق لتصيير مكتمل. أصبح الزران الآن قابلين للنقر دائمًا."
+            ]
+          },
+          {
+            "title": "Composer، تحديث العتاد",
+            "body": [
+              "كان الأمر تحديث الوحدات المتغيرة يستخدم مكتبة العتاد كما قُرئت عند بدء التشغيل، فيبقى المقبض الذي تغيّر في Cabinet Designer على حاله حتى إعادة فتح Composer. تُقرأ المكتبة الآن من جديد، وإذا تعذّر تحديث وحدة فإن Composer يخبرك بذلك."
+            ]
+          },
+          {
+            "title": "Composer، إطار التصيير",
+            "body": [
+              "عند اختيار نسبة أعرض من العرض ثلاثي الأبعاد كان التصيير يأخذ من الجانبين أجزاء لا تظهر على الشاشة، ومع عرض أطول من عرضه كان يقطع من الأعلى والأسفل. الآن يأخذ ما يُظهره العرض فقط."
+            ]
+          },
+          {
+            "title": "صور كتالوج المصنّعين",
+            "body": [
+              "على بعض الأجهزة لم تكن صور المصنّعين تُنزَّل، دون أي رسالة. الآن تصل."
+            ]
+          },
+          {
+            "title": "باب داخلي على عدة حجيرات",
+            "body": [
+              "كان الباب الداخلي الموضوع على حجيرة وعلى نصفي الحجيرة المجاورة ينتهي داخل الفاصل بين النصفين. الآن يتراجع الفاصل خلف الباب، في كل الأنواع."
+            ]
+          },
+          {
+            "title": "حذف المقبض أو المفصلة الافتراضية",
+            "body": [
+              "إذا حُذف من مكتبة الإكسسوارات المقبض أو المفصلة المختارة افتراضيًا في الإعدادات التقنية، لم يعد Cabinet Designer يبدأ. الآن يُفتح البرنامج: يعرض الصف الصنف المفقود، ويذكره البرنامج بالاسم عندما يستخدمه باب."
+            ]
+          },
+          {
+            "title": "حذف مسمار حامل الرف من المكتبة",
+            "body": [
+              "إذا لم يعد مسمار حامل الرف الخاص بمشروع ما موجودًا في مكتبة الإكسسوارات، كانت الجوانب تُثقب للمسمار القياسي (Ø 5 × 10) دون أي تنبيه. الآن يذكره البرنامج بالاسم ولا يبني الأرفف حتى تختار صنفًا آخر. وإذا كان ملف المشروع يحمل نسخة منه، يسألك عند الفتح هل تريد استعادته."
+            ]
+          }
+        ]
+      }
+    },
+    "media": [
+      {
+        "type": "video",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/9.0.0/kitchen.mp4",
+        "caption": "A kitchen comes to life: video based on a Cabinet Designer rendering",
+        "thumbnail": "https://cabinetdesigner.uk/assets/images/releases/9.0.0/kitchen_video.jpg"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/9.0.0/kitchen_corner.jpg",
+        "caption": "Photorealistic rooms: sixteen environments, any time of day, with sink, hob, hood and oven"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/9.0.0/typologies.jpg",
+        "caption": "Six new cabinet typologies: curved, stepped, island and polygon shapes"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/9.0.0/shoes.jpg",
+        "caption": "Shoe cabinet with tilting doors, in wood or with a ready-made kit"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/9.0.0/kitchen_red_corner.jpg",
+        "caption": "Change material: try another finish on the whole kitchen, then keep it"
+      },
+      {
+        "type": "image",
+        "url": "https://cabinetdesigner.uk/assets/images/releases/9.0.0/composer.jpg",
+        "caption": "Prepare environment: furnishing, lamps, plants and lights inside the cabinets"
+      }
+    ]
+  },
+  {
     "version": "8.4.0",
     "date": "2026-12-27",
     "notes": [
